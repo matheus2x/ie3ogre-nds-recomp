@@ -9,6 +9,7 @@ from ntr import lz10
 from ntr.image import (ImageError, Picture, colours, guess_width, is_hashed, read_hashed, read_spf, read_spl, sections,
                        write_hashed, write_spf, write_spl)
 from ntr.png import read_png
+from ntr.text import read_pack, write_pack
 
 
 def pac(parts: list[bytes]) -> bytes:
@@ -168,6 +169,25 @@ class HashedPackTest(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<I", h2, 20)[0] % 16, 0)
 
 
+class PackNumTest(unittest.TestCase):
+    def test_pictures_by_key(self):
+        """A PackNum pack of 2D pictures: entries named <pack><key>.pac, of the pack's width;
+        a smaller picture keeps its old room."""
+        arc = "pic2d/cmd/mbd_c.pkb"
+        a, b = tiled(14, 2), tiled(14, 2)
+        pkh, pkb = write_pack(b"PackNum 20080626" + bytes(32 + 2 * 12), [(1, a), (51, b)])
+        files = {"data_iz/pic2d/cmd/mbd_c.pkh": pkh, "data_iz/pic2d/cmd/mbd_c.pkb": pkb}
+        kind, entries = imagetool.load(files.get, arc)
+        self.assertEqual((kind, entries), ("2d", [("mbd_c001.pac", a), ("mbd_c051.pac", b)]))
+        self.assertEqual(Picture(a, kind, imagetool.PACK_CELLS[arc]).w, 112)
+        self.assertEqual(imagetool.save(files.get, arc, {}), files)
+        small = tiled(2, 2)
+        out = imagetool.save(files.get, arc, {"mbd_c001.pac": small})
+        stored = read_pack(out["data_iz/pic2d/cmd/mbd_c.pkh"], out["data_iz/pic2d/cmd/mbd_c.pkb"])
+        self.assertEqual(stored[0], (1, small + bytes(len(a) - len(small))))
+        self.assertEqual(stored[1], (51, b))
+
+
 class EditTest(unittest.TestCase):
     def test_keep(self):
         painter = imagetool.Painter(None)
@@ -181,6 +201,24 @@ class EditTest(unittest.TestCase):
         self.assertEqual([r[1:6] for r in p.rows[4:8]], [[5] * 5, [5, 7, 7, 7, 5], [5, 7, 7, 7, 5], [5] * 5])
         painter.base = Picture(texture(16, 16, [(0, 0, 16, 16)]), "3d")
         self.assertIn("keep", painter.problems(p, {"keep": [0, 0, 1, 1]})[0])
+
+    def test_erase_under_base(self):
+        """A letter's pixel takes the base's pixel when that one is not ink, else the nearest of its row;
+        ink that is the same in the base and not joined to the letters stays."""
+        painter = imagetool.Painter(None)
+        p = Picture(texture(16, 8, [(0, 0, 16, 8)]), "3d")
+        painter.base = Picture(texture(16, 8, [(0, 0, 16, 8)]), "3d")
+        p.rows = [[3] * 16 for _ in range(8)]
+        painter.base.rows = [[3] * 16 for _ in range(8)]
+        p.rows[0][4:8] = [9, 9, 9, 9]
+        painter.base.rows[0][4:8] = [2, 9, 2, 2]
+        e = {"erase": [0, 0, 16, 1], "ink": [9], "under": "base"}
+        self.assertEqual(painter.problems(p, e), [])
+        painter.paint(p, e)
+        self.assertEqual(p.rows[0][4:8], [2, 3, 2, 2])
+        p.rows[2][1] = painter.base.rows[2][1] = 9  # ink the two share, not joined to the letters
+        painter.paint(p, {"erase": [0, 0, 16, 3], "ink": [9], "under": "base"})
+        self.assertEqual(p.rows[2][1], 9)
 
     def test_frames_are_relative(self):
         p = Picture(texture(16, 8, [(0, 0, 16, 4), (0, 4, 16, 4)]), "3d")
@@ -199,6 +237,9 @@ class EditTest(unittest.TestCase):
         p.rows[3] = list(range(16))
         painter.paint(p, {"erase": [2, 3, 4, 1], "from": 10})
         self.assertEqual(p.rows[3][:7], [0, 1, 10, 10, 10, 10, 6])
+        p.rows[4] = [15] * 16  # text from side to side: no clean column to take the colour from
+        painter.paint(p, {"erase": [0, 4, 16, 1], "fill": 0})
+        self.assertEqual(p.rows[4], [0] * 16)
 
     def test_draw(self):
         import tempfile
@@ -259,6 +300,11 @@ class TextTest(unittest.TestCase):
         self.assertEqual(self.ink(scale=[1, 2]), [(0, 2, 1), (0, 3, 1), (0, 4, 2), (0, 5, 2)])
         self.assertEqual(self.ink(bold=1), [(0, 3, 1), (0, 4, 2), (1, 3, 1), (1, 4, 2)])
         self.assertEqual(self.ink(italic=2), [(0, 4, 2), (1, 3, 1)])  # leans right going up
+
+    def test_align(self):
+        self.assertEqual(self.ink(text="II")[-1][0], 2)
+        self.assertEqual(self.ink(text="II", align="right")[-1][0], 7)
+        self.assertEqual(self.ink(text="II", align=None)[-1][0], 4)
 
     def test_shaded_colour_and_outline_rings(self):
         p = Picture(texture(16, 8, [(0, 0, 16, 8)]), "3d")

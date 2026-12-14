@@ -4898,3 +4898,196 @@ perfil pelo leitor novo, igual ao original; o resto (loja, treinos, lista de té
 
 **Verificação:** 79 testes ok; `image.py check`: 778 imagens, 0 problema; `translate.py build pt-BR --install`:
 580 patches, versão 1.27; as 376 imagens exportadas do mod instalado são iguais às do `check` (sem commit).
+
+## 2026-11-27 — O resto da partida (CyberLifePlus 1.28)
+
+- Pedido: a tarefa "o resto da partida" do checklist (botões dos comandos, "Time Limit", balão "To me!").
+- **Botões dos comandos:** o `pic2d/cmd/mbd_c.pkb` é um pacote PackNum (o índice dos scripts, `read_pack`) de 401
+  imagens 2D de 1024 bytes, uma por técnica, com a chave = nº do `command.dat` (1 = フェイント, 51 = キーパープラス…);
+  o `tcd_c.pkb` tem os 22 rótulos de táticas (na ordem da lista; o 20 é "エターナルブリザードゾーン2", que não está
+  nela). O mapa não diz a largura e o `guess_width` errava (28×1): são 14 células (112×16) e 17 (136×16).
+  `tools/image.py` agora lê e grava esses pacotes: entradas `mbd_c<chave>.pac`, largura no `PACK_CELLS` (usada no
+  `export`, no `check` e no `apply`), e uma entrada menor mantém o tamanho antigo (completada com zeros, como todas
+  as do CyberLife, 1024). Regravar sem mudanças dá os mesmos bytes. Também entrou `"align": "right"` no texto.
+  Testes novos: o pacote PackNum (nomes, largura, tamanho mantido) e o alinhamento.
+- **Estilo do original:** letra de 1 px na cor 9 (vermelho) ou 12 (azul, goleiro e defesa), sombra 7 à direita e
+  embaixo, contorno branco de 2 px; as técnicas com marca têm uma letrinha no canto de cima, B (cor 5), C (13) ou L
+  (4), logo depois do nome. Em `image.py`: `FONT12` com `bold`, `shadow` 7 e `outline` [15, 15]; a marca em `FONT8`
+  em negrito com contorno 15.
+- **Largura:** o japonês e o CyberLife nunca passam do pixel 85. No jogo (régua de 0 a 111 pintada em "Dodge" e
+  "Charge" numa cópia do mod), a imagem aparece inteira e o botão vai até ~108 px; depois dos ~85 px ficam as listras
+  diagonais. Escala: negrito com 1 px entre as letras até o pixel 83; negrito sem espaço até 83; negrito sem espaço
+  até 104 (sobre as listras); sem negrito sem espaço até 104 (11 nomes: os Koutei Penguin, Honoo no Kazamidori…).
+  A `FONT8` como último recurso ficava pequena demais (testado e descartado), e espaços mais estreitos entre as
+  palavras quase não mudavam a conta. Nomes **iguais à lista** (decisão da v1.27): 399 técnicas, 21 táticas;
+  ficaram como o CyberLife o 228 e o 349 (sem nome) e o `tcd_c020`. Gerado por um script de trabalho (fora do
+  repositório; o resultado fica no `images.json`).
+- **"Time Limit":** não estava no `mbd_c` nem no `common`. Comparando tudo o que o CyberLife mudou: é o
+  `SPSEnc:MBU_N05`, que a v1.23 tinha deixado de lado porque o `export` o mostrava como 80×24 ("mudou o tamanho"). São
+  cinco rótulos de 48×8, um embaixo do outro (largura 6): 前半, 後半, 延前, 延後, 制限時間. Feitos 1T, 2T, Pr. 1T,
+  Pr. 2T (os traços do lado encurtados) e "Tempo limite" em `FONT8` laranja (cor 10). Em 46 px a `FONT8` sem espaço
+  grudava ("Tenpo lmite") e com 1 px não cabia, e o "p" dela tem avanço largo ("Temp o"): ficaram três pedaços,
+  "Temp" + "o" + "limite", com 1 px e 3 px entre eles.
+- **Faixas de instrução** (`pic2d/mbd_c04/10/19/21/23.pac_`, de 256×16 e 176×16, alinhadas à direita): letra branca,
+  cinza-claro (8) no meio e cinza (7) embaixo, contorno 1. コマンド選択 = "Escolha o comando", Bボタン：パスキャンセル
+  = "Botão B: cancelar passe", キャラを うごかせ！ = "Mova os jogadores!" (como no `MPSAct`), 必殺タクティクスを 選べ！ =
+  "Escolha a tática especial!", 必殺タクティクスが くるぞ！ = "Lá vem a tática especial!" (o CyberLife tinha "Play your
+  hissatsu tactic").
+- **Outros letreiros da partida** achados na mesma comparação: `pic3d/script/gmdn_f00`/`f01` (オフサイド/ファウル =
+  "Impedimento"/"Falta", `FONT12` ×2 em negrito, contorno preto duplo) e os de resultado `gmdn_v00`–`v02` (勝利/敗北/
+  引分け = "Vitória!"/"Derrota!"/"Empate!"). Nos de resultado a `FONT12` ampliada ficava quebrada e oca: foram
+  redesenhados como imagem inteira (`translations/pt-BR/images/pic3d/script/gmdn_v0*.pac_/`) em Adwaita Sans Black
+  (SIL OFL, como as animações), estreitada para caber em 192×64 (59–74 %), com o degradê de cima para baixo e os
+  contornos do original (de dentro para fora: 13, 1, 1, 2, 15 / 10, 2, 2, 3 / 14, 1, 1, 15). O que fica fora do quadro
+  de 192 px (uma barra branca no `v02`) continua igual.
+- **Não achados:** o balão "To me!" não está em nenhuma imagem que o `image.py` lê. O CyberLife mudou também
+  `model/obj/mr_nsbtx.pkb` (uma textura de chão, sem texto), `model/char/pbf`/`pcm` (modelos) e os nomes de times e
+  campos (`pic2d/team/*.pkb`, `pic2d/field/wgd_s.pkb`, PackNum de imagens 2D em inglês): ficaram itens no checklist.
+- **No jogo** (sem janela, `NTR_RTC` fixo, save `foxperks-1` copiado; o savestate não carrega depois de reaplicar o
+  mod, então do começo: A no 400…2500, direções a partir do 3300, Iniciar no 5890 e toques em `150,40` a cada 60
+  quadros → disputa no ~7690): os botões "Dodge"/"Charge" no estilo novo e "Tempo limite" no relógio. Os rótulos com
+  marca, os longos, as faixas e os letreiros só no `check` (item na fase 6).
+
+**Verificação:** 81 testes ok; `image.py check`: 1.209 imagens, 0 problema; `translate.py build pt-BR --install`:
+580 patches, versão 1.28; as 432 imagens dos arquivos mudados, lidas do mod instalado, são iguais às do `check`, e as
+três deixadas de lado (228, 349, `tcd_c020`) iguais às do CyberLife (sem commit).
+
+## 2026-11-27 — Avisos e nomes de lugares do `mbv_c` (CyberLifePlus 1.29)
+
+- Pedido: mais uma tarefa da lista; escolhida "as outras 53 imagens do `mbv_c`" (mesma partida, pacote já lido).
+- **O que são** (`pic3d/script/mbv_c.pkb`, 3D de 256×32 com o desenho nos primeiros 160 px): os avisos da jogada
+  (しっぱい!! no 1 e no 10, パワーダウン! no 2, チェイン!! no 3, ブロック!! no 4, numa cor só com contorno preto), o × do 0,
+  os selos 改/真/V2/V3/G1–G5 (50–58, níveis das técnicas), o `28c062b9` (a tática ゴーストロック) e 39 nomes de escolas
+  e lugares (901–939), com furigana e um degradê de 12–14 tons em paleta própria.
+- **CyberLife:** inglês, às vezes errado ("Wild", "Brainwashing" em 御影専農中, "Otaku" em 秋葉名戸, "Farm" em 千羽山,
+  "Fauxshore" em 陽花戸, "Cloister Divinity" em 漫遊寺), um com lixo (o "Power Down!" tem barras pretas até o pixel
+  255) e o 911 (秘密の倉庫) sem mudar. Os 935, 936, 938 e 939 já estavam em português (o 938, "Estádio Ogro").
+- **Nomes:** a nota da v1.28 dizia que faltava decidir a convenção dos nomes de time, mas ela existe desde a v1.5
+  (corrigido no checklist). Times pela regra (Selvagem, Mikage Sennou, Shuuyou Meito, Kidokawa Seishuu, Zeus,
+  Kasamino, Hakuren, Manyuuji, Yokato, Oumihara, Raimon); lugares como o texto já diz no `ClearCondition` (とにかく
+  勝て！ ～で戦えるぞ！), no `BinderData_AREA` e no diálogo: 帝国学園 = Instituto Imperial, 真・帝国学園 = Novo Instituto
+  Imperial, 星の使徒グラウンド = Campo do Instituto Alien, 河川敷 = Beira do rio, 商店街空き地 = Terreno do bairro de lojas,
+  秘密の倉庫 = Depósito secreto, シカ公園 = Parque dos Cervos, 樹海 = Floresta do Fuji, 奈良シカTV = Nara Shika TV,
+  エイリア石の部屋 = Sala da pedra Alius, ナニワ地下修練場 = Subterrâneo de Naniwa ("Centro subterrâneo de Naniwa" ficava
+  a 54 %), イタリアエリア = Área italiana, os estádios com o bicho da ilha (Hidra, Lince, Pavão, Condor, Tartaruga; o
+  texto tinha "Yamaneko" e "Wildcat" para o mesmo estádio, e a ilha é sempre "Lince"), Fronteira, Titanic, Ogre,
+  ガルシルド邸 = Mansão Garshield, 裏山 = Colina Oculta, 伝説の地 = Terra lendária. Avisos: "Falhou!!", "Perdeu força!",
+  "Em cadeia!!" (o SC é "chute em cadeia" no diálogo), "Bloqueio!!". Regra dos lugares no glossário do checklist.
+- **Desenho** (script de trabalho fora do repositório; resultado em `translations/pt-BR/images/pic3d/script/mbv_c.pkb/`):
+  Adwaita Sans Black como as animações, cortada sempre na mesma faixa (acentos a descendentes) para as letras terem
+  a mesma altura; nomes em 22 linhas, avisos em 30; centrado no x 80; contorno de 2 px no preto da paleta (no
+  "Power Down!" o preto é a cor 13). Degradê: as cores do original usadas abaixo da furigana (linha média ≥ 9),
+  sem as escuras da borda, na ordem da paleta, espalhadas pela altura das maiúsculas; nos avisos, a cor principal.
+  Estreitados para caber em 152 px: o mais apertado, "Campo do Instituto Alien", a 66 %.
+- **Ficam como estão:** o × (0), os selos 50–58 (marcas de evolução da técnica; 改 e 真 ficam como selo, junto com V2–G5, como o CyberLife deixou) e o `28c062b9`
+  ("Ghost Lock", igual à lista de táticas).
+- **No jogo** (sem janela, `NTR_RTC` fixo, save `foxperks-1` copiado, do começo como na v1.28, tocando em "Block"
+  em `25,185` a cada 90 quadros a partir do 7720): a disputa saiu com o Block (vitória sem aviso), então nenhum aviso
+  nem nome de lugar apareceu; ficam no item da fase 6. **Achado:** a animação da disputa mostra トータル テクニック e o
+  nome do time (日本代表候補A) em japonês, que nem o CyberLife traduziu: item novo no checklist.
+
+**Verificação:** 81 testes ok; `image.py check`: 1.253 imagens, 0 problema; `translate.py build pt-BR --install`:
+580 patches, versão 1.29; as 398 imagens do `mbv_c` lidas do mod instalado são iguais às desenhadas (sem commit).
+
+## 2026-11-28 — Nomes do `unitbase` que só estavam na base (CyberLifePlus 1.30)
+
+- Pedido: mais uma tarefa da lista; escolhida "os lugares que só existem na base". O `translate.py todo pt-BR` de
+  hoje lista 108 (40 em `unitbase.dat`, 68 em `unitbase_npc.dat`); os 36 rótulos de overlays e os perfis em largura
+  cheia já não aparecem. Todos passam a largura do maior japonês do campo (o `check` mede na `FONT12`): o nome das
+  listas (`unitbase.dat` +0x1C, maior japonês 53 px) e o rótulo dos NPCs (`unitbase_npc.dat` +0x10, 51 px).
+- **Régua no jogo:** cópia do mod com "0123456789ABCDE" no +0x1C de todos os jogadores (link `clp-test`, removido
+  depois). Na lista dos Amigos (`FONT12`) o nome vai de x = 49 até o ícone da chave em x = 112, que fica por cima:
+  cabe `measure` ≤ 64. A janela de cada jogador mostra a régua inteira. Os cartões da tela de cima e o lado esquerdo
+  da disputa desenham na `FONT8` e cortam depois de 10 letras (48 px de algarismos), e o lado direito da disputa
+  corta em 40 px. O maior japonês na `FONT8` tem 37 px; dos nomes que o `check` já aceitava, 64 passam de 40.
+- **Ferramenta:** `RECORD_BOXES[("unitbase.dat", 0x1C)] = (1, 64)` no `text.py`, a caixa medida (como as do blog).
+  O limite da `FONT8` não entra nessa conta (outra fonte e corte por letra); ficou um item no checklist.
+- **Nomes:** os 39 do `unitbase` que cabem nos 64 px entram como o CyberLife os pôs (os apelidos com ～ちゃん, ピンク
+  etc. já viram sobrenome em outros registros, como レッド = Akasora), menos os errados: ゼル = "Zel" (o outro registro
+  do Segata já era "Zel"; aqui estava "Ryuuichirou"), レオーネ = "Leone" (vinha com um `\n` no fim), おきのしま =
+  "Okinoshima" (o 沖ノ島 do nome completo também estava "Akinoshima Sou"), ケネデ = "Kenede" e ビアンカ = "Bianka" (os
+  sobrenomes Murobetsutsui e Kawatsutsumi passam de 64). Os rótulos dos NPCs são marcadores em inglês do CyberLife
+  (a tabela inteira é assim: "Teacher 9", "Girl 12"); os 66 que não cabiam seguem o japonês, que não tem "M": かさみ１ =
+  "Kasami 1", かさみお１ = "Kasami F1" (Haku, Manyu, Yoka, Oumi, Shintei, Shin, Swim; o "Yokato F1" já aceito virou
+  "Yoka F1" para ficar igual), こうちょう = Principal, てんちょう = Manager, じょうほう = Informant, リカママ/ケンママ/ふどうはは
+  = Rika/Ken/Akio mum, きょうお３/７/９ = Lady T. 3/7/9 (o CyberLife tinha 12/16/18), しずか = Shizuka, マック = Mac, e a
+  leitura do Onigawara 2 sem o "2" (como no japonês).
+- **Ficam na base:** Matsubayashi (65 px: a última letra fica embaixo da chave), Onigawara e Satanathos (NPCs, 52
+  e 54 px), nomes que não dá para encurtar.
+
+**Verificação:** 81 testes ok; `translate.py check pt-BR`: 53.762 linhas ok, 0 problema; `todo`: 3 lugares (os
+acima); `translate.py build pt-BR --install`: 580 patches, versão 1.30; os 107 textos lidos do mod instalado são
+iguais aos do `texts/` (sem commit).
+
+## 2026-12-13 — Itens da fase 2: nomes dos times, letreiros e torneio (CyberLifePlus 1.31)
+
+- Pedido: "faça os itens da fase 2" (os quatro subitens abertos de "Imagens em inglês").
+- **Ferramenta (`tools/ntr/image.py`):** as texturas 3D agora são lidas pelo formato gravado no fim do PAC (u32
+  depois de quadros e tamanho: 2 = 2 bpp, 3 = 4 bpp, 4 = 8 bpp de 256 cores), e não mais sempre como 4 bpp. As telas
+  de 256×192 dizem 256 de altura; a altura é a que os dados alcançam. O `encode` parte dos bytes originais e mantém
+  o que sobra depois das linhas (o `TKDN_T00` tem mais dados que linhas); o `pdn_b03` (32 bytes) não tem nem uma
+  linha e dá `ImageError`. Ida e volta de todas as 2360 texturas do `pic3d`: iguais. As imagens já traduzidas
+  saem idênticas no `check` antes e depois.
+- **Ferramenta (`tools/image.py`):** `erase` com `"fill"` (cada pixel com a cor dada, 0 = transparente), para os
+  nomes que vão de uma borda à outra (o `from: 0` deixava faixas pretas); teste no `test_erase`. Seis pacotes
+  novos no `PACK_CELLS`: `pic2d/team/po_n` (12), `po_s` (32), `po_t` (32), `gmdn_s` (14), `mgu_td` (15) e
+  `pic2d/field/wgd_s` (26).
+- **Nomes dos times:** a chave dos pacotes é o nº do time (o mesmo do `BinderData_O` +2 e do `PracticeGame` +0x0A),
+  e daí o nome em português das tabelas. Os ids fora das tabelas (times de link, bônus, "New X" 550–565) ganharam
+  nome seguindo a regra: romaji/inglês do original (Little Team, The Card, Ogre), palavras japonesas traduzidas
+  (Convocados A/B, Centro Subterrâneo, Japão Juvenil A/B, 12 Reis Celestiais). O nome inteiro quando cabe em
+  `FONT12` negrito (alto 1×2 nas faixas altas), senão a abreviação. `po_s` 562 tem a faixa diferente do 101 (era
+  usada como `under`): caso à parte. `wgd_s`: "Campo da X"/"Estádio X" em duas linhas.
+- **`pic3d/script`:** botões do menu (`jsd_w01`, `hmd_w02`, `mln_w04`), títulos dos 10 capítulos (`pdn_t*`, com
+  o degradê de 8 tons do original), painéis `syup_bg00`–`02` e `emdn_bg02`/`03` (a área apagada é a caixa do
+  texto japonês, calculada; a primeira deixava a segunda linha e um ponto de furigana). Tabelas do torneio
+  `tn20`–`34`: a sigla do país em `FONT8` (JAP, ITA…) e o time à direita dela (o nome do país por extenso
+  sobrepunha o time). Chaves `tn50`/`52`/`54`: a tinta pela distância de cor ao fundo deixava o japonês verde e
+  amarelo; agora a cor da letra é a classe (amarelo, verde, branco, cinza) que mais aparece na caixa, e a tinta é
+  essa cor mais os pixels escuros em volta dela, sem chegar à linha da chave (x = 95, que antes virava "cor da
+  letra"). Conferido nas três: as cores batem com o original (o Brasil verde no `tn52`, cinza no `tn54`).
+- **Carimbos:** "A seguir..." (`y00a`) em Adwaita Sans Bold pelo ImageMagick (não há PIL), cinzas sobre o fundo 1
+  (`stamps/y00a-next.png`). "Pegue a caneta!" (`mpd_m01`/`02`, iguais) como imagem inteira: o fundo sem letras vem
+  de juntar o japonês e o inglês (onde um tem letra, o outro não; o resto, o vizinho mais perto), as letras em
+  Adwaita Sans Black Italic com degradê vermelho→amarelo e contorno marrom de 2 px, na paleta do original.
+- **Já em português (CyberLife):** `atdn_02`, `c3t0203`, `tn00`–`08`, `go_01`, `goalImg`, `mbdn_u02`, `mpd_m00`,
+  `pdn_w21`–`24`, `gmapdn_w01`, `shdn_w06`, `mln_w05`, `mbvr*` (os quatro nomes conferidos com o `command`).
+- **Achado:** os `tt*` são cerca de 120 telas de tutorial em inglês (só agora legíveis); virou item novo.
+- **Não achados:** o balão "To me!" e os rótulos トータル テクニック da disputa não estão em nenhum dos 2360 quadros
+  do `pic3d` nem nos pacotes de time. `model/pac/*.pkb` são dados de animação (6 seções), não figuras. Sobram as
+  16.914 texturas `BTX0`/`BMD0` dos modelos e efeitos (listadas por nome num script de trabalho; nenhum nome
+  óbvio). Próximo passo anotado: ver no jogo rodando qual textura está carregada.
+
+**Verificação:** 81 testes ok; `image.py check`: 2408 imagens, 0 problema (cada lote olhado em PNG ampliado);
+`translate.py build pt-BR --install`: 425 imagens, 53.762 linhas ok, 580 patches, versão 1.31. Não visto no jogo
+(item na fase 6). Sem commit.
+
+## 2026-12-13 — Telas do tutorial `pic3d/script/tt*` (CyberLifePlus 1.32)
+
+**Pedido:** "faça o novo item das 120 telas".
+
+- **Quantas:** são 86, não 120: `tt00`, `tt01`, `tt10`–`71`, `74`, `75`, `77`, `78`, `80`–`82`, `84`–`98`. Texturas
+  de 256×192 em 8 bpp, cada uma com a sua paleta (índice 0 transparente: a cor do texto é procurada do 1 em
+  diante, senão o preto virava borrão branco). O CyberLife as tinha em inglês; `tt66`/`67` (Caderno Definitivo)
+  ficaram em japonês (base igual ao original).
+- **Como:** um script de trabalho gera as edições do `images.json` a partir de uma especificação por tela
+  (retângulo, texto, estilo). Cabeçalho: a seção à esquerda e o título no degradê branco→cinza dos outros títulos,
+  com contorno preto. Caixas: o texto japonês/inglês é apagado com `"under": "base"` e as cores das letras
+  (tinta) vêm da diferença entre a imagem japonesa e a base, mais o contorno que encosta nelas. Onde o CyberLife
+  redesenhou a caixa (opaca, maior, outra cor), o retângulo volta como a base o deixou (`keep`) e só a tinta da
+  base é apagada. Faixas e barras ("EM CHAMAS!", "Montar"): `from` (copia uma coluna sem letras). Painéis lisos
+  (`tt66`/`67`, legenda do minimapa do `tt95`): preenchidos com a cor mais comum. Nomes de técnica nos botões
+  (Box Lock Defense, The Wall, Seigi no Tekken…) iguais aos da lista, no vermelho com contorno branco do original.
+- **`image.py`:** o erase com `"under": "base"` deixava fantasmas e manchas: a cor de fundo entrava na tinta e a
+  inundação ia longe. Agora a inundação a partir das letras para em dois passos; o pixel apagado recebe a cor
+  da base convertida para a cor que a imagem japonesa tem na mesma linha onde as duas concordam (o CyberLife
+  requantizou algumas cores, ex. o verde das caixas 97→98); onde a base também é tinta, o pixel limpo mais perto
+  na linha (até 12 px; depois, na linha e na coluna). O `check` agora acusa `text` sem cor: antes a pintura
+  quebrava e o `check` parava em silêncio depois de ~30 telas (os "0 problema" anteriores eram velhos).
+- **Revisão:** as 22 folhas (PT ao lado da base, 2×) olhadas uma a uma, e as que tinham problema refeitas
+  (`tt58` "Time LV", `tt59`, `tt62`, `tt63`, `tt66`–`71`, `tt74`, `tt75`, `tt78`, `tt82`, `tt84`–`98`). Ficaram:
+  sombras leves em algumas caixas translúcidas (`tt14`, `tt32`, `tt92`), tracinhos no `tt11`/`tt22`, e no `tt38`
+  "Confirm/Back" e "Player OK" (inglês do CyberLife, pequenos).
+
+**Verificação:** 82 testes ok; `image.py check`: 2494 imagens, 0 problema; `translate.py build pt-BR --install`:
+53.762 linhas ok, 582 patches (86 `tt*`), versão 1.32. Não visto no jogo (item na fase 6). Sem commit.

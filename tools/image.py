@@ -5,8 +5,9 @@
   python3 tools/image.py check boej.pak mods/CyberLifePlus translations/pt-BR [--png build/images/check]
   python3 tools/image.py apply boej.pak mods/CyberLifePlus translations/pt-BR
 
-export writes each picture of the archives (pic2d .SPF_, pic3d .SPL/.SPD and the hashed .pkb packs,
-whose entries are named as tools/ntr/image.py HASHED_NAMES lists them) as an indexed PNG,
+export writes each picture of the archives (pic2d .SPF_, pic3d .SPL/.SPD, the hashed .pkb packs,
+whose entries are named as tools/ntr/image.py HASHED_NAMES lists them, and the PackNum .pkb packs
+of 2D pictures, whose entries are <pack><key>.pac, e.g. mbd_c051.pac) as an indexed PNG,
 <archive>/<entry>.png, to look at; it is game data, so only under build/.
 
 A translation keeps its images in images.json: archive -> entry -> list of edits on the
@@ -19,13 +20,20 @@ retail picture (pixel coordinates, as export --retail shows it; for a 2D picture
 
 erase takes out the old text: each pixel of an "ink" colour in the rectangle takes the colour
 of the nearest pixel of the row that is not ink; without "ink", the whole row takes the colour
-of its pixel in column "from" (by default the one left of the rectangle). With "under"
+of its pixel in column "from" (by default the one left of the rectangle), or with "fill" every
+pixel takes that colour (0, see-through, for text that reaches both sides of the picture). With "under"
 ("archive:entry", a retail picture with the same background and the text elsewhere), an ink
-pixel takes that picture's pixel when it is not ink. With "rows": [top, bottom] (a band of
+pixel takes that picture's pixel when it is not ink. "under": "base" is for a picture the base
+redrew with its own text over the same background (same size and palette, as for keep): only
+the old letters go, the ink pixels whose colour is not the base's there and those joined to
+them by ink, two steps at most (the ink the two share elsewhere, like an icon, stays); each takes
+the base's pixel when that one is not ink (as the colour the picture has where the two agree, if
+the base's colours are a little off), else the nearest pixel of its row that is not ink (or,
+past 12 pixels, of its column). With "rows": [top, bottom] (a band of
 clean rows of the picture, for a background that changes along the row, like upright stripes),
 every pixel of the rectangle (only the ink ones, with "ink") takes the pixel of its column in
 that band, the band's rows taken in turn from the top of the rectangle. text is drawn with
-a font of the mod (FONT12 by default; "font": "FONT8"), centred in box ("align": "left"), one
+a font of the mod (FONT12 by default; "font": "FONT8"), centred in box ("align": "left" or "right"), one
 letter after the other with "gap" pixels between them (1), rows ("\\n") "line" pixels apart
 (the font's height), with a shadow to the right and below ("shadow", a colour) or a line
 all around ("outline"); "scale": 2 draws each pixel of the font as 2x2 ([1, 2] as 1x2, for
@@ -56,6 +64,7 @@ import fnmatch
 import json
 import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -63,20 +72,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import language  # noqa: E402
 import text as texttool  # noqa: E402
 from ntr import lz10  # noqa: E402
-from ntr.image import (Glyphs, ImageError, Picture, is_hashed, read_hashed, read_spf, read_spl,  # noqa: E402
+from ntr.image import (Glyphs, ImageError, Picture, colours, is_hashed, read_hashed, read_spf, read_spl,  # noqa: E402
                        write_hashed, write_spf, write_spl)
 from ntr.png import PngError, read_png  # noqa: E402
-from ntr.text import codes, encode, fit_font  # noqa: E402
+from ntr.text import codes, encode, fit_font, read_pack, write_pack  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = "data_iz"
+# Cells per row of the pictures of a PackNum pack (all of one size; the map does not say it).
+PACK_CELLS = {"pic2d/cmd/mbd_c.pkb": 14, "pic2d/cmd/tcd_c.pkb": 17,
+              # team names (the key is the team's number, as in BinderData_O and PracticeGame) and the
+              # fields (wgd_s, the key is the field's number)
+              "pic2d/team/po_n.pkb": 12, "pic2d/team/po_s.pkb": 32, "pic2d/team/po_t.pkb": 32,
+              "pic2d/team/gmdn_s.pkb": 14, "pic2d/team/mgu_td.pkb": 15, "pic2d/field/wgd_s.pkb": 26}
 SHADOW = ((1, 0), (0, 1), (1, 1))
 OUTLINE = tuple((dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy)
 
 
 def archives(game: texttool.Game) -> list[str]:
-    """pic2d .SPF_, pic3d archives (without .SPL/.SPD), pic3d .pkb packs with a hashed index and
-    lone .pac_ pictures, as paths under data_iz."""
+    """pic2d .SPF_, pic3d archives (without .SPL/.SPD), pic3d .pkb packs with a hashed index, the
+    PackNum .pkb packs of 2D pictures (PACK_CELLS) and lone .pac_ pictures, as paths under data_iz."""
     out = []
     for rel, _ in game.rom.files():
         rel = rel.lstrip("/")
@@ -89,6 +104,8 @@ def archives(game: texttool.Game) -> list[str]:
             out.append(rel[:-4])
         elif rel.startswith("pic3d/") and rel.endswith(".pkb") and is_hashed(game.retail(f"{DATA}/{rel[:-4]}.pkh")):
             out.append(rel)
+        elif rel in PACK_CELLS:
+            out.append(rel)
     return sorted(out)
 
 
@@ -99,6 +116,10 @@ def load(get, arc: str) -> tuple[str, list[tuple[str, bytes]]]:
         return arc[3:5], [(arc.rsplit("/", 1)[-1], lz10.try_decompress(d) or d)]
     if arc.endswith(".SPF_"):
         return "2d", read_spf(get(f"{DATA}/{arc}"))
+    if arc in PACK_CELLS:
+        stem = arc.rsplit("/", 1)[-1][:-4]
+        return "2d", [(f"{stem}{key:03d}.pac", lz10.try_decompress(d) or d if d[:1] == b"\x10" else d)
+                      for key, d in read_pack(get(f"{DATA}/{arc[:-4]}.pkh"), get(f"{DATA}/{arc}"))]
     if arc.endswith(".pkb"):
         entries = read_hashed(get(f"{DATA}/{arc[:-4]}.pkh"), get(f"{DATA}/{arc}"))
         return "3d", [(n, lz10.decompress(d) if d[:1] == b"\x10" else d) for n, d in entries]
@@ -112,6 +133,19 @@ def save(get, arc: str, new: dict[str, bytes]) -> dict[str, bytes]:
         return {f"{DATA}/{arc}": lz10.compress(new[arc.rsplit("/", 1)[-1]])}
     if arc.endswith(".SPF_"):
         return {f"{DATA}/{arc}": write_spf(get(f"{DATA}/{arc}"), new)}
+    if arc in PACK_CELLS:
+        # an entry keeps at least its old size (the packs have pictures of one size, padded alike)
+        pkh, pkb = get(f"{DATA}/{arc[:-4]}.pkh"), get(f"{DATA}/{arc}")
+        stem = arc.rsplit("/", 1)[-1][:-4]
+        entries = []
+        for key, d in read_pack(pkh, pkb):
+            n = new.get(f"{stem}{key:03d}.pac")
+            if n is not None:
+                n = lz10.compress(n) if d[:1] == b"\x10" else n
+                d = n + bytes(max(0, len(d) - len(n)))
+            entries.append((key, d))
+        pkh, pkb = write_pack(pkh, entries)
+        return {f"{DATA}/{arc[:-4]}.pkh": pkh, f"{DATA}/{arc}": pkb}
     if arc.endswith(".pkb"):
         pkh, pkb = get(f"{DATA}/{arc[:-4]}.pkh"), get(f"{DATA}/{arc}")
         stored = dict(read_hashed(pkh, pkb))
@@ -137,7 +171,7 @@ def cmd_export(args) -> int:
             if ".PAC" not in name.upper():
                 continue
             try:
-                pic = Picture(d, kind)
+                pic = Picture(d, kind, PACK_CELLS.get(arc))
             except (ImageError, ValueError, IndexError, struct.error) as e:
                 print(f"{arc}:{name}: skipped ({e})")
                 continue
@@ -164,7 +198,7 @@ class Painter:
         if ref not in self.others:
             arc, name = ref.rsplit(":", 1)
             kind, entries = load(self.game.retail, arc)
-            self.others[ref] = Picture(dict(entries)[name], kind)
+            self.others[ref] = Picture(dict(entries)[name], kind, PACK_CELLS.get(arc))
         return self.others[ref]
 
     def glyphs(self, name: str) -> Glyphs:
@@ -190,7 +224,7 @@ class Painter:
         for row in rows:
             cs = list(codes(encode(row)))
             width = sum((g.font.advance(c) - 1) * k + gap + e.get("bold", 0) for c in cs) - gap
-            x = bx if e.get("align") == "left" else bx + (bw - width) // 2
+            x = {"left": bx, "right": bx + bw - width}.get(e.get("align"), bx + (bw - width) // 2)
             for c in cs:
                 out.append((x, y, c))
                 x += (g.font.advance(c) - 1) * k + gap + e.get("bold", 0)
@@ -215,6 +249,8 @@ class Painter:
     def problems(self, pic: Picture, e: dict) -> list[str]:
         out = []
         if "text" in e:
+            if "colour" not in e:
+                return out + [f"{e['text']!r} has no colour"]
             g = self.glyphs(e.get("font", "FONT12"))
             bx, by, bw, bh = e["box"]
             missing = [c for _, _, c in self.layout(e) if c not in g.font.glyph]
@@ -236,13 +272,60 @@ class Painter:
                 x, y, w, h = e[key]
                 if x < 0 or y < 0 or x + w > pic.w or y + h > pic.h:
                     out.append(f"{key} {e[key]} outside the {pic.w}x{pic.h} picture")
-        if "keep" in e:
+        if "keep" in e or e.get("under") == "base":
             b = self.base
             if b is None or (b.w, b.h, b.bpp, b.pal) != (pic.w, pic.h, pic.bpp, pic.pal):
-                out.append("keep: the mod's picture has another size or palette")
+                out.append(f"{'keep' if 'keep' in e else 'under'}: the mod's picture has another size or palette")
         if "rows" in e and not 0 <= e["rows"][0] <= e["rows"][1] < pic.h:
             out.append(f"rows {e['rows']} outside the {pic.w}x{pic.h} picture")
         return out
+
+    def erase_letters(self, pic: Picture, e: dict):
+        """erase with "under": "base": the old letters, the ink pixels unlike the base's and those
+        joined to them by ink (two steps at most, so a line of ink colour is not followed), take
+        the base's pixel or the nearest one, along the row or the column, that is not ink."""
+        x0, y0, w, h = e["erase"]
+        ink, rows, base = set(e["ink"]), pic.rows, self.base.rows
+        rgb = colours(pic.pal)
+        is_ink = (lambda c: c % 16 in ink) if pic.bpp == 4 else (lambda c: c in ink)
+        far = lambda a, b: sum(abs(i - j) for i, j in zip(rgb[a], rgb[b])) > 24
+        box = {(x, y) for y in range(y0, y0 + h) for x in range(x0, x0 + w) if is_ink(rows[y][x])}
+        todo = [p for p in box if far(rows[p[1]][p[0]], base[p[1]][p[0]])]
+        old = set(todo)
+        for _ in range(2):
+            step = []
+            for x, y in todo:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        q = (x + dx, y + dy)
+                        if q in box and q not in old:
+                            old.add(q)
+                            step.append(q)
+            todo = step
+        # the base may have its colours a little off (requantised): each base colour stands for
+        # the picture's colour most often found where the two agree
+        # there, row by row (a gradient changes colour down the rectangle)
+        seen: dict[tuple[int, int], Counter] = {}
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                a, b = rows[y][x], base[y][x]
+                if not far(a, b) and not is_ink(a):
+                    seen.setdefault((y, b), Counter())[a] += 1
+        same = {k: c.most_common(1)[0][0] for k, c in seen.items()}
+        before = [r[:] for r in rows]
+        ok = lambda x, y: 0 <= x < pic.w and 0 <= y < pic.h and (x, y) not in old and not is_ink(before[y][x])
+        for x, y in old:
+            if not is_ink(base[y][x]):
+                rows[y][x] = same.get((y, base[y][x]), base[y][x])
+                continue
+            # along the row first (backgrounds are mostly bands across), then the column too
+            ways = [((x - d, y), (x + d, y)) for d in range(1, 13)]
+            ways += [((x - d, y), (x + d, y), (x, y - d), (x, y + d)) for d in range(1, max(pic.w, pic.h))]
+            for way in ways:
+                near = [(a, b) for a, b in way if ok(a, b)]
+                if near:
+                    rows[y][x] = before[near[0][1]][near[0][0]]
+                    break
 
     def paint(self, pic: Picture, e: dict):
         rows = pic.rows
@@ -258,11 +341,16 @@ class Painter:
                         if not ink or (row[x] % 16 in ink if pic.bpp == 4 else row[x] in ink):
                             row[x] = band[x]
                     continue
+                if "fill" in e:
+                    row[x0:x0 + w] = [pic.bank(x, y) + e["fill"] for x in range(x0, x0 + w)]
+                    continue
                 if not ink:
                     row[x0:x0 + w] = [row[e.get("from", x0 - 1)]] * w
                     continue
+                if e.get("under") == "base":
+                    break
                 old = row[:]
-                under = self.other(e["under"]).rows[y] if "under" in e else None
+                under = (self.base if e.get("under") == "base" else self.other(e["under"])).rows[y] if "under" in e else None
                 for x in range(x0, x0 + w):
                     if old[x] % 16 in ink if pic.bpp == 4 else old[x] in ink:
                         if under and (under[x] % 16 not in ink if pic.bpp == 4 else under[x] not in ink):
@@ -274,6 +362,8 @@ class Painter:
                             if near:
                                 row[x] = old[near[0]]
                                 break
+        if "erase" in e and e.get("under") == "base" and "ink" in e and "rows" not in e and "fill" not in e:
+            self.erase_letters(pic, e)
         if "keep" in e:
             x0, y0, w, h = e["keep"]
             for y in range(y0, y0 + h):
@@ -370,10 +460,10 @@ def pictures(game: texttool.Game, folder: Path):
             if name not in stored:
                 bad.append(f"{arc}: no entry {name}")
                 continue
-            width = spec.get("width") if isinstance(spec, dict) else None
+            width = spec.get("width") if isinstance(spec, dict) else PACK_CELLS.get(arc)
             pic = Picture(stored[name], kind, width)
             painter.base = None
-            if any("keep" in e for e in (spec["edits"] if isinstance(spec, dict) else spec)):
+            if any("keep" in e or e.get("under") == "base" for e in (spec["edits"] if isinstance(spec, dict) else spec)):
                 if based is None:
                     based = dict(load(game.modded, arc)[1])
                 painter.base = Picture(based[name], kind, width) if name in based else None

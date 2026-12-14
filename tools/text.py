@@ -74,8 +74,11 @@ RECORDS = {**{f"PracticeGame{n}F.dat": (0x4A, ((0x0C, 22), (0x26, 22)), None) fo
 # the folder of a record table, when it is not logic/
 RECORD_DIRS = {"blogpost.dat": SCRIPT, "blogres.dat": SCRIPT}
 # rows and pixels of a field, measured in the game when the originals' are narrower than the box:
-# the blog's title (the list of posts, from x = 30), body (x = 63 to 251) and comment (x = 2 to 193)
-RECORD_BOXES = {("blogpost.dat", 0x08): (1, 200), ("blogpost.dat", 0x4A): (5, 186), ("blogres.dat", 0x08): (2, 190)}
+# the blog's title (the list of posts, from x = 30), body (x = 63 to 251) and comment (x = 2 to 193); the
+# name the lists show (the friends list, from x = 49 to the key at x = 112; the top screen's cards and the
+# duel draw it in FONT8 and cut it after 10 letters, and at 40 pixels on the duel's right side)
+RECORD_BOXES = {("blogpost.dat", 0x08): (1, 200), ("blogpost.dat", 0x4A): (5, 186), ("blogres.dat", 0x08): (2, 190),
+                ("unitbase.dat", 0x1C): (1, 64)}
 # record tables whose fields are measured each against its own originals (not against all of them)
 FIELD_RULES = {"unitbase.dat", "unitbase_npc.dat", "blogpost.dat"}
 # pixels the game draws after the field of a record table (the translation puts "Copa" first)

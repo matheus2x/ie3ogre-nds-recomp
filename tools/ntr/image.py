@@ -10,8 +10,10 @@ PAC: u32 count (3), (u32 offset, u32 size) of each section, u32 end; sections 0x
 - 2D (pic2d .PAC): palette (BGR555), map (u16 per 8x8 cell: tile, h/v flip in bits 10/11, palette
   bank in 12-15), tiles (4 bpp, or 8 bpp when the palette has more than 128 colours). The map
   does not say its width: guess_width finds it by the seams between cells.
-- 3D (pic3d .PAC_, LZ10): texture (4 bpp, linear), palette, then u16 frame count, u8 log2(width) - 3,
-  u8 log2(height) - 3, u32, and (x, y, w, h) u16 of each frame (the pieces the menu shows).
+- 3D (pic3d .PAC_, LZ10): texture (linear), palette, then u16 frame count, u8 log2(width) - 3,
+  u8 log2(height) - 3, u32 texture format (3: 4 bpp; 4: 8 bpp, 256 colours, as most 256x192 screens
+  of pic3d/script; 2: 2 bpp), and (x, y, w, h) u16 of each frame (the pieces the menu shows). The
+  texture of a screen is 192 rows, though its size says 256.
 
 Fonts (data_iz/font/*.NFTR): CGLP holds the glyphs (cell width, height, bytes per glyph, bits per
 pixel, rows MSB first); CWDH gives (left, glyph width, advance) of each glyph.
@@ -153,6 +155,10 @@ def colours(pal: bytes) -> list[tuple[int, int, int]]:
             for c in struct.unpack_from(f"<{len(pal) // 2}H", pal)]
 
 
+# bits per texel of the 3D texture formats the pictures use (the u32 after the sizes in the last section)
+TEXTURE_BPP = {2: 2, 3: 4, 4: 8}
+
+
 class Picture:
     """Pixels as palette indices (rows of lists), from a 2D or a 3D PAC, and back."""
 
@@ -161,11 +167,16 @@ class Picture:
         parts = sections(pac)
         if kind == "3d":
             px, self.pal, self.params = parts
-            self.w, self.h = 8 << self.params[2], 8 << self.params[3]
-            self.bpp = len(px) * 8 // (self.w * self.h)
-            if self.bpp != 4:
-                raise ImageError(f"{self.bpp} bpp texture")
-            self.rows = [[px[(y * self.w + x) // 2] >> (4 * (x & 1)) & 15 for x in range(self.w)]
+            fmt = struct.unpack_from("<I", self.params, 4)[0]
+            if fmt not in TEXTURE_BPP:
+                raise ImageError(f"texture format {fmt}")
+            self.bpp, self.w = TEXTURE_BPP[fmt], 8 << self.params[2]
+            # the height is the data's: a 256x192 screen says 256 (the size of its texture slot)
+            self.h = min(8 << self.params[3], len(px) * 8 // (self.bpp * self.w))
+            if not self.h:
+                raise ImageError(f"{len(px)} bytes, not one row")
+            per, mask = 8 // self.bpp, (1 << self.bpp) - 1
+            self.rows = [[px[(y * self.w + x) // per] >> (self.bpp * (x % per)) & mask for x in range(self.w)]
                          for y in range(self.h)]
             n = struct.unpack_from("<H", self.params)[0]
             self.frames = [struct.unpack_from("<4H", self.params, 8 + 8 * i) for i in range(n)]
@@ -206,10 +217,12 @@ class Picture:
 
     def encode(self) -> bytes:
         if self.kind == "3d":
-            px = bytearray(self.w * self.h // 2)
+            per, mask = 8 // self.bpp, (1 << self.bpp) - 1
+            px = bytearray(sections(self.pac)[0])  # data past the rows (a few textures have more) stays
+            px[:self.w * self.h // per] = bytes(self.w * self.h // per)
             for y, row in enumerate(self.rows):
                 for x, c in enumerate(row):
-                    px[(y * self.w + x) // 2] |= (c & 15) << (4 * (x & 1))
+                    px[(y * self.w + x) // per] |= (c & mask) << (self.bpp * (x % per))
             return join_sections(self.pac, [bytes(px), self.pal, self.params])
         tiles: dict[bytes, int] = {}
         out = bytearray()
@@ -248,7 +261,7 @@ class Picture:
         if (w, h) != (self.w, self.h):
             raise ImageError(f"the PNG is {w}x{h}, the picture {self.w}x{self.h}")
         pal = colours(self.pal)
-        span = 256 if self.bpp == 8 else 16
+        span = 1 << self.bpp if self.kind == "3d" else 256 if self.bpp == 8 else 16
         near = 0
         for y in range(h):
             for x in range(w):
@@ -268,7 +281,7 @@ class Picture:
         """The palette index, among the colours the pixel can take (not the see-through 0 of its
         bank), whose colour is nearest to rgb."""
         pal = pal or colours(self.pal)
-        span = span or (256 if self.bpp == 8 else 16)
+        span = span or (1 << self.bpp if self.kind == "3d" else 256 if self.bpp == 8 else 16)
         first = self.bank(x, y)
         r, g, b = rgb
         return min(range(first + 1, min(first + span, len(pal))),
