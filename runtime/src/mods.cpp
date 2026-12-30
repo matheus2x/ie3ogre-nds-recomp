@@ -16,6 +16,10 @@
 //                        picks the font set ("default": the game's letters). Without it, the
 //                        first set is used.
 //
+// The language of the game's text ([game] language, a package of languages/ in this same
+// format: ntr/languages.h) goes under all of them. The same translation turned on as a mod
+// too is laid only once, the newer of the two.
+//
 // Nothing is copied into boej.pak: the mods' files go at ROM offsets past the end of the
 // image and patched copies of the FAT and of the overlay table point the game at them
 // (rom_override). The game reads them like any other file, so a mod may change sizes.
@@ -39,6 +43,7 @@
 
 #include <SDL3/SDL_stdinc.h>
 #include <ntr/json.h>
+#include <ntr/languages.h>
 #include <ntr/mod_settings.h>
 #include <ntr/nitro.h>
 #include <ntr/package.h>
@@ -76,7 +81,9 @@ struct ModOverlay {
 };
 
 struct Mod {
-    std::string folder;  // the name in mods/: a folder or "name.zip"
+    std::string folder;  // the name in mods/ (or languages/): a folder or "name.zip"
+    std::string path;    // where it is
+    std::string language;  // its code when it is the game's language; "" for a mod
     std::shared_ptr<ModPackage> package;
     std::vector<ModFile> files;
     std::vector<ModOverlay> overlays;
@@ -95,6 +102,7 @@ struct HdSet {
     std::map<std::string, int> fonts;
 };
 struct ActiveMod {
+    std::string language;  // its code: the options are in the Game language page, not in Mods
     std::string name, version;
     std::vector<ModSetting> settings;
     std::vector<HdSet> hd;
@@ -156,20 +164,22 @@ bool is_zip_name(const std::string& name) { return ends_with(name, ".zip"); }
 
 // Reads the mod; problems go into its errors and warnings. With `verify`, every zipped file
 // is inflated and checked (boej --check-mods); otherwise that waits for the game to read it.
-Mod scan_mod(const std::string& folder, const std::map<std::string, const NitroFile*>& by_path,
+Mod scan_mod(const std::string& path, const std::map<std::string, const NitroFile*>& by_path,
              const std::vector<NitroOverlay>& overlays, bool verify) {
     Mod mod;
+    const std::string folder = path.substr(path.find_last_of('/') + 1);
     mod.folder = folder;
+    mod.path = path;
     mod.package = std::make_shared<ModPackage>();
     std::error_code ec;
-    fs::path where = fs_path(mods_dir() + folder);
+    fs::path where = fs_path(path);
     if (!fs::is_directory(where, ec) && !(is_zip_name(folder) && fs::is_regular_file(where, ec))) {
         mod.errors.push_back(L("not in mods/ (a folder or a .zip)", "não existe em mods/ (uma pasta ou um .zip)"));
         return mod;
     }
     if (folder.find(',') != std::string::npos) mod.errors.push_back(L("the name cannot have a comma", "o nome não pode ter vírgula"));
     std::string error;
-    if (!mod.package->open(mods_dir() + folder, error)) {
+    if (!mod.package->open(path, error)) {
         mod.errors.push_back(error);
         return mod;
     }
@@ -327,13 +337,14 @@ Mod scan_mod(const std::string& folder, const std::map<std::string, const NitroF
 
 // A bad name (boej.ini saved in another encoding than UTF-8) makes the file system throw:
 // the mod gets an error and the game opens without it.
-Mod scan(const std::string& folder, const std::map<std::string, const NitroFile*>& by_path,
+Mod scan(const std::string& path, const std::map<std::string, const NitroFile*>& by_path,
          const std::vector<NitroOverlay>& overlays, bool verify) {
     try {
-        return scan_mod(folder, by_path, overlays, verify);
+        return scan_mod(path, by_path, overlays, verify);
     } catch (const std::exception& e) {
         Mod mod;
-        mod.folder = folder;
+        mod.folder = path.substr(path.find_last_of('/') + 1);
+        mod.path = path;
         mod.errors.push_back(L("could not read the mod (is boej.ini in UTF-8?): ", "não foi possível ler o mod (o boej.ini está em UTF-8?): ") +
                                  std::string(e.what()));
         return mod;
@@ -357,6 +368,43 @@ Game read_game() {
 std::vector<std::string> enabled_list(const Config& config) {
     if (const char* env = SDL_getenv("NTR_MODS")) return split_list(env);  // UTF-8 on Windows too
     return split_list(config.get("mods", "enabled"));
+}
+
+// The package of the language chosen in the settings (NTR_LANGUAGE has priority), scanned like
+// a mod; none for the original one or a language that is not in languages/.
+std::vector<Mod> scan_language(const Config& config, const Game& game, bool verify) {
+    std::vector<Mod> out;
+    const char* env = SDL_getenv("NTR_LANGUAGE");
+    std::string code = env ? env : game_language(config);
+    if (lower(code) == kOriginalLanguage) return out;
+    std::vector<GameLanguage> languages = game_languages(host_base_path());
+    const GameLanguage* chosen = find_language(languages, code);
+    if (!chosen) {
+        NTR_LOG("[mods] no translation \"%s\" in languages/: the game stays in Japanese\n", code.c_str());
+        return out;
+    }
+    out.push_back(scan(chosen->path, game.by_path, game.overlays, verify));
+    out.back().language = chosen->code;
+    return out;
+}
+
+// mods[0] may be the language: when the same translation (by the name in mod.ini: the old
+// versions have no type) is also on as a mod, only the newer of the two stays, as the language.
+void drop_repeated_language(std::vector<Mod>& mods) {
+    if (mods.empty() || mods[0].language.empty()) return;
+    size_t keep = 0;
+    for (size_t i = 1; i < mods.size(); i++) {
+        if (mods[i].name != mods[0].name || !mods[i].errors.empty()) continue;
+        if (!mods[keep].errors.empty() || newer_version(mods[i].version, mods[keep].version)) keep = i;
+    }
+    const std::string name = mods[0].name, language = mods[0].language, kept = mods[keep].path;
+    mods[keep].language = language;
+    std::erase_if(mods, [&](const Mod& m) {
+        if (m.name != name || !m.errors.empty() || m.path == kept) return false;
+        NTR_LOG("[mods] %s v%s left out: the game's language is that translation, from %s\n", m.path.c_str(),
+                m.version.c_str(), kept.c_str());
+        return true;
+    });
 }
 
 // Later mods win: for each file or overlay, which mod gives it, and a warning for the mod
@@ -390,7 +438,7 @@ void resolve(std::vector<Mod>& mods, std::map<uint16_t, const ModFile*>& files,
 // text, not as an index: a save made with a translation shows its letters as "?" without it
 // (the original font has no such codes), and an older save shows Japanese with it. Those texts
 // come from instructions of the event scripts (data_iz/script/eve.pkb), so every version of
-// them is known: the game's and that of each mod in mods/, on or off. A text that belongs to
+// them is known: the game's and that of each language and each mod in mods/, on or off. A text that belongs to
 // none of the scripts in use is swapped for the one the same instruction has in them
 // (saved_text_fix, called where the top screen draws it).
 
@@ -495,25 +543,30 @@ std::shared_ptr<const SavedTexts> build_saved_texts(const std::vector<std::strin
     };
     const Version game{rom_image().bytes(index->start, index->end - index->start),
                        rom_image().bytes(events->start, events->end - events->start)};
-    std::map<std::string, Version> mods;  // every mod in mods/ that changes the scripts
+    std::map<std::string, Version> mods;  // by path: every language and mod that changes the scripts
     std::error_code ec;
+    std::vector<std::string> paths;
+    for (const GameLanguage& g : game_languages(host_base_path())) paths.push_back(g.path);
     for (const auto& entry : fs::directory_iterator(fs_path(mods_dir()), ec)) {
         std::string name = utf8_string(entry.path().filename());
         if (name[0] == '.' || !(entry.is_directory(ec) || (entry.is_regular_file(ec) && is_zip_name(name)))) continue;
+        paths.push_back(mods_dir() + name);
+    }
+    for (const std::string& path : paths) {
         ModPackage pkg;
         std::string error;
         Version v;
-        if (!pkg.open(mods_dir() + name, error)) continue;
+        if (!pkg.open(path, error)) continue;
         bool has_pkh = mod_file_bytes(pkg, *index, v.pkh), has_pkb = mod_file_bytes(pkg, *events, v.pkb);
-        if (has_pkh || has_pkb) mods[name] = std::move(v);
+        if (has_pkh || has_pkb) mods[path] = std::move(v);
     }
     auto strings = [&](const Version& v) {
         return saved_strings(v.pkh.empty() ? game.pkh : v.pkh, v.pkb.empty() ? game.pkb : v.pkb);
     };
     // In use: a later mod wins, file by file, as in mods_apply.
     Version use;
-    for (const std::string& folder : in_use) {
-        if (auto it = mods.find(folder); it != mods.end()) {
+    for (const std::string& path : in_use) {
+        if (auto it = mods.find(path); it != mods.end()) {
             if (!it->second.pkh.empty()) use.pkh = it->second.pkh;
             if (!it->second.pkb.empty()) use.pkb = it->second.pkb;
         }
@@ -591,7 +644,8 @@ std::vector<HdSet> load_hd_fonts(const Mod& mod) {
 
 std::vector<std::string> apply_mods() {
     std::vector<std::string> enabled = enabled_list(host_config());
-    if (enabled.empty()) return {};
+    const char* language_env = SDL_getenv("NTR_LANGUAGE");
+    if (enabled.empty() && lower(language_env ? language_env : game_language(host_config())) == kOriginalLanguage) return {};
     Game game = read_game();
     if (game.files.empty()) {
         NTR_LOG("[mods] the file table of the game could not be read; mods are off\n");
@@ -600,7 +654,9 @@ std::vector<std::string> apply_mods() {
     // Mods are scanned once and kept: the game reads their files (mapped, or inflated on
     // demand) while it runs.
     static std::vector<Mod> mods;
-    for (const std::string& folder : enabled) mods.push_back(scan(folder, game.by_path, game.overlays, false));
+    mods = scan_language(host_config(), game, false);
+    for (const std::string& folder : enabled) mods.push_back(scan(mods_dir() + folder, game.by_path, game.overlays, false));
+    drop_repeated_language(mods);
     std::map<uint16_t, const ModFile*> files;
     std::map<size_t, const ModOverlay*> overlays;
     resolve(mods, files, overlays);
@@ -618,12 +674,16 @@ std::vector<std::string> apply_mods() {
         NTR_LOG("[mods] %s%s%s: %zu files, %zu overlays\n", mod.folder.c_str(), mod.version.empty() ? "" : " v",
                 mod.version.c_str(), mod.files.size(), mod.overlays.size());
         h = fnv(h, &mod.fingerprint, sizeof mod.fingerprint);
-        in_use.push_back(mod.folder);
+        in_use.push_back(mod.path);
+        if (!mod.language.empty()) {
+            session_info("idioma", mod.folder + (mod.version.empty() ? "" : " v" + mod.version));
+            continue;
+        }
         used += (used.empty() ? "" : ", ") + mod.folder + (mod.version.empty() ? "" : " v" + mod.version);
     }
     session_info("mods", used.empty() ? "nenhum" : used);
     for (const Mod& mod : mods) {
-        if (mod.errors.empty()) g_active_mods.push_back({mod.name, mod.version, mod.settings, load_hd_fonts(mod)});
+        if (mod.errors.empty()) g_active_mods.push_back({mod.language, mod.name, mod.version, mod.settings, load_hd_fonts(mod)});
     }
     mods_apply_settings(host_config());
     if (files.empty() && overlays.empty()) return in_use;
@@ -738,9 +798,16 @@ void mods_apply_settings(const Config& config) {
 std::vector<ModSettings> mods_settings() {
     std::vector<ModSettings> out;
     for (const ActiveMod& mod : g_active_mods) {
-        if (!mod.settings.empty()) out.push_back({mod.name, mod.version, true, mod.settings});
+        if (!mod.settings.empty() && mod.language.empty()) out.push_back({mod.name, mod.version, true, mod.settings});
     }
     return out;
+}
+
+std::string mods_language() {
+    for (const ActiveMod& mod : g_active_mods) {
+        if (!mod.language.empty()) return mod.language;
+    }
+    return kOriginalLanguage;
 }
 
 void saved_text_fix(uint32_t text, uint32_t copy, uint32_t size) {
@@ -795,17 +862,23 @@ int mods_check(const std::string& pak_path) {
     std::sort(folders.begin(), folders.end());
     // Enabled ones first, in their order, so conflicts come out as in the game.
     std::vector<Mod> mods;
-    for (const std::string& folder : enabled) mods.push_back(scan(folder, game.by_path, game.overlays, true));
+    for (const std::string& folder : enabled) mods.push_back(scan(mods_dir() + folder, game.by_path, game.overlays, true));
     for (const std::string& folder : folders) {
         if (std::find(enabled.begin(), enabled.end(), folder) == enabled.end()) {
-            mods.push_back(scan(folder, game.by_path, game.overlays, true));
+            mods.push_back(scan(mods_dir() + folder, game.by_path, game.overlays, true));
         }
     }
-    std::vector<Mod> on(mods.begin(), mods.begin() + std::ptrdiff_t(enabled.size()));
+    // The language goes under them, so a mod over a translated file is told so.
+    std::vector<Mod> on = scan_language(config, game, false);
+    if (!on.empty() && std::any_of(mods.begin(), mods.begin() + std::ptrdiff_t(enabled.size()),
+                                   [&](const Mod& m) { return m.name == on[0].name; }))
+        on.clear();  // the same translation is on as a mod: laid once (drop_repeated_language)
+    const std::ptrdiff_t first = std::ptrdiff_t(on.size());
+    on.insert(on.end(), mods.begin(), mods.begin() + std::ptrdiff_t(enabled.size()));
     std::map<uint16_t, const ModFile*> files;
     std::map<size_t, const ModOverlay*> overlays;
     resolve(on, files, overlays);
-    std::copy(on.begin(), on.end(), mods.begin());
+    std::copy(on.begin() + first, on.end(), mods.begin());
     for (size_t i = 0; i < mods.size(); i++) {
         const Mod& m = mods[i];
         std::printf("mod\t%s\t%d\t%zu\t%zu\t%zu\t%zu\n", m.folder.c_str(), i < enabled.size() ? 1 : 0, m.files.size(),

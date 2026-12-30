@@ -30,7 +30,7 @@ mod gets hd/fonts.json, settings.json and the files, with the licence next to ea
 pictures the folder of whole pictures drawn anew, <archive>/<entry>.png as tools/image.py export
 writes them (images/pic3d/option/OPDN_B01.PAC_.png); images.json edits are drawn over them.
 name, version, author and description go into the mod.ini of the mod; mod is its folder
-under mods/. base is the layer the mod is built on, translations/bases/<base> (patches as in a
+under mods/ (a translation that ships with the port is in languages/<language> instead). base is the layer the mod is built on, translations/bases/<base> (patches as in a
 mod, files/ and overlays/): without base, the game itself (a new language); CyberLife is the fan
 translation's 1.0, under PT-BR and the languages copied from it (the places of their .json files
 are positions in its layout; tools/text.py place_map turns them into the game's).

@@ -46,24 +46,24 @@ O `boej.exe` fica de fora: é compilado no PC de cada jogador, nunca é distribu
 
 ## Próximos: idioma do jogo como opção
 
-Hoje uma tradução é um mod: um `.zip` separado para baixar, adicionar e ligar. O objetivo é o idioma ser **uma
-configuração do port**, com as traduções oficiais já dentro da release.
+O idioma do texto do jogo é **uma configuração do port**, com as traduções oficiais já dentro da release (antes, um mod
+separado para baixar, adicionar e ligar).
 
-- [ ] Uma opção **Idioma do jogo** (`[game] language`), no launcher e no menu de pausa: Japonês (original) ou Português
+- [x] Uma opção **Idioma do jogo** (`[game] language`), no launcher e no menu de pausa: Japonês (original) ou Português
   (Brasil), e outros idiomas conforme forem feitos. Separada do idioma da interface (`[ui] language`)
-- [ ] Traduções oficiais dentro da release e atualizadas com ela, ainda só como patches, sem dados do jogo
-- [ ] A escolha oferecida na primeira preparação do jogo, sugerida pelo idioma do sistema
-- [ ] O idioma aplicado por baixo dos mods, para os outros mods funcionarem em cima de qualquer idioma
+- [x] Traduções oficiais dentro da release e atualizadas com ela, ainda só como patches, sem dados do jogo
+- [x] A escolha oferecida na primeira preparação do jogo, sugerida pelo idioma do sistema
+- [x] O idioma aplicado por baixo dos mods, para os outros mods funcionarem em cima de qualquer idioma
 - [ ] Traduções feitas por outras pessoas (`type = translation`) aparecem na mesma lista, sem nada novo para quem
   traduz: continua editando só `.json` e `.png` ([`TRANSLATING.pt-BR.md`](modding/TRANSLATING.pt-BR.md))
-- [ ] Quem já usa o mod CyberLifePlus passa para a opção automaticamente, sem a tradução aplicada duas vezes
-- [ ] As opções próprias do idioma, como a fonte HD, junto da configuração
+- [x] Quem já usa o mod CyberLifePlus passa para a opção automaticamente, sem a tradução aplicada duas vezes
+- [x] As opções próprias do idioma, como a fonte HD, junto da configuração
 - [ ] Avisar quando um save ou savestate foi feito em outro idioma: savestates só abrem com os mesmos mods, e um save
   feito com uma tradução mostra "????" em alguns nomes sem ela ([`MODS.pt-BR.md`](modding/MODS.pt-BR.md))
-- [ ] Os créditos do CyberLife visíveis no launcher, não só no README do mod
+- [x] Os créditos do CyberLife visíveis no launcher, não só no README do mod
 
-A decidir: se trocar o idioma exige reiniciar o jogo (o mais simples, como nos mods de hoje) e se o `.zip` continua
-sendo publicado à parte.
+A troca do idioma vale quando o jogo abre de novo, como nos mods. O `.zip` do mod não é mais publicado à parte: a tradução
+sai só dentro do pacote da release.
 
 ## A investigar: precisão
 

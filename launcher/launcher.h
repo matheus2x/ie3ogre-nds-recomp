@@ -11,6 +11,7 @@
 //   toolchain/                         the compiler (Windows), downloaded on first use
 //   cache/modules/                     code modules extracted from the dump
 //   boej(.exe), boej.pak               made on the player's PC
+//   languages/                         the release: the translations of the game's text (patches only)
 //   screenshots/                       the game's screenshots, shown in the Gallery
 //   boej.ini, saves/, mods/            settings and player data (saves/: one .sav per save,
 //                                      the one in use chosen under Jogar)
@@ -25,6 +26,7 @@
 #include <vector>
 
 #include <ntr/common.h>
+#include <ntr/languages.h>
 #include <ntr/mod_settings.h>
 
 struct SDL_Renderer;
@@ -106,12 +108,20 @@ void settings_event(const union SDL_Event& ev);
 const ntr::Config& settings();
 void settings_set(const std::string& section, const std::string& key, const std::string& value);  // and saves
 
+// The translations that came with the release (languages/, ntr/languages.h), read once: only
+// an update changes them, and it starts the launcher again.
+const std::vector<ntr::GameLanguage>& languages();
+std::string running_language();  // the one the game started here is running with, "" when it is closed (main.cpp)
+bool game_language_ui();  // the choice of [game] language, for the home screen
+
 // --- mods (mods.cpp) ---------------------------------------------------------------------
 
 void mods_tab(SDL_Window* window);
 std::vector<ntr::ModSettings> mods_settings_list();  // the installed mods with options (the settings' Mods page)
 bool mods_take_settings_request();  // a mod's "Settings" button was clicked (the page is set): show the settings
 void mods_drop(const std::string& path);  // a .zip or a mod folder dropped on the window: copy it to mods/
+// At startup: a translation turned on as a mod that is now one of languages() becomes [game] language.
+void mods_migrate_language();
 int mods_cli(const std::string& command, const std::string& path);  // --install-mod / --mod-from-dump
 
 // --- saves (saves.cpp) ------------------------------------------------------------------

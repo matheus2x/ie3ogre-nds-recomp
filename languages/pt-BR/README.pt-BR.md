@@ -2,13 +2,13 @@
 
 *In English: [`README.md`](README.md).*
 
-Tradução de Inazuma Eleven 3 - Sekai e no Chousen!! The Ogre para o português do Brasil, como mod do
+Tradução de Inazuma Eleven 3 - Sekai e no Chousen!! The Ogre para o português do Brasil, que vem com o
 ie3ogre-recomp.
 
 ## Créditos
 
-- **Tradução original: grupo CyberLife.** Todo o trabalho da tradução até a versão 1.0 deste mod é deles:
-  textos, fontes e imagens traduzidas. A tradução está há meses sem atualizações, e este mod continua de onde
+- **Tradução original: grupo CyberLife.** Todo o trabalho da tradução até a versão 1.0 é deles:
+  textos, fontes e imagens traduzidas. A tradução está há meses sem atualizações, e esta continua de onde
   ela parou.
 - **Continuação:** matheus2x, completando os pontos que ficaram sem tradução.
 - **Fonte do texto em HD:** [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), do Braille
@@ -19,20 +19,22 @@ issue no repositório.
 
 ## Como usar
 
-Coloque o `mod-CyberLifePlus-<versão>.zip` da release na pasta `mods/`, ao lado do jogo, e ligue o mod na aba
-**Mods** do launcher. Para atualizar, adicione o `.zip` novo pelo launcher: ele apaga a versão antiga e deixa a
-nova ligada no lugar dela.
+A tradução vem com o port: escolha Português (Brasil) em **Configurações → Idioma do jogo**, no launcher ou no menu de
+pausa. Quem a tinha ligada como mod não precisa fazer nada: o launcher troca sozinho.
 
-O mod só traz **patches** (`.bps`, só a diferença em relação ao jogo original): ele não contém dados do jogo e
+Até a versão 0.1.42 do port, a tradução era um mod à parte: o último é o 1.32, naquela release. Ele não é mais publicado
+separado; atualizar o port já traz a tradução.
+
+A tradução só traz **patches** (`.bps`, só a diferença em relação ao jogo original): ela não contém dados do jogo e
 precisa do dump retail, o mesmo que o launcher pede. Traz também a fonte do **texto em HD** (`hd/`): com a
-resolução do 3D acima de 1×, escolha a Atkinson Hyperlegible em Configurações → Mods → CyberLifePlus → Fonte do
+resolução do 3D acima de 1×, escolha a Atkinson Hyperlegible em Configurações → Idioma do jogo → Fonte do
 texto (o padrão é a fonte pixelada do jogo) e as letras saem nítidas na resolução alta.
 
 ## Origem
 
 A versão 1.0 foi feita com `tools/mod.py from-dump --patch` a partir do dump com a tradução do CyberLife
 (SHA-1 `a70e9a336f6ea8ff78003938dcd024533f034a68`) sobre o retail
-(SHA-1 `9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`): 512 arquivos e 32 overlays. Aplicado ao retail, o mod
+(SHA-1 `9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`): 512 arquivos e 32 overlays. Aplicada ao retail, ela
 dá exatamente os arquivos do dump traduzido.
 
 ## Versões
@@ -141,14 +143,14 @@ dá exatamente os arquivos do dump traduzido.
 
 ## Como continuar a tradução
 
-Este mod é **gerado** de `translations/pt-BR/` no repositório (não edite os arquivos dele à mão): o
+Esta pasta é **gerada** de `translations/pt-BR/` no repositório (não edite os arquivos dela à mão): o
 `language.json` (nome, versão, autores, as letras acentuadas), os textos em `texts/<grupo>.json` (só o lugar de
 cada fala e o português, sem o texto do jogo), as fontes em `font/` (PNG) e o texto das imagens em `images.json`.
-O `tools/translate.py` confere tudo e gera o mod sobre a base do CyberLife (`translations/bases/CyberLife/`):
+O `tools/translate.py` confere tudo e gera a tradução sobre a base do CyberLife (`translations/bases/CyberLife/`):
 
 ```sh
 # o que ainda está em japonês, com o espaço de cada fala (o texto do jogo só vai para build/)
-python3 tools/text.py extract boej.pak mods/CyberLifePlus build/text --only 3300
+python3 tools/text.py extract boej.pak languages/pt-BR build/text --only 3300
 
 # como um nome ou termo já foi traduzido nas falas prontas
 python3 tools/text.py lookup build/text 円堂 ゴッドハンド
@@ -156,7 +158,7 @@ python3 tools/text.py lookup build/text 円堂 ゴッドハンド
 # escreva as falas em translations/pt-BR/texts/<grupo>.json, {"evet:33000301:4": "Alô?", ...}, e então:
 python3 tools/translate.py check pt-BR
 python3 tools/translate.py build pt-BR --install           # suba antes o "version" do language.json
-python3 tools/text.py survey boej.pak mods/CyberLifePlus     # quanto já está traduzido
+python3 tools/text.py survey boej.pak languages/pt-BR     # quanto já está traduzido
 ```
 
 As regras do texto (espaço, acentos, quebra de linha, nomes) estão em `docs/modding/TRANSLATION-STATUS.pt-BR.md`. Para traduzir o jogo

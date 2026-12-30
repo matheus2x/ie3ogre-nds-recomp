@@ -92,6 +92,8 @@ std::string g_dropped;  // a dump from the file dialog or dropped on the window
 std::string g_dropped_save;  // a save from "Importar save"
 bool g_quit = false;
 bool g_hidden = false;          // the window waits hidden while the game runs
+int g_games = 0;                 // the game started from here and still open
+std::string g_running_language;  // what it reads at start: a later choice waits for the next time
 Uint32 g_game_exited_event = 0;  // pushed by the thread that waits for the game
 
 // The home menu and the pages it opens (the numbers of IE3_LAUNCHER_TAB; Load is "Carregar jogo").
@@ -141,6 +143,9 @@ void play(SDL_Window* window) {
         return;
     }
     NTR_LOG("[launcher] started the game\n");
+    const ntr::GameLanguage* lang = ntr::find_language(languages(), ntr::game_language(settings()));
+    g_running_language = lang ? lang->code : ntr::kOriginalLanguage;
+    g_games++;
     if (!settings().get_bool("launcher", "close_on_play")) return;
     if (settings().get_bool("launcher", "stay_closed")) {
         g_quit = true;
@@ -153,6 +158,7 @@ void play(SDL_Window* window) {
 // The game closed: its pause menu may have changed boej.ini, and a hidden launcher comes back.
 void game_exited(SDL_Window* window) {
     NTR_LOG("[launcher] the game closed\n");
+    g_games = std::max(0, g_games - 1);
     settings_load();
     if (!g_hidden) return;
     g_hidden = false;
@@ -277,10 +283,22 @@ bool menu_item(const char* label, const char* note = nullptr, uint32_t note_colo
     return pressed;
 }
 
+// The game's language, offered while the game is being prepared (later, Settings > Game language).
+void game_language_choice() {
+    if (languages().empty()) return;
+    ImGui::Spacing();
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(L("Game language", "Idioma do jogo"));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 14);
+    game_language_ui();
+}
+
 // Under the title: what the game still needs, the preparation's progress or its result.
 void home_status(Readiness r) {
     if (g_job.running || g_job.finished) {
         job_view();
+        game_language_choice();
         if (g_job.running && ImGui::Button(L("Cancel", "Cancelar"))) g_job.cancel = true;
         return;
     }
@@ -312,6 +330,7 @@ void home_status(Readiness r) {
             break;
     }
     ImGui::PopStyleColor();
+    if (r == Readiness::NeedsDump) game_language_choice();
 }
 
 // A small text button, for the links at the bottom of the home screen.
@@ -368,7 +387,8 @@ void home_screen(SDL_Window* window) {
 
     // What the game needs, or the preparation, between the title and the menu.
     const float status_y = ImGui::GetCursorPosY() + em;
-    const float status_w = std::min(ImGui::GetContentRegionAvail().x - margin, em * 34);
+    // Wider with the dump's text, so the game's language fits under it in the default window.
+    const float status_w = std::min(ImGui::GetContentRegionAvail().x - margin, em * (r == Readiness::NeedsDump ? 48 : 34));
     if (menu_y - status_y > em * 2) {
         ImGui::SetCursorPos(ImVec2(origin.x + margin, status_y));
         ImGui::BeginChild("status", ImVec2(status_w, menu_y - status_y - em * 0.5f));
@@ -535,6 +555,8 @@ void add_japanese_font(float scale) {
 
 }  // namespace
 
+std::string running_language() { return g_games ? g_running_language : ""; }
+
 }  // namespace launcher
 
 int main(int argc, char** argv) {
@@ -557,6 +579,7 @@ int main(int argc, char** argv) {
     }
     NTR_LOG("[launcher] %s in %s (sdk %s)\n", LAUNCHER_VERSION, paths().root.c_str(), sdk_version().c_str());
     update_cleanup();
+    mods_migrate_language();
     {
         std::error_code ec;
         fs::create_directories(ntr::fs_path(paths().screenshots()), ec);  // where the game puts them

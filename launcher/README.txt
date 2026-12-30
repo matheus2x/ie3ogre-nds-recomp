@@ -8,8 +8,13 @@ prepares everything on your computer from a dump of YOUR cartridge.
 LANGUAGE
 The launcher and the pause menu are in English. For Brazilian Portuguese,
 pick "Português (Brasil)" under "Language / Idioma", in the corner of the
-home screen, or under Settings > Launcher. The game itself is the Japanese
-version; the CyberLifePlus mod translates it to Brazilian Portuguese.
+home screen, or under Settings > Launcher.
+The game's own text is another option: "Game language", under Settings (and
+in the pause menu). Japanese is the original; Brazilian Portuguese comes
+with the port, in the "languages" folder (a translation originally made by
+the CyberLife group and continued in this project). The change applies the
+next time the game starts. If you used the CyberLifePlus mod, you are moved
+to this option automatically: the mod is turned off and can be removed.
 
 FIRST TIME
 1. Extract this folder somewhere you can write to (Documents, for example;
@@ -38,9 +43,7 @@ or folder is not changed. The page also creates a mod from a modified dump
 (a translation, for example), as long as its code is the original game's.
 Changes apply the next time the game starts. How to make a mod: see
 docs/modding/MODS.md in the project's repository (address at the end of this file).
-Official mods ship as separate .zip files in the releases (for example
-mod-CyberLifePlus-<version>.zip, the PT-BR translation): put the .zip in
-the "mods" folder without extracting it. To update a mod, add the new .zip
+Mods work on top of any game language. To update a mod, add the new .zip
 under Mods: it takes the old one's place and stays on.
 
 SAVES

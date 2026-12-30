@@ -67,6 +67,9 @@ rewind = true
 rewind_seconds = 30
 ; O save do jogo: um arquivo da pasta saves/ (o launcher escolhe em Jogar).
 save = boej.sav
+; Idioma do texto do jogo: ja (japonês, o original) ou uma das traduções da pasta languages/,
+; como pt-BR (português do Brasil). Vale ao abrir o jogo; os mods ficam por cima.
+language = ja
 
 ; Mods da pasta mods/ que estão ligados: os nomes das pastas e dos .zip, separados por vírgula.
 ; Quando dois mods mudam o mesmo arquivo, vale o que vem depois. A aba Mods do launcher
@@ -75,7 +78,7 @@ save = boej.sav
 enabled =
 
 ; Idioma do launcher e do menu de pausa do jogo: en (inglês) ou pt (português do Brasil).
-; O texto do jogo não muda (para isso, os mods de tradução).
+; O texto do jogo não muda (para isso, [game] language).
 [ui]
 language = en
 ; Aviso no canto da tela quando uma conquista é desbloqueada (a lista fica no menu de pausa

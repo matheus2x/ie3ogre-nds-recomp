@@ -6,13 +6,16 @@
 
 Output in build/release/: ie3ogre-recomp-<version>-<platform>.zip and sha256sums.txt,
 the assets the launcher's updater looks for, and mod-<name>-<version>.zip for each official
-mod in mods/<name>/ (patches only, no game data; the player puts it in the game's mods/
-folder), <version> being the one in its mod.ini. assets.txt lists them for the release workflow.
-A mod that changed since the previous tag without a new version is refused.
+mod in mods/<name>/, if there is any (patches only, no game data; the player puts it in the game's
+mods/ folder), <version> being the one in its mod.ini. assets.txt lists them for the release
+workflow. A mod or a translation (languages/<code>/) that changed since the previous tag without
+a new version is refused.
 The zip holds one folder:
 
   ie3ogre-recomp/
     ie3-launcher(.exe)  SDL3.dll (Windows)  README.txt  LEIA-ME.txt  TERCEIROS.txt  licenses/ (MIT + third parties)
+    languages/<code>.zip  the translations of the game's text, chosen in the launcher (made from
+                        languages/<code>/; patches only)
     achievements/       the local achievements' definitions and icons (ntr/achievements.h)
     sdk/version.txt     the release version (VERSION)
     sdk/manifest.tsv    the recompiler input with {modules}/ paths (tools/analyze.py manifest --template)
@@ -151,13 +154,11 @@ def check_version(folder: Path, version: str):
         sys.exit(f"error: {rel} changed since {since} but mod.ini still says version = {version}")
 
 
-def official_mods(release: Path) -> list[Path]:
-    """mods/<name>/ -> mod-<name>-<version>.zip, as tools/mod.py pack makes it (shown with that
-    name on the release page). Whole game files are refused: an official mod carries only patches (docs/modding/MODS.md)."""
+def checked(parent: Path) -> list[tuple[Path, str]]:
+    """(folder, version) of the mods or translations in parent. Whole game files are refused: what
+    the release carries is only patches (docs/modding/MODS.md)."""
     out = []
-    for folder in sorted((ROOT / "mods").iterdir()) if (ROOT / "mods").is_dir() else []:
-        if not (folder / "mod.ini").is_file():
-            continue
+    for folder in sorted(f.parent for f in parent.glob("*/mod.ini")):
         info = mod.ini((folder / "mod.ini").read_text(encoding="utf-8"))
         version = info.get("version", "")
         if not version:
@@ -166,8 +167,17 @@ def official_mods(release: Path) -> list[Path]:
         whole = [f for kind in ("files", "overlays") for f in (folder / kind).rglob("*")
                  if f.is_file() and f.suffix != ".bps"]
         if whole:
-            sys.exit(f"error: {whole[0]} is a whole game file; official mods carry only patches "
+            sys.exit(f"error: {whole[0]} is a whole game file; the release carries only patches "
                      f"(tools/mod.py patch)")
+        out.append((folder, version))
+    return out
+
+
+def official_mods(release: Path) -> list[Path]:
+    """mods/<name>/ -> mod-<name>-<version>.zip, as tools/mod.py pack makes it (shown with that
+    name on the release page)."""
+    out = []
+    for folder, version in checked(ROOT / "mods"):
         zip_path = release / f"mod-{folder.name}-{version}.zip"
         zip_path.unlink(missing_ok=True)
         mod.pack(folder, zip_path)
@@ -216,6 +226,9 @@ def main() -> int:
     for doc in ("README.txt", "LEIA-ME.txt", "TERCEIROS.txt"):
         shutil.copy2(ROOT / "launcher" / doc, top)
     shutil.copytree(ROOT / "achievements", top / "achievements")
+    checked(ROOT / "languages")
+    mod.pack_languages(ROOT / "languages", top / "languages")
+    mods = official_mods(release)
     licenses = top / "licenses"
     licenses.mkdir()
     shutil.copy2(ROOT / "LICENSE", licenses / "ie3ogre-recomp.txt")
@@ -236,7 +249,6 @@ def main() -> int:
                 info = zipfile.ZipInfo.from_file(f, f.relative_to(stage).as_posix())
                 info.compress_type = zipfile.ZIP_DEFLATED
                 z.writestr(info, f.read_bytes())
-    mods = official_mods(release)
     zips = [zip_path] + mods
     sums = release / "sha256sums.txt"
     names = {z.name for z in zips}

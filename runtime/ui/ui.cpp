@@ -232,7 +232,7 @@ std::string pretty_list(const std::string& value) {
 }
 
 // The page being shown; kept between frames and between the launcher's tabs.
-enum class Page { Extra, Video, Audio, Buttons, Shortcuts, Mods, Launcher };
+enum class Page { Extra, Video, Audio, Buttons, Shortcuts, GameLanguage, Mods, Launcher };
 Page g_page = Page::Video;
 std::string g_mod;  // the mod whose options the Mods page shows ("" = the list of mods)
 size_t g_extra = 0;  // which of the caller's pages, with Page::Extra
@@ -562,6 +562,174 @@ void capture_event(const SDL_Event& ev) {
     }
 }
 
+// The options of a mod or of a language, a dropdown each, kept under `name` (the one in its
+// mod.ini). Rows of an open begin_rows.
+void option_rows(const std::string& name, const std::vector<ModSetting>& settings) {
+    for (const ModSetting& s : settings) {
+        row(s.label.get().c_str(), s.hint.get().empty() ? nullptr : s.hint.get().c_str());
+        std::string current = mod_setting_get(*g_config, name, s);
+        const ModSetting::Choice* shown = &s.choices.front();
+        for (const ModSetting::Choice& c : s.choices) {
+            if (c.id == current) shown = &c;
+        }
+        ImGui::PushID(s.id.c_str());
+        if (ImGui::BeginCombo("##choice", shown->label.get().c_str())) {
+            for (const ModSetting::Choice& c : s.choices) {
+                if (ImGui::Selectable(c.label.get().c_str(), &c == shown) && &c != shown) {
+                    mod_setting_set(*g_config, name, s.id, c.id);
+                    save();
+                }
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::PopID();
+    }
+}
+
+bool game_language_combo(Config& config, const std::vector<GameLanguage>& languages) {
+    std::string code = game_language(config);
+    const GameLanguage* chosen = find_language(languages, code);
+    const bool original = SDL_strcasecmp(code.c_str(), kOriginalLanguage) == 0;
+    std::string shown = chosen ? chosen->label() : original ? original_language_label() : code + L(" (missing)", " (não encontrado)");
+    std::string pick;
+    if (ImGui::BeginCombo("##game_language", shown.c_str())) {
+        if (ImGui::Selectable(original_language_label().c_str(), original) && !original) pick = kOriginalLanguage;
+        for (const GameLanguage& g : languages) {
+            if (ImGui::Selectable((g.label() + "##" + g.code).c_str(), &g == chosen) && &g != chosen) pick = g.code;
+        }
+        ImGui::EndCombo();
+    }
+    if (pick.empty()) return false;
+    config.set("game", "language", pick);
+    return true;
+}
+
+// A part of a page that comes and goes with a choice: it opens and closes in a moment, fading,
+// so that what is below slides instead of jumping. Already in place when the page opens.
+struct Reveal {
+    float t = 0;       // 0 closed, 1 open
+    float height = 0;  // of what it shows, from the last time it was drawn
+    int frame = -2;    // the last frame of the page
+
+    bool page_opened() const { return frame != ImGui::GetFrameCount() - 1; }
+
+    void draw(const char* id, bool show, const std::function<void()>& content) {
+        constexpr float kSeconds = 0.22f;
+        float step = std::min(ImGui::GetIO().DeltaTime, 1 / 30.0f) / kSeconds;
+        t = page_opened() ? float(show) : std::clamp(t + (show ? step : -step), 0.0f, 1.0f);
+        frame = ImGui::GetFrameCount();
+        if (t <= 0) return;
+        const bool moving = t < 1;
+        if (moving) {
+            const float eased = t * t * (3 - 2 * t);
+            // The spacing before it opens and closes too.
+            ImGui::SetCursorPosY(ImGui::GetCursorPosY() - ImGui::GetStyle().ItemSpacing.y * (1 - eased));
+            ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * eased);
+            ImGui::BeginChild(id, ImVec2(0, std::max(1.0f, height * eased)), ImGuiChildFlags_None,
+                              ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoScrollbar);
+        }
+        ImGui::BeginGroup();
+        content();
+        ImGui::EndGroup();
+        height = ImGui::GetItemRectSize().y;
+        if (moving) {
+            ImGui::EndChild();
+            ImGui::PopStyleVar();
+        }
+    }
+};
+
+// A notice that asks for something: a title and a text in a box with the highlight's color.
+void notice_box(const char* title, const char* text) {
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const float pad = ImGui::GetFontSize() * 0.6f, bar = std::max(2.0f, ImGui::GetFontSize() * 0.2f);
+    const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    const float width = ImGui::GetContentRegionAvail().x;
+    const float wrap = ImGui::GetCursorPosX() + width - pad;
+    dl->ChannelsSplit(2);  // the box is drawn behind the text, once its height is known
+    dl->ChannelsSetCurrent(1);
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + bar + pad, p0.y + pad));
+    ImGui::BeginGroup();
+    ImGui::PushTextWrapPos(wrap);
+    push_bold(1.0f);
+    ImGui::TextColored(kYellow, "%s", title);
+    ImGui::PopFont();
+    ImGui::TextUnformatted(text);
+    ImGui::PopTextWrapPos();
+    ImGui::EndGroup();
+    const ImVec2 p1(p0.x + width, ImGui::GetItemRectMax().y + pad);
+    dl->ChannelsSetCurrent(0);
+    ImVec4 tint = kYellow;
+    tint.w = 0.10f;
+    dl->AddRectFilled(p0, p1, ImGui::GetColorU32(tint), ImGui::GetStyle().FrameRounding);
+    dl->AddRectFilled(p0, ImVec2(p0.x + bar, p1.y), ImGui::GetColorU32(kYellow), ImGui::GetStyle().FrameRounding);
+    dl->ChannelsMerge();
+    ImGui::SetCursorScreenPos(p0);
+    ImGui::Dummy(ImVec2(width, p1.y - p0.y));
+}
+
+// The Game language page: the language, the options of its translation (the HD font) and who made each one.
+void game_language_page(const SettingsOptions& options) {
+    page_title(L("Game language", "Idioma do jogo"), nullptr);
+    if (!begin_rows("game_language")) return;
+    row(L("Game text", "Texto do jogo"),
+        L("Takes effect when the game starts again. Saves work in any language.",
+          "Vale quando o jogo abrir de novo. Os saves servem em qualquer idioma."));
+    if (game_language_combo(*g_config, options.languages)) save();
+    end_rows();
+    if (options.languages.empty()) {
+        italic_note(L("There are no translations in the languages folder, next to the game: download the full release.",
+                      "Não há traduções na pasta languages, ao lado do jogo: baixe a release completa."));
+    }
+    // A language that is not installed leaves the game in the original one.
+    const GameLanguage* chosen = find_language(options.languages, game_language(*g_config));
+
+    static Reveal notice;
+    const bool opened = notice.page_opened();
+    const std::string next = chosen ? chosen->code : kOriginalLanguage;
+    const bool restart = !options.active_language.empty() && SDL_strcasecmp(next.c_str(), options.active_language.c_str()) != 0;
+    notice.draw("restart_notice", restart, [&] {
+        const GameLanguage* active = find_language(options.languages, options.active_language);
+        std::string text = L("The game is open in ", "O jogo está aberto em ") + (active ? active->label() : original_language_label()) + ". ";
+        text += options.in_game ? L("Save, then use Reset in this menu (or close and open the game).",
+                                    "Salve e use Reiniciar neste menu (ou feche e abra o jogo).")
+                                : L("Save, then close and open it again.", "Salve, feche e abra de novo.");
+        notice_box(L("Restart the game to change the language", "Reinicie o jogo para trocar o idioma"), text.c_str());
+        ImGui::Spacing();
+    });
+
+    // Nothing else comes or goes with the choice, which would blink behind the list as it closes: the
+    // options stay, dimmed when the game is in the original language, and the credits are of every
+    // translation installed.
+    static std::string shown;  // whose options: the last translation chosen
+    static float dim = 0;      // 0 in use, 1 dimmed
+    if (chosen) shown = chosen->code;
+    const GameLanguage* translation = find_language(options.languages, shown);
+    if (!translation && !options.languages.empty()) translation = &options.languages.front();
+    const float step = std::min(ImGui::GetIO().DeltaTime, 1 / 30.0f) / 0.2f;
+    dim = opened ? float(!chosen) : std::clamp(dim + (chosen ? -step : step), 0.0f, 1.0f);
+    if (translation && !translation->settings.empty()) {
+        ImGui::PushStyleVar(ImGuiStyleVar_DisabledAlpha, 1.0f);  // the fade is below
+        ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * (1 - 0.6f * dim));
+        ImGui::BeginDisabled(!chosen);
+        if (begin_rows("translation_options")) {
+            option_rows(translation->mod, translation->settings);
+            end_rows();
+        }
+        ImGui::EndDisabled();
+        ImGui::PopStyleVar(2);
+    }
+    for (const GameLanguage& g : options.languages) {
+        ImGui::Spacing();
+        push_bold(1.0f);
+        ImGui::Text(L("Translation: %s", "Tradução: %s"), g.label().c_str());
+        ImGui::PopFont();
+        ImGui::TextWrapped(L("By %s", "Por %s"), g.author.c_str());
+        ImGui::TextDisabled(L("version %s", "versão %s"), g.version.c_str());
+        if (!g.description.empty()) ImGui::TextWrapped("%s", g.description.c_str());
+    }
+}
+
 // The Mods page: the mods with options, and the options of the one chosen (its submenu). A
 // choice is saved under [mod_settings] at once; the game applies it right away (on_change).
 void mods_page(const SettingsOptions& options) {
@@ -605,25 +773,7 @@ void mods_page(const SettingsOptions& options) {
     ImGui::Spacing();
     page_title(mod->name.c_str(), nullptr);
     if (!begin_rows("mod_options")) return;
-    for (const ModSetting& s : mod->settings) {
-        row(s.label.get().c_str(), s.hint.get().empty() ? nullptr : s.hint.get().c_str());
-        std::string current = mod_setting_get(*g_config, mod->name, s);
-        const ModSetting::Choice* shown = &s.choices.front();
-        for (const ModSetting::Choice& c : s.choices) {
-            if (c.id == current) shown = &c;
-        }
-        ImGui::PushID(s.id.c_str());
-        if (ImGui::BeginCombo("##choice", shown->label.get().c_str())) {
-            for (const ModSetting::Choice& c : s.choices) {
-                if (ImGui::Selectable(c.label.get().c_str(), &c == shown) && &c != shown) {
-                    mod_setting_set(*g_config, mod->name, s.id, c.id);
-                    save();
-                }
-            }
-            ImGui::EndCombo();
-        }
-        ImGui::PopID();
-    }
+    option_rows(mod->name, mod->settings);
     end_rows();
 }
 
@@ -637,10 +787,11 @@ void settings_panel(Config& config, const std::string& path, const SettingsOptio
     g_path = path;
     g_options = options;
     bool in_game = options.in_game;
-    static bool tested = false;  // tests: NTR_UI_PAGE=mods opens the Mods page, NTR_UI_MOD that mod's options
+    static bool tested = false;  // tests: NTR_UI_PAGE=mods (or language) opens that page, NTR_UI_MOD that mod's options
     if (!tested) {
         tested = true;
         if (const char* page = std::getenv("NTR_UI_PAGE"); page && std::string(page) == "mods") g_page = Page::Mods;
+        else if (page && std::string(page) == "language") g_page = Page::GameLanguage;
         if (const char* mod = std::getenv("NTR_UI_MOD")) g_mod = mod;
     }
     if ((in_game && g_page == Page::Launcher) || (g_page == Page::Extra && g_extra >= options.extra_pages.size())) g_page = Page::Video;
@@ -653,6 +804,10 @@ void settings_panel(Config& config, const std::string& path, const SettingsOptio
     ImGui::PopStyleColor();
     if (options.nav_top) options.nav_top();
     ImGui::PushStyleVar(ImGuiStyleVar_SelectableTextAlign, ImVec2(0, 0.5f));
+    // In the pause menu the game's language is the first item, above the savestates.
+    const char* language_label = L("Game language", "Idioma do jogo");
+    if (in_game && ImGui::Selectable(language_label, g_page == Page::GameLanguage, 0, ImVec2(0, ImGui::GetFrameHeight())))
+        g_page = Page::GameLanguage;
     for (size_t i = 0; i < options.extra_pages.size(); i++) {
         if (ImGui::Selectable(options.extra_pages[i].name.c_str(), g_page == Page::Extra && g_extra == i, 0,
                               ImVec2(0, ImGui::GetFrameHeight()))) {
@@ -668,9 +823,10 @@ void settings_panel(Config& config, const std::string& path, const SettingsOptio
     };
     const Entry kPages[] = {{Page::Video, L("Video", "Vídeo")}, {Page::Audio, L("Audio", "Áudio")},
                             {Page::Buttons, L("Controls", "Controles")}, {Page::Shortcuts, L("Shortcuts", "Atalhos")},
+                            {Page::GameLanguage, language_label},
                             {Page::Mods, "Mods"}, {Page::Launcher, "Launcher"}};
     for (const Entry& e : kPages) {
-        if (in_game && e.page == Page::Launcher) continue;
+        if (in_game && (e.page == Page::Launcher || e.page == Page::GameLanguage)) continue;
         if (ImGui::Selectable(e.label, g_page == e.page, 0, ImVec2(0, ImGui::GetFrameHeight()))) g_page = e.page;
     }
     ImGui::PopStyleVar();
@@ -930,6 +1086,9 @@ void settings_panel(Config& config, const std::string& path, const SettingsOptio
             ImGui::Spacing();
             bindings_page("shortcuts", kShortcuts, std::size(kShortcuts));
             break;
+        case Page::GameLanguage:
+            game_language_page(options);
+            break;
         case Page::Mods:
             mods_page(options);
             break;
@@ -939,8 +1098,8 @@ void settings_panel(Config& config, const std::string& path, const SettingsOptio
             {
                 // Both names in both languages: someone who does not read the current one still finds it.
                 row(L("Language (Idioma)", "Idioma (Language)"),
-                    L("Of the launcher and the pause menu. The game's own text does not change.",
-                      "Do launcher e do menu de pausa. O texto do jogo não muda."));
+                    L("Of the launcher and the pause menu. The game's own text is in Game language.",
+                      "Do launcher e do menu de pausa. O texto do jogo fica em Idioma do jogo."));
                 int lang = language() == Language::Portuguese;
                 const char* kLanguages[] = {"English", "Português (Brasil)"};
                 if (ImGui::Combo("##language", &lang, kLanguages, 2)) {
@@ -967,9 +1126,11 @@ void settings_panel(Config& config, const std::string& path, const SettingsOptio
     if (ImGui::Button(L("Restore defaults", "Restaurar o padrão"))) ImGui::OpenPopup("restore");
     if (confirm("restore", L("Reset all settings and controls to the defaults?", "Voltar todas as configurações e controles ao padrão?"),
                 L("Restore", "Restaurar"))) {
-        std::string lang = config.get("ui", "language");  // the language is not a setting to reset by accident
+        // The languages are not settings to reset by accident.
+        std::string lang = config.get("ui", "language"), game = config.get("game", "language");
         config_load("", config);
         config.set("ui", "language", lang);
+        config.set("game", "language", game);
         save();
     }
     const char* status = g_status.empty() ? L("Everything is saved right away.", "Tudo é salvo na hora.") : g_status.c_str();

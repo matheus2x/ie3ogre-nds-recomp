@@ -16,7 +16,8 @@ with the reference's text to copy into texts/ and translate. images writes the p
 base has them (--retail: as the game), as PNG under build/ to draw anew into images/. check tells what does not fit (fonts,
 lines, images) without writing the mod. build makes the mod in build/translate/<mod>: the base
 (the game, or translations/bases/<base>), the fonts, the lines and the images, as .bps patches, and its mod.ini;
---install puts it in mods/<mod> (the files there besides files/, overlays/ and mod.ini stay),
+--install puts it in mods/<mod>, or in languages/<language> when that folder exists (a translation
+that ships with the port, like pt-BR); the files there besides files/, overlays/ and mod.ini stay,
 --zip makes the .zip that players put in the mods folder.
 
 The game's image is boej.pak (next to the game, or build/boej.pak in the repository) or the retail
@@ -160,7 +161,7 @@ def cmd_check(args) -> int:
 
 
 def install(out: Path, dst: Path) -> None:
-    """The built mod in mods/<mod>: files/, overlays/, hd/, mod.ini and settings.json replaced, the rest kept."""
+    """The built mod in dst: files/, overlays/, hd/, mod.ini and settings.json replaced, the rest kept."""
     dst.mkdir(parents=True, exist_ok=True)
     for kind in ("files", "overlays", "hd"):
         if (dst / kind).exists():
@@ -190,9 +191,11 @@ def cmd_build(args) -> int:
     files = sum(1 for _ in modtool.game_files(out))
     print(f"{out}: {files} patches, version {lang.info.get('version', '?')}")
     if args.install:
-        dst = ROOT / "mods" / lang.mod
+        official = ROOT / "languages" / lang.code
+        dst = official if official.is_dir() else ROOT / "mods" / lang.mod
         install(out, dst)
-        print(f"{dst}: installed (turn it on in the launcher's Mods page)")
+        print(f"{dst}: installed " + ("(tools/build.py puts it next to the game, as one of the game's languages)"
+                                      if dst == official else "(turn it on in the launcher's Mods page)"))
     if args.zip:
         z = OUT / f"{lang.mod}-{lang.info.get('version', '0')}.zip"
         modtool.pack(out, z)
@@ -364,7 +367,7 @@ def main() -> int:
     p.set_defaults(fn=cmd_check)
     p = sub.add_parser("build", help="make the mod (patches, mod.ini)")
     p.add_argument("language")
-    p.add_argument("--install", action="store_true", help="put it in mods/<mod>")
+    p.add_argument("--install", action="store_true", help="put it in mods/<mod>, or languages/<language> if it ships with the port")
     p.add_argument("--zip", action="store_true", help="make the .zip to share")
     p.set_defaults(fn=cmd_build)
     for p in sub.choices.values():

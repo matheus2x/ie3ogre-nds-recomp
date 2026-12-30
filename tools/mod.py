@@ -24,6 +24,7 @@ import argparse
 import configparser
 import fnmatch
 import re
+import shutil
 import sys
 import tempfile
 import zipfile
@@ -366,6 +367,24 @@ def pack(mod: Path, out: Path):
         for f in sorted(mod.rglob("*")):
             if f.is_file():
                 z.write(f, Path(mod.name) / f.relative_to(mod))
+
+
+def pack_languages(languages: Path, out: Path) -> list[Path]:
+    """The official translations, languages/<code>/ in the repository (tools/translate.py build
+    --install), as <code>.zip in `out`: the launcher and the game offer them as the game's
+    language (ntr/languages.h)."""
+    zips = []
+    if out.exists():
+        shutil.rmtree(out)
+    for folder in sorted(p.parent for p in languages.glob("*/mod.ini")):
+        info = ini((folder / "mod.ini").read_text(encoding="utf-8"))
+        if info.get("type") != "translation" or info.get("language") != folder.name:
+            sys.exit(f"error: {folder}/mod.ini is not a translation to {folder.name} (type, language)")
+        out.mkdir(parents=True, exist_ok=True)
+        path = out / f"{folder.name}.zip"
+        pack(folder, path)
+        zips.append(path)
+    return zips
 
 
 def cmd_pack(args) -> int:

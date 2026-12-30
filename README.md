@@ -20,7 +20,7 @@
   <a href="../../releases/latest"><b>Download</b></a> ·
   <a href="#how-to-play">How to play</a> ·
   <a href="#controls">Controls</a> ·
-  <a href="#mods-and-the-pt-br-translation">Mods</a> ·
+  <a href="#game-language-and-mods">Mods</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
   <a href="#reporting-problems">Report a problem</a>
 </p>
@@ -63,7 +63,7 @@
   </tr>
 </table>
 
-<p align="center"><sub>Game screenshots taken with the PT-BR translation mod; without it, the game's text is in Japanese.</sub></p>
+<p align="center"><sub>Game screenshots taken with the game language set to Portuguese (Brazil); the original text is in Japanese.</sub></p>
 
 ## What the port adds
 
@@ -124,7 +124,7 @@ Everything stays in the launcher's folder: `saves/` (with each save's achievemen
 | Inazuma Eleven 3: Sekai heno Chousen!! The Ogre (Japan) | `BOEJ` | `9380f1d7ee75e7c6ef24f1b76c88ecdc85088957` |
 
 Only the unmodified retail dump (for a translation shipped as an `.nds`, see
-[Mods](#mods-and-the-pt-br-translation)). The other IE3 versions (Bomber, Spark and the European 3DS release) are
+[Mods](#game-language-and-mods)). The other IE3 versions (Bomber, Spark and the European 3DS release) are
 not supported. If your dump has a different SHA-1, open an issue with the hash.
 
 ## Controls
@@ -156,18 +156,21 @@ not supported. If your dump has a different SHA-1, open an issue with the hash.
 Everything can be remapped in the launcher or the pause menu. Savestates also hold the running recompiled code:
 they only load in the same `boej.exe` and with the same mods (an update recompiles the game).
 
-## Mods and the PT-BR translation
+## Game language and mods
+
+The game's text is an option: **Settings → Game language** in the launcher, or **Game language** in the pause menu (it applies the next
+time the game starts). The translations come with the release, as patches only, with no game data:
+
+| Language | What it is |
+|---|---|
+| Japanese | the original |
+| Portuguese (Brazil) | originally made by the **CyberLife** group and continued here ([`CyberLifePlus`](languages/pt-BR/README.md)): the story is fully translated, and what is left is tracked in [`docs/modding/TRANSLATION-STATUS.md`](docs/modding/TRANSLATION-STATUS.md) |
+
+If you used the translation as a mod, opening the launcher moves you to the option.
 
 Mods replace game files (text, fonts, images, tables) without touching `boej.pak`. Each mod is a folder or a
 `.zip` in the `mods/` folder: put it there (or drag it onto the launcher) and enable it under **Mods** in the launcher. How
-to make a mod: [`docs/modding/MODS.md`](docs/modding/MODS.md).
-
-Official mods live in [`mods/`](mods) and ship as separate `.zip` files with each release, as patches only,
-with no game data:
-
-| Mod | What it is |
-|---|---|
-| [`CyberLifePlus`](mods/CyberLifePlus/README.md) | Brazilian Portuguese translation. Originally made by the **CyberLife** group and continued here: the story is fully translated, and what is left is tracked in [`docs/modding/TRANSLATION-STATUS.md`](docs/modding/TRANSLATION-STATUS.md) |
+to make a mod: [`docs/modding/MODS.md`](docs/modding/MODS.md). Mods work on top of any language.
 
 ## Reporting problems
 
@@ -216,7 +219,7 @@ Each one also in Brazilian Portuguese (`*.pt-BR.md`).
 | [Mods](docs/modding/MODS.md) | the mod format, BPS patches, tools and how it works inside |
 | [Translating](docs/modding/TRANSLATING.md) | translating the game into another language: only `.json` and `.png` to edit, and `tools/translate.py` makes the mod |
 | [PT-BR translation](docs/modding/TRANSLATION-STATUS.md) | what is left to translate, the checklist, naming conventions and technical text rules |
-| [CyberLifePlus](mods/CyberLifePlus/README.md) | credits, versions and how to continue the translation |
+| [CyberLifePlus](languages/pt-BR/README.md) | credits, versions and how to continue the translation |
 | [Diary](docs/development/DIARY.pt-BR.md) | the project's step-by-step history, with what was learned about the game (in Portuguese; [summary](docs/development/DIARY.md)) |
 
 ## Contributing
@@ -236,8 +239,8 @@ who reviews every change before publishing it.
 
 **Translation**
 
-- The **CyberLife** group, for the PT-BR translation that the [`CyberLifePlus`](mods/CyberLifePlus/README.md) mod
-  is built on.
+- The **CyberLife** group, for the PT-BR translation that [`CyberLifePlus`](languages/pt-BR/README.md), the one
+  in the port, is built on.
 
 **Projects and libraries**
 
@@ -260,7 +263,7 @@ who reviews every change before publishing it.
 
 This project's code (recompiler, runtime, launcher and tools) is licensed under the [MIT License](LICENSE).
 Third-party components keep their own licenses ([`launcher/TERCEIROS.txt`](launcher/TERCEIROS.txt)). The
-translation in `mods/CyberLifePlus/` and `translations/` builds on the CyberLife group's work and is not covered
+translation in `languages/pt-BR/` and `translations/` builds on the CyberLife group's work and is not covered
 by the MIT License.
 
 *Inazuma Eleven* and its characters, logos and artwork, including the logo and the game screenshots in `docs/assets/`, the icon in

@@ -66,6 +66,13 @@ nenhuma; zip com senha ou zip64 (acima de 4 GB) não são aceitos. Os arquivos c
 memória logo ao abrir o jogo, em segundo plano (a tradução de fãs, 77 MB, leva menos de 1 s); um mod em pasta
 é lido direto do disco. Para criar e testar um mod, a pasta é mais prática; para distribuir, o `.zip`.
 
+**O idioma do jogo.** As traduções oficiais não são ligadas aqui: vêm na release, em `languages/`, como `.zip` neste
+mesmo formato, e o `[game] language` (Configurações → Idioma do jogo) escolhe uma. Ela fica por baixo de todos os mods,
+então um mod funciona em cima de qualquer idioma; o que troca um arquivo que a tradução também muda vale, com um aviso,
+e o texto desse arquivo é o do mod. Uma tradução oficial ainda ligada como mod passa para a opção quando o launcher
+abre (o arquivo continua em `mods/`, desligado), a não ser que o mod seja de uma versão mais nova que a da release. Uma
+tradução que não vem na release funciona como mod, com o idioma do jogo em japonês.
+
 **Ordem.** Os mods ligados ficam em `boej.ini`, na ordem da lista do launcher:
 
 ```ini
@@ -219,18 +226,16 @@ para uso no próprio PC.
 
 ## Mods oficiais
 
-A pasta [`mods/`](../../mods) do repositório tem os mods mantidos pelo projeto, um por pasta, só com patches. Cada um
-sai na release como `mod-<nome>-<version>.zip` (`tools/release.py`). O nome do arquivo muda a cada versão, mas o
-launcher reconhece o mesmo mod pelo `name` do `mod.ini`: adicionado pelo launcher, o novo apaga a cópia antiga da
-pasta `mods` e fica no lugar dela na lista (ligado, se ela estava); colocado à mão, uma versão mais nova fica no
-lugar da antiga, que continua na pasta, desligada. A versão é o `version` do `mod.ini`: aparece no nome do
-`.zip`, na seção "Mods oficiais" das notas (com "atualizado nesta versão" quando o mod mudou) e, no launcher, na
-lista e nos detalhes da página Mods. A release é recusada se um mod oficial tiver um arquivo inteiro do jogo ou se
-tiver mudado desde a release anterior sem um `version` novo.
+Hoje não há nenhum. A tradução PT-BR, o único até a versão 0.1.42, agora vem dentro da release como um dos
+[idiomas do jogo](../../languages/pt-BR/README.pt-BR.md).
 
-| Mod | O que é |
-|---|---|
-| [`CyberLifePlus`](../../mods/CyberLifePlus/README.pt-BR.md) | Tradução PT-BR, feita originalmente pelo grupo CyberLife e continuada aqui; gerada de `translations/pt-BR/` pelo `tools/translate.py`. O `README.pt-BR.md` dele tem os créditos e como continuar a tradução |
+Um mod mantido pelo projeto fica em `mods/<nome>/` no repositório, só com patches, e sai na release como
+`mod-<nome>-<version>.zip` (`tools/release.py`). O nome do arquivo muda a cada versão, mas o launcher reconhece o mesmo
+mod pelo `name` do `mod.ini`: adicionado pelo launcher, o novo apaga a cópia antiga da pasta `mods` e fica no lugar dela na
+lista (ligado, se ela estava); colocado à mão, uma versão mais nova fica no lugar da antiga, que continua na pasta,
+desligada. A versão é o `version` do `mod.ini`: aparece no nome do `.zip`, na seção "Mods oficiais" das notas (com
+"atualizado nesta versão" quando o mod mudou) e, no launcher, na lista e nos detalhes da página Mods. A release é recusada
+se um mod oficial tiver um arquivo inteiro do jogo ou se tiver mudado desde a release anterior sem um `version` novo.
 
 ## Tipos de mod planejados
 
@@ -268,7 +273,7 @@ descomprimidos por uma thread em segundo plano, ou na hora, se o jogo pedir um a
 pronto, não como índice. Por isso um save feito com uma tradução mostra "????" sem ela (a fonte original não tem
 aquelas letras), e um save de antes dela mostra japonês. Esses textos vêm das instruções dos scripts
 (`data_iz/script/eve.pkb`: lugar no opcode 0x4037, rótulo no 0x402F, objetivo no registro 3 dos 0x2019, 0x201A, 0x201C, 0x201D e 0x2024). Ao abrir,
-uma thread em segundo plano lê os scripts do jogo e os de todos os mods da pasta `mods/`, ligados ou não, e
+uma thread em segundo plano lê os scripts do jogo e os de todos os idiomas e mods da pasta `mods/`, ligados ou não, e
 monta uma tabela que leva o texto de cada versão ao texto da mesma instrução nos scripts em uso. Quando a faixa
 de cima vai ser desenhada (gancho no `Font_DrawString`, `hle.cpp`), um texto que não é dos scripts em uso é
 trocado pelo certo, na cópia desenhada e na estrutura em `0x020AA044` que vai para o save. O card da tela de

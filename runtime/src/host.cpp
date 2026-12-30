@@ -1327,6 +1327,8 @@ bool run_menu(bool from_pause = false) {
     options.extra_pages.push_back({L("Achievements", "Conquistas"), [] { ui::achievements_list(achievements(), g_host.renderer); }});
     options.active_renderer = g_host.renderer_name;
     options.mods = mods_settings();
+    options.languages = game_languages(host_base_path());
+    options.active_language = mods_language();
     // Saving or loading closes the menu, so the slots are read once.
     std::vector<std::string> states;
     std::vector<bool> loadable;

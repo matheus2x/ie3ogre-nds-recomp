@@ -5114,3 +5114,77 @@ hash na release e o idioma do jogo como opção nativa) e deixar o README mais a
   a página Mods ainda confere os mods (`g_worker.thread` em `launcher/mods.cpp` não recebe `join`).
 
 Só documentação e imagens; nada do código mudou. Sem commit.
+
+## 2026-12-30 — Idioma do jogo como opção nativa (o CyberLifePlus deixa de precisar ser mod)
+
+**Pedido:** começar a migração do mod CyberLife para tradução nativa do port, como opção no launcher.
+
+- **Formato:** o pacote é o mesmo do mod de tradução (patches, `mod.ini` com `type = translation`), em
+  `languages/<código>.zip` ao lado do jogo. Nada muda para quem traduz: a fonte continua em `translations/pt-BR/` e
+  `mods/CyberLifePlus/`; `pack_languages` (`tools/mod.py`) empacota na release e no `tools/build.py`.
+- **Opção:** `[game] language` (`ja` ou `pt-BR`; `NTR_LANGUAGE` nos testes), na página nova "Idioma do jogo" das
+  configurações (launcher e menu de pausa), com a fonte HD e os créditos do CyberLife. Vale ao abrir o jogo.
+  "Restaurar o padrão" não mexe nela. Código comum em `runtime/src/languages.cpp`.
+- **No jogo (`mods.cpp`):** o idioma é aplicado antes dos mods, então entra por baixo de todos; entra também na
+  identidade dos savestates e na tabela dos textos gravados no save (assim um save feito em português é reconhecido
+  em japonês mesmo sem o mod em `mods/`). A mesma tradução ligada também como mod é aplicada uma vez só, a mais nova.
+- **Primeira vez:** sem `boej.ini`, o launcher sugere o idioma do sistema, se houver tradução; o seletor aparece na
+  tela inicial enquanto falta o dump e durante a preparação.
+- **Quem já usava o mod:** ao abrir o launcher (ou ao ligar/adicionar o mod), ele é desligado e a opção vira `pt-BR`; o
+  arquivo fica em `mods/`. A comparação é pelo `name` do `mod.ini`, porque até a 1.15 não havia `type`. A escolha da
+  fonte HD continua valendo (a chave em `[mod_settings]` é a mesma). Um mod mais novo que a release fica como está.
+
+**Verificação:** testes das ferramentas ok (um novo, do `pack_languages`). Jogo sem janela, quadro 1250: idioma nativo =
+mod ligado = nativo com o mod 1.3 ligado junto (mesmo MD5), diferente do japonês; idioma inexistente cai no japonês.
+Launcher: primeira vez em pt e em en, migração do 1.8, mod mais novo mantido, `--install-mod`, capturas das duas telas.
+`release.py --platform windows` leva o `languages/pt-BR.zip`, e o runtime compila com o llvm-mingw. **Não visto:** a
+página no menu de pausa dentro do jogo e o launcher no Windows. A CyberLifePlus passa a 1.33 só pelo README (a release
+recusa um mod mudado sem versão nova). Sem commit.
+
+**Próximos passos:** traduções de outras pessoas na mesma lista; avisar de saves de outro idioma; decidir se o `.zip` do
+mod continua saindo à parte.
+
+## 2026-12-30 — CyberLifePlus sai de `mods/` e deixa de ter `.zip` próprio na release
+
+**Pedido:** com a tradução nativa, apagar o mod da pasta `mods` e o `.zip` das novas releases.
+
+- **Os patches foram de `mods/CyberLifePlus/` para `languages/pt-BR/`**, sem mudar nenhum. Não dá para só apagar: o CI não
+  tem o dump, então não consegue gerá-los de `translations/pt-BR/`. A pasta `mods/` do repositório deixou de existir.
+- **Ferramentas:** `pack_languages` lê `languages/<código>/` e recusa uma pasta que não seja tradução para aquele idioma;
+  `translate.py build <idioma> --install` grava em `languages/<idioma>/` se ela existir (senão, em `mods/`, como antes);
+  o `release.py` aplica às traduções as mesmas recusas dos mods (arquivo inteiro do jogo, mudança sem versão nova); as
+  notas têm "Traduções no pacote", e a parte dos mods oficiais só aparece se houver algum.
+- **Quem já tem o mod não perde nada:** o `name` do `mod.ini` é o mesmo (migração e fonte HD dependem dele), e o
+  atualizador das versões antigas instala tudo o que vem no pacote, então `languages/` chega junto.
+
+**Verificação:** 83 testes das ferramentas ok. `translate.py build pt-BR --install` grava em `languages/pt-BR/` e dá
+exatamente os arquivos que já estavam lá. `release.py --platform windows` gera só o pacote e o `sha256sums.txt`, com a
+tradução dentro; com esse `pt-BR.zip`, o jogo dá a mesma imagem de antes (quadro 1250, mesmo MD5). Sem commit.
+
+**Pasta de teste do Windows** (`C:\Games\ie3-teste\ie3ogre-recomp`): estava na 0.1.40; atualizada com uma release 0.1.42
+deste código (launcher, `SDL3.dll`, `sdk/`, `licenses/`, `achievements/`, os três `.txt` e o `languages/` novo).
+`boej.ini`, saves, savestates e mods mantidos; o que foi trocado está em `C:\Games\ie3-teste\backup-0.1.40`. `--prepare`:
+193 arquivos em 69,9 s, 79,3 s no total. No `boej.exe` sem janela, o idioma nativo dá a mesma imagem que o mod 1.27
+(quadro 1250). O `[mods] enabled` ainda tem o 1.27, para ver a troca automática ao abrir o launcher.
+
+## 2026-12-30 — Página "Idioma do jogo": troca suave e aviso para reiniciar
+
+**Pedido:** a troca do idioma no menu era brusca (a fonte HD e os créditos sumiam de uma vez), e faltava um aviso de que é
+preciso reiniciar quando o jogo está aberto.
+
+- **Troca (`runtime/ui/ui.cpp`, `Reveal`):** as opções e os créditos da tradução abrem e fecham em 0,22 s, com
+  transparência, e o que está embaixo desliza. Ao abrir a página nada se move.
+- **Aviso:** uma caixa amarela, "Reinicie o jogo para trocar o idioma", com o idioma em uso e o que fazer. Some se o
+  jogador voltar ao idioma em uso. "Reiniciar", no menu de pausa, abre o jogo num processo novo, então já aplica a troca.
+- **No launcher** (com "Fechar o launcher ao abrir o jogo" desligado), o mesmo aviso aparece enquanto o jogo aberto por
+  ele não fecha. Limite: depois de um "Reiniciar" no menu de pausa, o launcher não acompanha o processo novo.
+
+**Verificação:** as telas compartilhadas desenhadas sem janela por um programa de teste, quadro a quadro: menu de pausa
+(1200×720 e estreito, 512×768) e painel do launcher, com trocas rápidas de ida e volta. Pasta de teste do Windows
+atualizada e recompilada. Sem commit.
+
+**Ajuste (pedido do usuário):** no launcher ainda piscava. A lista aberta cobre a "Fonte do texto (HD)"; ao fechar, a opção
+aparecia inteira por um instante e só então sumia. Agora nada some: em japonês a opção fica no lugar, apagada (0,2 s), e os
+créditos são os de todas as traduções instaladas. O `Reveal` ficou só no aviso de reiniciar. No menu de pausa, "Idioma do
+jogo" passou para o primeiro item, acima de Savestates (no launcher continua nas configurações). Conferido com cliques
+simulados, quadro a quadro; pasta de teste do Windows atualizada e recompilada. Sem commit.

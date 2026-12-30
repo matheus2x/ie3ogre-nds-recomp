@@ -20,7 +20,7 @@
   <a href="../../releases/latest"><b>Baixar</b></a> ·
   <a href="#como-jogar">Como jogar</a> ·
   <a href="#controles">Controles</a> ·
-  <a href="#mods-e-a-tradução-pt-br">Mods</a> ·
+  <a href="#idioma-do-jogo-e-mods">Mods</a> ·
   <a href="docs/ROADMAP.pt-BR.md">Roadmap</a> ·
   <a href="#relatando-problemas">Relatar um problema</a>
 </p>
@@ -63,7 +63,7 @@
   </tr>
 </table>
 
-<p align="center"><sub>Capturas do jogo feitas com o mod da tradução PT-BR; sem ele, o texto do jogo é em japonês. O launcher aparece em inglês, o idioma padrão, e também tem português.</sub></p>
+<p align="center"><sub>Capturas feitas com o idioma do jogo em Português (Brasil); o texto original é em japonês. O launcher aparece em inglês, o idioma padrão, e também tem português.</sub></p>
 
 ## O que o port acrescenta
 
@@ -95,7 +95,7 @@ O Nintendo WFC (Wi-Fi) foi encerrado e fica desativado. O que vem a seguir está
 
 > [!TIP]
 > Para o launcher e o menu de pausa em português, escolha **Português (Brasil)** em "Language / Idioma", no canto da
-> tela inicial. O texto do jogo vem da [tradução](#mods-e-a-tradução-pt-br).
+> tela inicial. O texto do jogo vem da [tradução](#idioma-do-jogo-e-mods).
 
 <details>
 <summary><b>O que o launcher faz com o seu dump</b></summary>
@@ -128,7 +128,7 @@ Tudo fica na pasta do launcher: `saves/` (com as conquistas de cada save), `save
 |---|---|---|
 | Inazuma Eleven 3: Sekai heno Chousen!! The Ogre (Japão) | `BOEJ` | `9380f1d7ee75e7c6ef24f1b76c88ecdc85088957` |
 
-Só o dump retail, sem modificações (para uma tradução em `.nds`, veja [Mods](#mods-e-a-tradução-pt-br)). As
+Só o dump retail, sem modificações (para uma tradução em `.nds`, veja [Mods](#idioma-do-jogo-e-mods)). As
 outras versões de IE3 (Bomber, Spark e a europeia, de 3DS) não são suportadas. Se o seu dump tiver outro SHA-1,
 abra uma issue com o hash.
 
@@ -161,18 +161,21 @@ abra uma issue com o hash.
 Tudo pode ser remapeado no launcher ou no menu de pausa. Os savestates guardam também o código recompilado em
 execução: só abrem no mesmo `boej.exe` e com os mesmos mods (uma atualização recompila o jogo).
 
-## Mods e a tradução PT-BR
+## Idioma do jogo e mods
+
+O texto do jogo é uma opção: **Configurações → Idioma do jogo** no launcher, ou **Idioma do jogo** no menu de pausa (vale quando o
+jogo abrir de novo). As traduções vêm na release, só como patches, sem dados do jogo:
+
+| Idioma | O que é |
+|---|---|
+| Japonês | o original |
+| Português (Brasil) | feita originalmente pelo grupo **CyberLife** e continuada aqui ([`CyberLifePlus`](languages/pt-BR/README.pt-BR.md)): a história está toda em português, e o que falta está em [`docs/modding/TRANSLATION-STATUS.pt-BR.md`](docs/modding/TRANSLATION-STATUS.pt-BR.md) |
+
+Quem usava a tradução como mod passa para a opção sozinho ao abrir o launcher.
 
 Mods trocam arquivos do jogo (textos, fontes, imagens, tabelas) sem alterar o `boej.pak`. Cada mod é uma pasta
 ou um `.zip` na pasta `mods/`: coloque o mod lá (ou arraste-o para o launcher) e ligue-o em **Mods**, no launcher. Como
-fazer um mod: [`docs/modding/MODS.pt-BR.md`](docs/modding/MODS.pt-BR.md).
-
-Os mods oficiais ficam na pasta [`mods/`](mods) e saem como `.zip` separados em cada release, só com patches,
-sem dados do jogo:
-
-| Mod | O que é |
-|---|---|
-| [`CyberLifePlus`](mods/CyberLifePlus/README.pt-BR.md) | Tradução PT-BR. Feita originalmente pelo grupo **CyberLife** e continuada aqui: a história está toda em português, e o que falta está em [`docs/modding/TRANSLATION-STATUS.pt-BR.md`](docs/modding/TRANSLATION-STATUS.pt-BR.md) |
+fazer um mod: [`docs/modding/MODS.pt-BR.md`](docs/modding/MODS.pt-BR.md). Os mods funcionam por cima de qualquer idioma.
 
 ## Relatando problemas
 
@@ -220,7 +223,7 @@ Cada um também em inglês (o mesmo nome, sem o `.pt-BR`); o diário é só em p
 | [Mods](docs/modding/MODS.pt-BR.md) | formato dos mods, patches BPS, ferramentas e como funciona por dentro |
 | [Traduzir](docs/modding/TRANSLATING.pt-BR.md) | traduzir o jogo para outro idioma: só `.json` e `.png` para editar, e o `tools/translate.py` gera o mod |
 | [Tradução PT-BR](docs/modding/TRANSLATION-STATUS.pt-BR.md) | o que falta traduzir, checklist, padrão de nomes e regras técnicas do texto |
-| [CyberLifePlus](mods/CyberLifePlus/README.pt-BR.md) | créditos, versões e como continuar a tradução |
+| [CyberLifePlus](languages/pt-BR/README.pt-BR.md) | créditos, versões e como continuar a tradução |
 | [Diário](docs/development/DIARY.pt-BR.md) | o histórico do projeto, passo a passo, com as descobertas sobre o jogo |
 
 ## Contribuindo
@@ -239,7 +242,7 @@ mantenedor, que revisa cada mudança antes de publicá-la.
 
 **Tradução**
 
-- Grupo **CyberLife**, pela tradução PT-BR que é a base do mod [`CyberLifePlus`](mods/CyberLifePlus/README.pt-BR.md).
+- Grupo **CyberLife**, pela tradução PT-BR que é a base da [`CyberLifePlus`](languages/pt-BR/README.pt-BR.md), a que vem no port.
 
 **Projetos e bibliotecas**
 
@@ -262,7 +265,7 @@ mantenedor, que revisa cada mudança antes de publicá-la.
 
 O código deste projeto (recompilador, runtime, launcher e ferramentas) está sob a [licença MIT](LICENSE). Os
 componentes de terceiros mantêm as próprias licenças ([`launcher/TERCEIROS.txt`](launcher/TERCEIROS.txt)). A
-tradução em `mods/CyberLifePlus/` e `translations/` parte do trabalho do grupo CyberLife e não está coberta pela
+tradução em `languages/pt-BR/` e `translations/` parte do trabalho do grupo CyberLife e não está coberta pela
 licença MIT.
 
 *Inazuma Eleven* e os seus personagens, logotipos e artes, incluindo o logo e as capturas do jogo em `docs/assets/`, o ícone em

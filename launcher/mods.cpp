@@ -247,24 +247,38 @@ std::vector<ntr::ModSettings> mods_settings_list() {
 
 namespace {
 
-// "1.10" is newer than "1.9": the numbers between dots compare as numbers.
-bool newer_version(const std::string& a, const std::string& b) {
-    size_t i = 0, j = 0;
-    while (i < a.size() || j < b.size()) {
-        size_t ei = a.find('.', i), ej = b.find('.', j);
-        if (ei == std::string::npos) ei = a.size();
-        if (ej == std::string::npos) ej = b.size();
-        std::string x = i < a.size() ? a.substr(i, ei - i) : "0", y = j < b.size() ? b.substr(j, ej - j) : "0";
-        auto number = [](const std::string& t) {
-            return !t.empty() && t.size() <= 18 && t.find_first_not_of("0123456789") == std::string::npos;
-        };
-        bool numbers = number(x) && number(y);
-        if (numbers ? std::stoull(x) != std::stoull(y) : x != y)
-            return numbers ? std::stoull(x) > std::stoull(y) : x > y;
-        i = ei + 1;
-        j = ej + 1;
-    }
-    return false;
+using ntr::newer_version;
+
+// A translation that comes with the release (languages/) and is still on as a mod, as before
+// it was the game's language: the option takes its place, unless the mod is a newer version.
+// The file stays in mods/, off. True when `enabled` changed.
+bool translations_to_language(std::vector<std::string>& enabled) {
+    if (enabled.empty() || languages().empty()) return false;
+    std::string moved, language;
+    std::erase_if(enabled, [&](const std::string& folder) {
+        ModEntry m = read_mod(folder);
+        for (const ntr::GameLanguage& g : languages()) {
+            if (g.mod != m.name || newer_version(m.version, g.version)) continue;
+            moved = folder;
+            language = g.code;
+            return true;
+        }
+        return false;
+    });
+    if (moved.empty()) return false;
+    settings_set("game", "language", language);
+    NTR_LOG("[launcher] %s is the game's language now (%s), no longer a mod\n", moved.c_str(), language.c_str());
+    set_status(ntr::find_language(languages(), language)->label() +
+               L(" now comes with the port: it was chosen in Settings > Game language, and the mod was turned off (",
+                 " agora vem com o port: foi escolhido em Configurações > Idioma do jogo, e o mod foi desligado (") +
+               moved + L("; it can be removed).", "; pode ser removido)."));
+    return true;
+}
+
+void save_enabled_list(const std::vector<std::string>& enabled) {
+    std::string list;
+    for (const std::string& folder : enabled) list += (list.empty() ? "" : ", ") + folder;
+    settings_set("mods", "enabled", list);
 }
 
 // The enabled list after an update: a mod the launcher replaced (`replaced`, whose old copy
@@ -305,6 +319,7 @@ void refresh() {
         replaced.swap(g_worker.replaced);
     }
     std::vector<std::string> before = enabled_list(), enabled = update_enabled(before, replaced);
+    translations_to_language(enabled);
     std::vector<ModEntry> mods;
     std::vector<std::string> folders = mod_names();
     g_listing = listing(folders);
@@ -594,6 +609,11 @@ void remove_dialog() {
 
 }  // namespace
 
+void mods_migrate_language() {
+    std::vector<std::string> enabled = enabled_list();
+    if (translations_to_language(enabled)) save_enabled_list(enabled);
+}
+
 // ie3-launcher --install-mod <zip> / --mod-from-dump <nds>: the same as the buttons.
 int mods_cli(const std::string& command, const std::string& path) {
     if (command == "--install-mod") {
@@ -604,11 +624,8 @@ int mods_cli(const std::string& command, const std::string& path) {
             replaced.swap(g_worker.replaced);
         }
         std::vector<std::string> before = enabled_list(), enabled = update_enabled(before, replaced);
-        if (enabled != before) {
-            std::string list;
-            for (const std::string& folder : enabled) list += (list.empty() ? "" : ", ") + folder;
-            settings_set("mods", "enabled", list);
-        }
+        translations_to_language(enabled);
+        if (enabled != before) save_enabled_list(enabled);
     } else {
         mod_from_dump(path);
     }

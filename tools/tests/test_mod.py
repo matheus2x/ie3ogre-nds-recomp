@@ -101,6 +101,24 @@ class ModTest(unittest.TestCase):
         code = mod.cmd_check(argparse.Namespace(dir=zip_path, image=self.dir / "retail.nds"))
         self.assertEqual(code, 0)
 
+    def test_translations_are_packed_as_languages(self):
+        languages, out = self.dir / "languages", self.dir / "out"
+        (languages / "pt-BR" / "files").mkdir(parents=True)
+        (languages / "pt-BR" / "files" / "a.bin.bps").write_bytes(b"BPS1")
+        (languages / "pt-BR" / "mod.ini").write_text(
+            "[mod]\nname = Trad\ngame = BOEJ\ntype = translation\nlanguage = pt-BR\n", encoding="utf-8")
+        out.mkdir()
+        (out / "old.zip").write_bytes(b"")  # of a previous build
+        self.assertEqual(mod.pack_languages(languages, out), [out / "pt-BR.zip"])
+        self.assertEqual([p.name for p in out.iterdir()], ["pt-BR.zip"])
+        with zipfile.ZipFile(out / "pt-BR.zip") as z:
+            self.assertEqual(sorted(z.namelist()), ["pt-BR/files/a.bin.bps", "pt-BR/mod.ini"])
+        for ini in ("[mod]\nname = Hack\n", "[mod]\ntype = translation\nlanguage = pt-BR\n"):  # not a translation to es
+            (languages / "es").mkdir(exist_ok=True)
+            (languages / "es" / "mod.ini").write_text(ini, encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                mod.pack_languages(languages, out)
+
 
 if __name__ == "__main__":
     unittest.main()

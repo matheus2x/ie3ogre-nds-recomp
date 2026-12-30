@@ -2,8 +2,8 @@
 
 *In English: [`TRANSLATION-STATUS.md`](TRANSLATION-STATUS.md).*
 
-Quanto do texto que o jogador vê o mod CyberLifePlus ainda deixa em japonês, medido com
-`python3 tools/text.py survey boej.pak mods/CyberLifePlus` (como continuar a tradução: no fim). A conta é em
+Quanto do texto que o jogador vê a CyberLifePlus ainda deixa em japonês, medido com
+`python3 tools/text.py survey boej.pak languages/pt-BR` (como continuar a tradução: no fim). A conta é em
 caracteres japoneses (kana + kanji) e deixa de fora:
 
 - furigana: as leituras `[漢字/かんじ]` das tabelas e os registros de leitura que vêm depois de cada fala
@@ -759,7 +759,7 @@ traduzida precisa ser refeita.
   the base"
 - [ ] Permissão do CyberLife para o texto e as fontes deles irem em texto puro e PNG no repositório (até a v1.15,
   só em patches)
-- [ ] Release: conferir que o `mods/CyberLifePlus` é o resultado do `translate.py build pt-BR` (hoje um teste só
+- [ ] Release: conferir que o `languages/pt-BR` é o resultado do `translate.py build pt-BR` (hoje um teste só
   confere o `mod.ini` com o `language.json`)
 
 ### Créditos e pacote
@@ -977,9 +977,9 @@ etc. (vieram do patch em inglês) e devem seguir esta lista quando forem traduzi
 
 ## Como continuar a tradução
 
-A tradução PT-BR é um mod do tipo tradução, como qualquer outro idioma ([`TRANSLATING.pt-BR.md`](TRANSLATING.pt-BR.md)): tudo fica em
-`translations/pt-BR/` e o `mods/CyberLifePlus/` é **gerado** dela pelo `tools/translate.py`, sobre a base do
-CyberLife (`translations/bases/CyberLife/`, o v1.0 deles). Não edite o `mods/CyberLifePlus/` à mão: o que não
+A tradução PT-BR é feita como a de qualquer outro idioma ([`TRANSLATING.pt-BR.md`](TRANSLATING.pt-BR.md)): tudo fica em
+`translations/pt-BR/` e o `languages/pt-BR/` é **gerado** dela pelo `tools/translate.py`, sobre a base do
+CyberLife (`translations/bases/CyberLife/`, o v1.0 deles). Não edite o `languages/pt-BR/` à mão: o que não
 estiver em `translations/pt-BR/` some no próximo `build`. Lá ficam:
 
 - `language.json`: o idioma, nome, versão, autores e descrição do mod (vão para o `mod.ini`), as letras
@@ -1001,7 +1001,7 @@ o texto do jogo dentro de `build/` (ignorada pelo git), e um teste (`tools/tests
 
 ```sh
 # 1. o que falta num grupo, com o espaço de cada fala e as falas traduzidas em volta (em build/text/)
-python3 tools/text.py extract boej.pak mods/CyberLifePlus build/text --only 3300 \
+python3 tools/text.py extract boej.pak languages/pt-BR build/text --only 3300 \
     --translations translations/pt-BR
 #    (ou: translate.py todo pt-BR --japanese --only 3300, que também lista as 148 falas que só a base tem)
 
@@ -1011,15 +1011,15 @@ python3 tools/text.py lookup build/text 綱海 ゴッドハンド
 # 3. escreva o português em translations/pt-BR/texts/3300.json e confira (fontes, falas e imagens)
 python3 tools/translate.py check pt-BR
 
-# 4. suba o "version" do translations/pt-BR/language.json, gere o mod em mods/CyberLifePlus e meça de novo
+# 4. suba o "version" do translations/pt-BR/language.json, gere-a em languages/pt-BR e meça de novo
 python3 tools/translate.py build pt-BR --install
-python3 tools/text.py survey boej.pak mods/CyberLifePlus
+python3 tools/text.py survey boej.pak languages/pt-BR
 ```
 
 O `check` recusa a fala que não cabe no espaço, que passa de 3 linhas na caixa (com a quebra automática do
 jogo), que perde um `%s` ou que usa um caractere fora da fonte. O `build` parte da base, grava as fontes, as falas
 e as imagens como patches, gera o `mod.ini` do `language.json` e confere o mod (`mod.py check`); o `--install`
-troca `files/`, `overlays/` e `mod.ini` do `mods/CyberLifePlus/` e deixa os READMEs. O `text.py` cobre o
+troca `files/`, `overlays/` e `mod.ini` do `languages/pt-BR/` e deixa os READMEs. O `text.py` cobre o
 diálogo (`evet`, `mcht`) e as strings dos scripts (`eve`, `mch`), os itens (`item.dat`, `item.STR`), as táticas
 (`tacticscmd.STR`), os títulos do jogador (`rpgtitle.STR`), as técnicas (`command.dat`) e a galeria de vídeos
 (`movie_view_f.dat`), as legendas dos vídeos (`movie/txt`), as tabelas de registros (`RECORDS`) e as strings dos
@@ -1031,9 +1031,9 @@ texto e as coordenadas:
 
 ```sh
 # as imagens em PNG (índices de cor do jogo); só em build/
-python3 tools/image.py export boej.pak mods/CyberLifePlus build/images/retail --retail --only 'pic3d/option'
+python3 tools/image.py export boej.pak languages/pt-BR build/images/retail --retail --only 'pic3d/option'
 # depois de escrever as edições: o que não cabe, e uma prévia das imagens editadas
-python3 tools/image.py check boej.pak mods/CyberLifePlus translations/pt-BR --png build/images/check
+python3 tools/image.py check boej.pak languages/pt-BR translations/pt-BR --png build/images/check
 ```
 
 ## Limites do levantamento

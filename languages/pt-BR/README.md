@@ -2,13 +2,13 @@
 
 *Em português: [`README.pt-BR.md`](README.pt-BR.md).*
 
-Translation of Inazuma Eleven 3 - Sekai e no Chousen!! The Ogre into Brazilian Portuguese, as a mod for
+Translation of Inazuma Eleven 3 - Sekai e no Chousen!! The Ogre into Brazilian Portuguese, which comes with
 ie3ogre-recomp.
 
 ## Credits
 
-- **Original translation: the CyberLife group.** All of the translation work up to version 1.0 of this mod is
-  theirs: translated text, fonts and images. The translation has had no updates for months, and this mod continues
+- **Original translation: the CyberLife group.** All of the translation work up to version 1.0 is
+  theirs: translated text, fonts and images. The translation has had no updates for months, and this one continues
   from where it stopped.
 - **Continuation:** matheus2x, completing what was left untranslated.
 - **HD text font:** [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), by the Braille Institute of
@@ -19,20 +19,22 @@ open an issue in the repository.
 
 ## How to use
 
-Put the release's `mod-CyberLifePlus-<version>.zip` in the `mods/` folder, next to the game, and turn the mod on in
-the launcher's **Mods** tab. To update, add the new `.zip` through the launcher: it deletes the old version and
-leaves the new one on in its place.
+The translation comes with the port: choose Português (Brasil) in **Settings → Game language**, in the launcher or in the
+pause menu. If you had it on as a mod, the launcher makes the change by itself.
 
-The mod only carries **patches** (`.bps`, only the difference from the original game): it contains no game data and
+Up to version 0.1.42 of the port, the translation was a separate mod: the last one is 1.32, in that release. It is no
+longer published on its own; updating the port brings the translation along.
+
+The translation only carries **patches** (`.bps`, only the difference from the original game): it contains no game data and
 needs the retail dump, the same one the launcher asks for. It also carries the font of the **HD text** (`hd/`): with
-the 3D resolution above 1×, choose Atkinson Hyperlegible in Settings → Mods → CyberLifePlus → Text font (the default
+the 3D resolution above 1×, choose Atkinson Hyperlegible in Settings → Game language → Text font (the default
 is the game's pixel font) and the letters come out sharp at the high resolution.
 
 ## Origin
 
 Version 1.0 was made with `tools/mod.py from-dump --patch` from the dump with CyberLife's translation
 (SHA-1 `a70e9a336f6ea8ff78003938dcd024533f034a68`) over the retail one
-(SHA-1 `9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`): 512 files and 32 overlays. Applied to the retail game, the mod
+(SHA-1 `9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`): 512 files and 32 overlays. Applied to the retail game, it
 gives exactly the files of the translated dump.
 
 ## Versions
@@ -140,14 +142,14 @@ gives exactly the files of the translated dump.
 
 ## How to continue the translation
 
-This mod is **made** from `translations/pt-BR/` in the repository (do not edit its files by hand): `language.json`
+This folder is **made** from `translations/pt-BR/` in the repository (do not edit its files by hand): `language.json`
 (name, version, authors, the accented letters), the text in `texts/<group>.json` (only the place of each line and
 the Portuguese, without the game's text), the fonts in `font/` (PNG) and the text on images in `images.json`.
-`tools/translate.py` checks everything and makes the mod over the CyberLife base (`translations/bases/CyberLife/`):
+`tools/translate.py` checks everything and makes the translation over the CyberLife base (`translations/bases/CyberLife/`):
 
 ```sh
 # what is still in Japanese, with each line's room (the game's text only goes to build/)
-python3 tools/text.py extract boej.pak mods/CyberLifePlus build/text --only 3300
+python3 tools/text.py extract boej.pak languages/pt-BR build/text --only 3300
 
 # how a name or term was already translated in the finished lines
 python3 tools/text.py lookup build/text 円堂 ゴッドハンド
@@ -155,7 +157,7 @@ python3 tools/text.py lookup build/text 円堂 ゴッドハンド
 # write the lines in translations/pt-BR/texts/<group>.json, {"evet:33000301:4": "Alô?", ...}, then:
 python3 tools/translate.py check pt-BR
 python3 tools/translate.py build pt-BR --install           # raise "version" in language.json first
-python3 tools/text.py survey boej.pak mods/CyberLifePlus     # how much is already translated
+python3 tools/text.py survey boej.pak languages/pt-BR     # how much is already translated
 ```
 
 The text rules (room, accents, line breaks, names) are in `docs/modding/TRANSLATION-STATUS.md`. To translate the game into

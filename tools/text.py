@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Translation of the game's text into a mod (formats in tools/ntr/text.py, state in docs/modding/TRANSLATION-STATUS.md).
 
-  python3 tools/text.py survey boej.pak mods/CyberLifePlus
-  python3 tools/text.py extract boej.pak mods/CyberLifePlus build/text [--only 3300,3611] [--translations DIR]
+  python3 tools/text.py survey boej.pak languages/pt-BR
+  python3 tools/text.py extract boej.pak languages/pt-BR build/text [--only 3300,3611] [--translations DIR]
   python3 tools/text.py lookup build/text 円堂 ゴッドハンド
-  python3 tools/text.py check boej.pak mods/CyberLifePlus translations/pt-BR
-  python3 tools/text.py apply boej.pak mods/CyberLifePlus translations/pt-BR
+  python3 tools/text.py check boej.pak languages/pt-BR translations/pt-BR
+  python3 tools/text.py apply boej.pak languages/pt-BR translations/pt-BR
 
 survey measures how much of the game a mod still leaves in Japanese, by area. extract lists
 the lines still in Japanese, with the room each one has and the translated lines around

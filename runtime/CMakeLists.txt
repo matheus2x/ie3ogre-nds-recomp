@@ -5,6 +5,7 @@ add_library(ntr-common STATIC
     src/files.cpp
     src/hash.cpp
     src/json.cpp
+    src/languages.cpp
     src/mod_settings.cpp
     src/nitro.cpp
     src/package.cpp

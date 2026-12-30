@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Text drawn on the game's images, for a translation mod (formats in tools/ntr/image.py).
 
-  python3 tools/image.py export boej.pak mods/CyberLifePlus build/images [--only 'pic2d/menu/MMSlot*'] [--retail]
-  python3 tools/image.py check boej.pak mods/CyberLifePlus translations/pt-BR [--png build/images/check]
-  python3 tools/image.py apply boej.pak mods/CyberLifePlus translations/pt-BR
+  python3 tools/image.py export boej.pak languages/pt-BR build/images [--only 'pic2d/menu/MMSlot*'] [--retail]
+  python3 tools/image.py check boej.pak languages/pt-BR translations/pt-BR [--png build/images/check]
+  python3 tools/image.py apply boej.pak languages/pt-BR translations/pt-BR
 
 export writes each picture of the archives (pic2d .SPF_, pic3d .SPL/.SPD, the hashed .pkb packs,
 whose entries are named as tools/ntr/image.py HASHED_NAMES lists them, and the PackNum .pkb packs

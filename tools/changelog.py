@@ -8,8 +8,9 @@
 Each commit becomes a section: the subject as a heading and the body (already in
 Markdown bullets) below it, without the Co-Authored-By lines. The previous release is
 the closest vX.Y.Z tag before the given one; for the first release every commit is
-listed by subject only, to keep the page short. Then the official mods (mods/*/mod.ini:
-name, version, whether they changed), how to install and check the download, and a link
+listed by subject only, to keep the page short. Then the translations in the package
+(languages/*/mod.ini) and the official mods (mods/*/mod.ini), if any: name, version, whether they
+changed; how to install and check the download, and a link
 to the full comparison.
 """
 
@@ -63,18 +64,19 @@ def commits(rev_range: str) -> list[tuple[str, str, str]]:
     return result
 
 
-def official_mods(ref: str, since: str | None) -> list[str]:
-    """One line per mods/<name>/mod.ini at ref: name, version and whether it changed."""
+def listed(ref: str, since: str | None, parent: str) -> list[str]:
+    """One line per <parent>/<name>/mod.ini at ref: name, version and whether it changed."""
     lines = []
-    for path in git("ls-tree", "--name-only", f"{ref}:mods").split() if ref_has(ref, "mods") else []:
-        if not ref_has(ref, f"mods/{path}/mod.ini"):
+    for path in git("ls-tree", "--name-only", f"{ref}:{parent}").split() if ref_has(ref, parent) else []:
+        if not ref_has(ref, f"{parent}/{path}/mod.ini"):
             continue
         parser = configparser.RawConfigParser()
-        parser.read_string(git("show", f"{ref}:mods/{path}/mod.ini"))
+        parser.read_string(git("show", f"{ref}:{parent}/{path}/mod.ini"))
         info = dict(parser["mod"]) if parser.has_section("mod") else {}
-        changed = not since or subprocess.run(["git", "diff", "--quiet", since, ref, "--", f"mods/{path}"]).returncode
-        lines.append(f"- **{info.get('name') or path}**, versão {info.get('version', '?')} (`mod-{path}-{info.get('version', '?')}.zip`)"
-                     + (" — atualizado nesta versão" if changed else ""))
+        changed = not since or subprocess.run(["git", "diff", "--quiet", since, ref, "--", f"{parent}/{path}"]).returncode
+        lines.append(f"- **{info.get('name') or path}**, versão {info.get('version', '?')}"
+                     + (f" (`mod-{path}-{info.get('version', '?')}.zip`)" if parent == "mods" else "")
+                     + ((" — atualizado nesta versão" if parent == "mods" else " — atualizada nesta versão") if changed else ""))
     return lines
 
 
@@ -109,7 +111,11 @@ def main() -> int:
         out.extend(f"- {subject} ({short})" for short, subject, _ in entries)
         out.append("")
 
-    if mods := official_mods(args.tag, since):
+    if languages := listed(args.tag, since, "languages"):
+        out.append("## Traduções no pacote\n")
+        out.extend(languages)
+        out.append("")
+    if mods := listed(args.tag, since, "mods"):
         out.append("## Mods oficiais\n")
         out.extend(mods)
         out.append("")
@@ -122,9 +128,11 @@ def main() -> int:
                "dump não é pedido de novo.\n\n"
                "O pacote não contém dados nem código do jogo. Para conferir o download, compare o SHA-256 do zip com o "
                "`sha256sums.txt` (no PowerShell: `Get-FileHash ie3ogre-recomp-*.zip`).\n\n"
-               "Os outros `.zip` da release são os mods oficiais (lista acima): "
-               "coloque-os, sem descompactar, na pasta `mods` ao lado do jogo e ligue-os em **Mods**, no launcher. Eles só "
-               "trazem patches e também não contêm dados do jogo.\n")
+               "A tradução PT-BR já vem no pacote: escolha em **Configurações → Idioma do jogo**.\n")
+    if mods:
+        out.append("Os outros `.zip` da release são os mods oficiais (lista acima): coloque-os, sem descompactar, na pasta "
+                   "`mods` ao lado do jogo e ligue-os em **Mods**, no launcher. Eles só trazem patches e também não contêm "
+                   "dados do jogo.\n")
     if since and args.repo:
         out.append(f"**Todas as mudanças:** https://github.com/{args.repo}/compare/{since}...{args.tag}\n")
     print("\n".join(out).rstrip() + "\n")

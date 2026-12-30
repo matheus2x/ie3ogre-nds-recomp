@@ -22,6 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import mod  # tools/mod.py
+
 ROOT = Path(__file__).resolve().parent.parent
 MINGW_TOOLCHAIN = ROOT / "cmake" / "toolchains" / "mingw-w64-x86_64.cmake"
 
@@ -88,6 +90,9 @@ def main() -> int:
     # The achievements' definitions and icons, read next to the executable.
     shutil.copytree(ROOT / "achievements", exe.parent / "achievements", dirs_exist_ok=True)
 
+    # The translations of the game's text ([game] language), as in a release.
+    mod.pack_languages(ROOT / "languages", exe.parent / "languages")
+
     # SDL3.dll from the SDL3-devel-*-mingw package fetched by CMake
     sdl_dll = list((game_build / "_deps").glob("sdl3_mingw-src/x86_64-w64-mingw32/bin/SDL3.dll")) if args.windows else []
     if args.dist:
@@ -100,6 +105,7 @@ def main() -> int:
             shutil.copy2(f, dst)
             print(f"copied to: {dst}")
         shutil.copytree(ROOT / "achievements", args.dist / "achievements", dirs_exist_ok=True)
+        mod.pack_languages(ROOT / "languages", args.dist / "languages")
     return 0
 
 

@@ -165,7 +165,7 @@ void rom_override_lazy(uint32_t offset, uint32_t size, std::function<const uint8
 
 // --- mods (mods.cpp) ----------------------------------------------------------
 
-// mods_apply (ntr/runtime.h) lays the mods enabled in the settings ([mods] enabled, or
+// mods_apply (ntr/runtime.h) lays the game's language ([game] language) and the mods enabled in the settings ([mods] enabled, or
 // NTR_MODS) over the cartridge image. Problems go to the log; a mod with errors is left
 // out whole.
 // The mods in use and their files, for the savestate identity (0 without mods).
@@ -174,6 +174,7 @@ uint64_t mods_fingerprint();
 // load, and after each change in the pause menu (the HD text font changes right away).
 void mods_apply_settings(const Config& config);
 std::vector<ModSettings> mods_settings();  // the mods in use that have options, in load order
+std::string mods_language();  // the code of the game's language in use (ntr/languages.h), "ja" for the original
 // A text of the top screen kept in the save (the place, the label, the objective), about to be
 // drawn from `text`: if it comes from the scripts of another version (the game's, or a mod's
 // in mods/, on or off), it becomes the one the scripts in use have, there and at `copy` (the

@@ -10,6 +10,7 @@
 #include <SDL3/SDL.h>
 
 #include <ntr/common.h>
+#include <ntr/languages.h>
 #include <ntr/mod_settings.h>
 
 struct ImFont;
@@ -64,7 +65,14 @@ struct SettingsOptions {
     // The mods with options (settings.json), for the Mods page: in the pause menu the ones in
     // use; in the launcher every installed one (`enabled` false for those off).
     std::vector<ModSettings> mods;
+    // The translations installed, for the Game language page, and the code of the one the game
+    // that is open runs with ("" = no game open): the page asks to restart it when another is chosen.
+    std::vector<GameLanguage> languages;
+    std::string active_language;
 };
+// The choice of the game's language: a combo as wide as the next item, saved to [game]
+// language. For the settings page and the launcher's home screen; true when it changed.
+bool game_language_combo(Config& config, const std::vector<GameLanguage>& languages);
 
 // The settings: a side list of sections (video, audio, controls...) and the chosen one
 // beside it, filling the space left in the current window. Every change is saved to `path` at

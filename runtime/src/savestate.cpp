@@ -426,7 +426,8 @@ std::string savestate_describe(int slot) {
     switch (read_file(slot, saved_at, nullptr)) {
         case Check::Missing: return "";
         case Check::Invalid: return L("Damaged file", "Arquivo danificado");
-        case Check::OtherBuild: return L("From another build of the game or with other mods", "De outra versão do jogo ou com outros mods");
+        case Check::OtherBuild: return L("From another build of the game, another language or other mods",
+                                          "De outra versão do jogo, outro idioma ou outros mods");
         case Check::Ok: break;
     }
     std::time_t t = std::time_t(saved_at);

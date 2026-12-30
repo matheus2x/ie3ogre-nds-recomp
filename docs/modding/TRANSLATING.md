@@ -7,7 +7,7 @@ files (the font's letters and the redrawn images). Translators edit only these f
 them and makes the mod (the `.bps` patches, `mod.ini` and the `.zip`), on your PC. Players get the `.zip` and put it
 in the `mods/` folder, like any mod ([`MODS.md`](MODS.md)).
 
-The PT-BR translation (`translations/pt-BR/`, the CyberLifePlus mod) is made this way and serves as a model: it has
+The PT-BR translation (`translations/pt-BR/`, CyberLifePlus) is made this way and serves as a model: it has
 every text place already translated, and its status and rules are in
 [`TRANSLATION-STATUS.md`](TRANSLATION-STATUS.md).
 
@@ -197,6 +197,9 @@ Therefore:
 data goes with it. The launcher shows the mod as "Translation (es)". A file next to `mod.ini` (a `README.md`, for
 example) can go along: with `--install`, whatever is already in `mods/<mod>/` besides `files/`, `overlays/` and
 `mod.ini` stays.
+
+A translation that ships with the port has a `languages/<language>/` folder in the repository: `--install` writes there
+instead, and `python3 tools/build.py` packs it next to the game, as one of the game's languages.
 
 ## What is not possible yet
 

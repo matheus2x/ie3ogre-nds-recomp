@@ -416,13 +416,13 @@ class TranslationsTest(unittest.TestCase):
                     self.assertRegex(sid, texttool.ID.pattern)
                     self.assertIsNone(JAPANESE.search(t), f"{f.name}: {sid}")
 
-    def test_official_mods_match_their_language(self):
-        """The mod.ini of an official translation mod says what its language.json says."""
+    def test_official_translations_match_their_language(self):
+        """The mod.ini of a translation that ships with the port says what its language.json says."""
         for d in sorted((ROOT / "translations").iterdir()):
             if not d.is_dir() or d.name == language.BASES:
                 continue
             lang = language.load(d)
-            ini = ROOT / "mods" / lang.mod / "mod.ini"
+            ini = ROOT / "languages" / d.name / "mod.ini"
             if not ini.exists():
                 continue
             fields = dict(line.split("=", 1) for line in ini.read_text(encoding="utf-8").splitlines()

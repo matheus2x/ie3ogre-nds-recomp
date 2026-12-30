@@ -66,6 +66,13 @@ decompressed in memory as soon as the game opens, in the background (the fan tra
 1 s); a folder mod is read straight from disk. To make and test a mod, the folder is handier; to distribute it,
 the `.zip`.
 
+**The game's language.** The official translations are not turned on here: they come with the release in `languages/`, as
+`.zip` files in this same format, and `[game] language` (Settings → Game language) picks one. It goes under every mod, so a
+mod works on top of any language; one that replaces a file the translation also changes wins, with a warning, and the
+text of that file is the mod's. An official translation still turned on as a mod moves to the setting when the
+launcher opens (the file stays in `mods/`, off), unless the mod is a newer version than the one in the release. A
+translation that does not come with the release works as a mod, with the game's language on Japanese.
+
 **Order.** The mods turned on are in `boej.ini`, in the order of the launcher's list:
 
 ```ini
@@ -223,18 +230,17 @@ your own PC.
 
 ## Official mods
 
-The repository's [`mods/`](../../mods) folder has the mods the project maintains, one per folder, patches only. Each
-one ships in the release as `mod-<name>-<version>.zip` (`tools/release.py`). The file name changes with each
-version, but the launcher recognizes the same mod by the `name` in `mod.ini`: added through the launcher, the new
-one deletes the old copy from the `mods` folder and takes its place in the list (on, if it was); put there by
-hand, a newer version takes the old one's place, which stays in the folder, off. The version is the `version` in
-`mod.ini`: it shows in the `.zip` name, in the "Official mods" section of the notes (with "updated in this
-version" when the mod changed) and, in the launcher, in the list and the details of the Mods page. The release is
-refused if an official mod has a whole game file or changed since the previous release without a new `version`.
+There is none today. The PT-BR translation, the only one until version 0.1.42, now comes inside the release as one of the
+[game's languages](../../languages/pt-BR/README.md).
 
-| Mod | What it is |
-|---|---|
-| [`CyberLifePlus`](../../mods/CyberLifePlus/README.md) | PT-BR translation, originally made by the CyberLife group and continued here; made from `translations/pt-BR/` by `tools/translate.py`. Its `README.md` has the credits and how to continue the translation |
+A mod the project maintains goes in the repository's `mods/<name>/`, patches only, and ships in the release as
+`mod-<name>-<version>.zip` (`tools/release.py`). The file name changes with each version, but the launcher recognizes the
+same mod by the `name` in `mod.ini`: added through the launcher, the new one deletes the old copy from the `mods` folder
+and takes its place in the list (on, if it was); put there by hand, a newer version takes the old one's place, which stays
+in the folder, off. The version is the `version` in `mod.ini`: it shows in the `.zip` name, in the "Official mods" section
+of the notes (with "updated in this version" when the mod changed) and, in the launcher, in the list and the details of the
+Mods page. The release is refused if an official mod has a whole game file or changed since the previous release without a
+new `version`.
 
 ## Planned kinds of mod
 
@@ -272,7 +278,7 @@ the game asks for one before it.
 ready text, not as an index. That is why a save made with a translation shows "????" without it (the original font
 does not have those letters), and a save from before it shows Japanese. This text comes from the scripts'
 instructions (`data_iz/script/eve.pkb`: place in opcode 0x4037, label in 0x402F, objective in record 3 of 0x2019, 0x201A, 0x201C, 0x201D and 0x2024). On
-opening, a background thread reads the game's scripts and those of every mod in the `mods/` folder, on or not, and
+opening, a background thread reads the game's scripts and those of every language and of every mod in the `mods/` folder, on or not, and
 builds a table that takes the text of each version to the text of the same instruction in the scripts in use. When
 the top strip is about to be drawn (a hook on `Font_DrawString`, `hle.cpp`), a text that is not from the scripts in
 use is replaced by the right one, in the drawn copy and in the structure at `0x020AA044` that goes to the save. The

@@ -8,8 +8,13 @@ no seu computador a partir do dump do SEU cartucho.
 IDIOMA
 O launcher e o menu de pausa abrem em inglês. Para usar em português,
 escolha "Português (Brasil)" em "Language / Idioma", no canto da tela
-inicial, ou em Settings > Launcher. A tradução do texto do jogo é o
-mod CyberLifePlus (veja MODS).
+inicial, ou em Settings > Launcher.
+O texto do jogo é outra opção: "Idioma do jogo", em Configurações (e no
+menu de pausa). Japonês é o original; Português (Brasil) já vem com o port,
+na pasta "languages" (tradução feita originalmente pelo grupo CyberLife e
+continuada neste projeto). A mudança vale quando o jogo abrir de novo. Quem
+usava o mod CyberLifePlus passa para essa opção sozinho: o mod é desligado
+e pode ser removido.
 
 PRIMEIRA VEZ
 1. Descompacte esta pasta num lugar em que dê para gravar (Documentos, por
@@ -38,10 +43,8 @@ original não é alterado. A página também cria um mod a partir de um dump
 modificado (uma tradução, por exemplo), desde que o código dele seja o do
 jogo original. As mudanças valem na próxima vez que o jogo abrir. Como fazer um mod: veja
 docs/modding/MODS.pt-BR.md no repositório do projeto (endereço no fim deste arquivo).
-Os mods oficiais saem como .zip separados nas releases (por exemplo, o
-mod-CyberLifePlus-<versão>.zip, a tradução PT-BR): coloque o .zip na
-pasta "mods" sem descompactar. Para atualizar um mod, adicione o .zip novo
-em Mods: ele toma o lugar do antigo e continua ligado.
+Os mods funcionam por cima de qualquer idioma do jogo. Para atualizar um mod,
+adicione o .zip novo em Mods: ele toma o lugar do antigo e continua ligado.
 
 SAVES
 Os saves ficam na pasta "saves", ao lado do boej.exe, um arquivo .sav por
@@ -91,6 +94,7 @@ ARQUIVOS CRIADOS NESTA PASTA
                       historico.txt (todas as sessões de jogo), sessoes\ e
                       replays\ (log e gravação de cada uma das 20 últimas)
 - mods\               os mods (uma pasta ou um .zip por mod)
+A pasta languages\ vem com a release: as traduções do texto do jogo.
 
 CONTROLES PADRÃO (mude no menu do jogo ou na aba Configurações do launcher)
   Direcional  setas (controle: direcional ou analógico esquerdo)

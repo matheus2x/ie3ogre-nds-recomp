@@ -7,7 +7,7 @@ Uma tradução é um **mod do tipo tradução**: uma pasta `translations/<idioma
 `tools/translate.py` confere e gera o mod (os patches `.bps`, o `mod.ini` e o `.zip`), no seu PC. O jogador
 recebe o `.zip` e o coloca na pasta `mods/`, como qualquer mod ([`MODS.pt-BR.md`](MODS.pt-BR.md)).
 
-A tradução PT-BR (`translations/pt-BR/`, o mod CyberLifePlus) é feita assim e serve de modelo: ela tem todos os
+A tradução PT-BR (`translations/pt-BR/`, a CyberLifePlus) é feita assim e serve de modelo: ela tem todos os
 lugares de texto que já foram traduzidos, e o estado e as regras dela estão em [`TRANSLATION-STATUS.pt-BR.md`](TRANSLATION-STATUS.pt-BR.md).
 
 Há dois jeitos de começar um idioma:
@@ -195,6 +195,9 @@ nomes dos jogadores. Por isso:
 dado do jogo vai junto. O launcher mostra o mod como "Tradução (es)". Um arquivo ao lado do `mod.ini` (um
 `README.md`, por exemplo) pode ir junto: com `--install`, o que já estiver em `mods/<mod>/` além de `files/`,
 `overlays/` e `mod.ini` fica.
+
+Uma tradução que sai com o port tem uma pasta `languages/<idioma>/` no repositório: o `--install` grava nela, e o
+`python3 tools/build.py` a empacota ao lado do jogo, como um dos idiomas.
 
 ## O que ainda não dá
 

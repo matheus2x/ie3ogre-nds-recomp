@@ -48,25 +48,25 @@ the `.zip`.
 
 ## Next: game language as an option
 
-Today a translation is a mod: a separate `.zip` to download, add and turn on. The goal is for the language to be **a
-setting of the port**, with the official translations already in the release.
+The language of the game's text is **a setting of the port**, with the official translations already in the release
+(before, a separate mod to download, add and turn on).
 
-- [ ] A **Game language** setting (`[game] language`), in the launcher and in the pause menu: Japanese (original) or
+- [x] A **Game language** setting (`[game] language`), in the launcher and in the pause menu: Japanese (original) or
   Português (Brasil), and later languages as they are made. Separate from the interface's language (`[ui] language`)
-- [ ] Official translations shipped inside the release and updated with it, still as patches only, with no game data
-- [ ] The choice offered when the game is prepared for the first time, suggested from the system's language
-- [ ] The language applied below the mods, so that other mods work on top of any language
+- [x] Official translations shipped inside the release and updated with it, still as patches only, with no game data
+- [x] The choice offered when the game is prepared for the first time, suggested from the system's language
+- [x] The language applied below the mods, so that other mods work on top of any language
 - [ ] Translations made by other people (`type = translation`) appear in the same list, with nothing new to learn for
   whoever makes them: they still edit only `.json` and `.png` ([`TRANSLATING.md`](modding/TRANSLATING.md))
-- [ ] Whoever already uses the CyberLifePlus mod moves to the setting automatically, without the translation applied
+- [x] Whoever already uses the CyberLifePlus mod moves to the setting automatically, without the translation applied
   twice
-- [ ] The language's own options, such as the HD font, next to the setting
+- [x] The language's own options, such as the HD font, next to the setting
 - [ ] Warn when a save or a savestate was made in another language: savestates only open with the same mods, and a
   save made with a translation shows "????" in some names without it ([`MODS.md`](modding/MODS.md))
-- [ ] CyberLife's credits visible in the launcher, not only in the mod's README
+- [x] CyberLife's credits visible in the launcher, not only in the mod's README
 
-To decide: whether changing the language needs the game to restart (the simplest, as with mods today), and whether
-the `.zip` keeps being published on its own.
+Changing the language applies the next time the game opens, as with mods. The mod's `.zip` is no longer published on its
+own: the translation is only in the release's package.
 
 ## To investigate: accuracy
 
