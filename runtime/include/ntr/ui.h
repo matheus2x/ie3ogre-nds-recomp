@@ -101,5 +101,7 @@ void achievements_list(const Achievements& achievements, SDL_Renderer* renderer)
 // The "achievement unlocked" box in the top corner of an overlay frame; `shown` goes from 0
 // (hidden) to 1 (fully in).
 void achievement_popup(const Achievement& achievement, SDL_Renderer* renderer, const std::string& icon_path, float shown);
+// A warning in the same corner of an overlay frame, there for as long as it is drawn.
+void warning_popup(const char* title, const char* text);
 
 }  // namespace ntr::ui

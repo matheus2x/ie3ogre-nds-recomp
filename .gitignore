@@ -3,6 +3,7 @@
 *.srl
 *.dsi
 *.sav
+*.sav.bak
 *.dsv
 build/
 data/

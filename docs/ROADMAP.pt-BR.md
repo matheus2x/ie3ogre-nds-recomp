@@ -15,13 +15,13 @@ não uma promessa. Três áreas têm um plano detalhado próprio, e esta página
 
 ### Proteção do save
 
-O `save_flush()` (`runtime/src/arm7_card.cpp`) já grava num arquivo temporário e renomeia, mas não confere se a
-gravação deu certo: com o disco cheio, um arquivo truncado poderia tomar o lugar de um save bom.
+O save é gravado num arquivo temporário e só renomeado depois de conferida a gravação (`runtime/src/savefile.cpp`), então
+um disco cheio não o estraga, e o `<save>.bak` guarda o save de antes da sessão.
 
-- [ ] Conferir a gravação e o fechamento antes de renomear; se falhar, manter o save antigo e avisar o jogador
-- [ ] Guardar o save de antes da sessão como `<save>.bak`, copiado na primeira gravação da sessão
-- [ ] Restaurar o `.bak` pela página Carregar jogo do launcher
-- [ ] Testes para a gravação que falha e para o `.bak`
+- [x] Conferir a gravação e o fechamento antes de renomear; se falhar, manter o save antigo, avisar o jogador e tentar de novo
+- [x] Guardar o save de antes da sessão como `<save>.bak`, copiado na primeira gravação da sessão
+- [x] Restaurar o `.bak` pela página Carregar jogo do launcher
+- [x] Testes para a gravação que falha e para o `.bak`
 
 ### Testes a cada push
 

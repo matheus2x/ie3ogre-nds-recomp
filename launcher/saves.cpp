@@ -7,6 +7,9 @@
 // letters and digits (kana in romaji), and n the first number free for that name. [game] save
 // follows a rename.
 //
+// The game keeps the save from before each session as "<save>.bak" (ntr/savefile.h). "Carregar
+// jogo" offers to put it back, also for a save that no longer has a game in it.
+//
 // What a save holds is read by ntr/savedata.h (shared with the game's achievements).
 //
 // The team's faces are the icons of the friends list: /data_iz/pic3d/ih.pkh/.pkb in boej.pak,
@@ -29,6 +32,7 @@
 #include <cstring>
 #include <ctime>
 #include <map>
+#include <memory>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -39,6 +43,7 @@
 #include <ntr/achievements.h>
 #include <ntr/nitro.h>
 #include <ntr/savedata.h>
+#include <ntr/savefile.h>
 #include <ntr/ui.h>
 
 #include "launcher.h"
@@ -63,6 +68,7 @@ struct SaveInfo {
     ntr::SaveText text = ntr::SaveText::Unknown;  // the language of the texts kept in it
     std::string user;
     std::vector<uint16_t> team_units;  // unit numbers of the team, by shirt number
+    std::shared_ptr<SaveInfo> backup;  // what <save>.bak holds; nullptr without one that can be restored
 };
 
 std::vector<SaveInfo> g_saves;
@@ -182,11 +188,14 @@ bool formatted(const std::string& stem) {
            std::all_of(stem.begin() + dash + 1, stem.end(), [](char c) { return std::isdigit(uint8_t(c)); });
 }
 
-// "<base>-<n>.sav" with the first n not in use.
+fs::path save_path(const std::string& file) { return ntr::fs_path(paths().saves() + file); }
+
+// "<base>-<n>.sav" with the first n not in use, not even by the backup of a save deleted by hand:
+// it would show as the new save's.
 std::string free_name(const std::string& base) {
     std::error_code ec;
     std::string file;
-    for (int n = 1; file.empty() || fs::exists(ntr::fs_path(paths().saves() + file), ec); n++)
+    for (int n = 1; file.empty() || fs::exists(save_path(file), ec) || fs::exists(ntr::save_backup_path(save_path(file)), ec); n++)
         file = base + "-" + std::to_string(n) + ".sav";
     return file;
 }
@@ -434,7 +443,10 @@ void rename_saves() {
             continue;
         }
         NTR_LOG("[launcher] renamed the save %s to %s\n", s.file.c_str(), file.c_str());
-        // Its achievements go with it.
+        // Its backup and its achievements go with it.
+        const fs::path backup = ntr::save_backup_path(save_path(s.file));
+        if (fs::exists(backup, ec)) fs::rename(backup, ntr::save_backup_path(save_path(file)), ec);
+        if (ec) NTR_LOG("[launcher] cannot rename the backup of %s: %s\n", s.file.c_str(), ec.message().c_str());
         std::string from = ntr::Achievements::state_path(paths().saves() + s.file), to = ntr::Achievements::state_path(paths().saves() + file);
         if (fs::exists(ntr::fs_path(from), ec)) fs::rename(ntr::fs_path(from), ntr::fs_path(to), ec);
         if (ec) NTR_LOG("[launcher] cannot rename %s: %s\n", from.c_str(), ec.message().c_str());
@@ -447,6 +459,10 @@ void rename_saves() {
     }
 }
 
+// The saves "Carregar jogo" lists as cards: a game saved in them (a format the launcher does not
+// know is listed too, the game may read it).
+bool loadable(const SaveInfo& s) { return s.valid && !s.blank && !s.empty; }
+
 // Lists saves/ again when a file there was added, removed or written (by the game, too).
 void scan() {
     std::vector<fs::directory_entry> entries;
@@ -456,9 +472,13 @@ void scan() {
         if (entry.is_regular_file(ec) && is_sav(name) && name[0] != '.') entries.push_back(entry);
     }
     std::string listing;
+    auto list = [&](const fs::path& path) {
+        listing += ntr::utf8_string(path.filename()) + '\t' + std::to_string(fs::file_size(path, ec)) + '\t' +
+                   std::to_string(int64_t(fs::last_write_time(path, ec).time_since_epoch().count())) + '\n';
+    };
     for (const auto& entry : entries) {
-        listing += ntr::utf8_string(entry.path().filename()) + '\t' + std::to_string(entry.file_size(ec)) + '\t' +
-                   std::to_string(int64_t(entry.last_write_time(ec).time_since_epoch().count())) + '\n';
+        list(entry.path());
+        if (fs::path backup = ntr::save_backup_path(entry.path()); fs::exists(backup, ec)) list(backup);
     }
     if (listing == g_listing) return;
     g_listing = listing;
@@ -468,6 +488,12 @@ void scan() {
         info.file = ntr::utf8_string(entry.path().filename());
         info.modified = modified_text(entry);
         read_save(entry.path(), info);
+        if (fs::directory_entry backup(ntr::save_backup_path(entry.path()), ec); backup.is_regular_file(ec)) {
+            auto held = std::make_shared<SaveInfo>();
+            held->modified = modified_text(backup);
+            read_save(backup.path(), *held);
+            if (loadable(*held)) info.backup = std::move(held);
+        }
         g_saves.push_back(std::move(info));
     }
     sort_saves();
@@ -487,10 +513,6 @@ constexpr ImU32 kCardBody = IM_COL32(49, 115, 230, 255), kCardBodyLit = IM_COL32
                 kCardPanel = IM_COL32(172, 180, 213, 255), kCardPanelLow = IM_COL32(131, 148, 189, 255),
                 kCardText = IM_COL32(255, 255, 255, 255), kCardSoft = IM_COL32(197, 213, 255, 255),
                 kCardFile = IM_COL32(156, 189, 246, 255);
-
-// The saves "Carregar jogo" lists: a game saved in them (a format the launcher does not know
-// is listed too, the game may read it).
-bool loadable(const SaveInfo& s) { return s.valid && !s.blank && !s.empty; }
 
 // The texts kept in the save (place and objective) are not in the language the game will open in.
 bool other_language(const SaveInfo& s) {
@@ -587,6 +609,87 @@ bool card(const SaveInfo& s, bool in_use, SDL_Renderer* renderer) {
     return pressed;
 }
 
+// --- the backup ----------------------------------------------------------------------------
+
+std::string g_restore;  // the save whose backup the box offers
+
+// "Restaurar o backup de <date>" under a save's card. True when clicked.
+bool backup_button(const SaveInfo& s) {
+    return ImGui::SmallButton((std::string(L("Restore the backup from ", "Restaurar o backup de ")) + s.backup->modified).c_str());
+}
+
+void restore_open(const SaveInfo& s) {
+    g_restore = s.file;
+    ImGui::OpenPopup("###restore");
+}
+
+void restore_row(const char* label, const SaveInfo& s) {
+    ImGui::TableNextRow();
+    ImGui::TableNextColumn();
+    ImGui::TextDisabled("%s", label);
+    ImGui::TableNextColumn();
+    ImGui::TextUnformatted(s.modified.c_str());
+    ImGui::TableNextColumn();
+    const uint32_t minutes = s.play_frames / 60 / 60;
+    if (loadable(s)) ImGui::Text(L("Ch%02d  ·  Team Lv. %d  ·  %uh%02u", "Ch%02d  ·  Nív. Equipe %d  ·  %uh%02u"), s.chapter, s.level, minutes / 60, minutes % 60);
+    else ImGui::TextUnformatted(L("no saved game", "sem jogo salvo"));
+}
+
+// Both saves side by side and the confirmation.
+void restore_box() {
+    ImGui::SetNextWindowSizeConstraints(ImVec2(0, 0), ImVec2(ImGui::GetMainViewport()->Size.x * 0.9f, FLT_MAX));
+    if (!ImGui::BeginPopupModal(L("Restore the backup###restore", "Restaurar o backup###restore"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) return;
+    auto found = std::find_if(g_saves.begin(), g_saves.end(), [](const SaveInfo& s) { return s.file == g_restore; });
+    if (found == g_saves.end() || !found->backup) {  // gone from the folder meanwhile
+        ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
+        return;
+    }
+    static double checked = -10;
+    static bool running = false;
+    if (ImGui::IsWindowAppearing() || ImGui::GetTime() - checked > 1) {
+        checked = ImGui::GetTime();
+        running = game_process_running();
+    }
+    const SaveInfo& s = *found;
+    ImGui::TextUnformatted(s.file.c_str());
+    if (ImGui::BeginTable("saves", 3, ImGuiTableFlags_SizingFixedFit)) {
+        restore_row(L("Now", "Agora"), s);
+        restore_row("Backup", *s.backup);
+        ImGui::EndTable();
+    }
+    ImGui::Spacing();
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 30);
+    ImGui::TextDisabled("%s", loadable(s) ? L("The backup is the save as it was before the last session that saved the game. The save of now becomes the backup, so "
+                                              "you can undo this. The achievements stay.",
+                                              "O backup é o save de antes da última sessão em que o jogo foi salvo. O save de agora vira o backup, então dá "
+                                              "para desfazer. As conquistas continuam.")
+                                          : L("The backup is the save as it was before the last session that saved the game. The achievements stay.",
+                                              "O backup é o save de antes da última sessão em que o jogo foi salvo. As conquistas continuam."));
+    if (running) ImGui::TextColored(ImVec4(1, 0.45f, 0.4f, 1), "%s", L("Close the game first.", "Feche o jogo antes."));
+    ImGui::PopTextWrapPos();
+    ImGui::Spacing();
+    ImGui::BeginDisabled(running);
+    if (ImGui::Button(L("Restore", "Restaurar"))) {
+        std::string error;
+        if (game_process_running()) {
+            set_status(L("Close the game before restoring the backup.", "Feche o jogo antes de restaurar o backup."), true);
+        } else if (ntr::restore_save_backup(save_path(s.file), error)) {
+            NTR_LOG("[launcher] restored the backup of %s\n", s.file.c_str());
+            set_status(L("Backup restored: ", "Backup restaurado: ") + s.file + ".");
+        } else {
+            NTR_LOG("[launcher] backup of %s not restored: %s\n", s.file.c_str(), error.c_str());
+            set_status(L("Could not restore the backup; the save did not change: ", "Não foi possível restaurar o backup; o save não mudou: ") + error, true);
+        }
+        g_listing_time = -10;
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button(L("Cancel", "Cancelar"))) ImGui::CloseCurrentPopup();
+    ImGui::EndPopup();
+}
+
 // --- "Novo jogo" ---------------------------------------------------------------------------
 
 bool g_open_new_game = false;
@@ -668,7 +771,9 @@ void saves_update() {
     }
 }
 
-bool saves_loadable() { return std::any_of(g_saves.begin(), g_saves.end(), loadable); }
+bool saves_loadable() {
+    return std::any_of(g_saves.begin(), g_saves.end(), [](const SaveInfo& s) { return loadable(s) || s.backup; });
+}
 
 bool saves_load_tab(SDL_Renderer* renderer) {
     const std::string current = current_save();
@@ -688,23 +793,41 @@ bool saves_load_tab(SDL_Renderer* renderer) {
     ImGui::Spacing();
     if (!g_icons.loaded) load_icons();
     bool chosen = false;
+    const SaveInfo* restore = nullptr;
+    // Tests: IE3_LAUNCHER_RESTORE=<save> opens the box of its backup.
+    static const char* test_restore = std::getenv("IE3_LAUNCHER_RESTORE");
     ImGui::BeginChild("load", ImVec2(0, 0));
     int shown = 0;
     for (size_t i = 0; i < g_saves.size(); i++) {
         const SaveInfo& s = g_saves[i];
-        if (!loadable(s)) continue;
+        if (!loadable(s) && !s.backup) continue;
         ImGui::PushID(int(i));
+        if (s.backup && test_restore && s.file == test_restore) {
+            restore = &s;
+            test_restore = nullptr;
+        }
+        if (!loadable(s)) {  // the file was damaged or emptied: only the backup has a game
+            ImGui::TextColored(ImVec4(1, 0.45f, 0.4f, 1), "%s", (s.file + L(": damaged, or no game saved in it", ": danificado ou sem jogo salvo")).c_str());
+            if (backup_button(s)) restore = &s;
+            shown++;
+            ImGui::PopID();
+            ImGui::Spacing();
+            continue;
+        }
         if (card(s, same_file(s.file, current), renderer) && !chosen) {
             settings_set("game", "save", s.file);
             NTR_LOG("[launcher] loading the save %s\n", s.file.c_str());
             chosen = true;
         }
         if (shown++ == 0 && ImGui::IsWindowAppearing()) ImGui::SetItemDefaultFocus();
+        if (s.backup && backup_button(s)) restore = &s;
         ImGui::PopID();
         ImGui::Spacing();
     }
     if (shown == 0) ImGui::TextDisabled("%s", L("No saved game in the saves folder.", "Nenhum jogo salvo na pasta saves."));
     ImGui::EndChild();
+    if (restore) restore_open(*restore);
+    restore_box();
     if (chosen) g_status.clear();
     return chosen;
 }

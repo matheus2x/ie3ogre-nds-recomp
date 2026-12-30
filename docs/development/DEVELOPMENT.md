@@ -82,6 +82,12 @@ pause menu has the **Savestates** page, with each slot's date. Loading does not 
 `boej.exe` that made it, and with the same mods: after an update (which recompiles the game) or a change of mods,
 the old slots show as "from another version of the game or with other mods".
 
+**Save:** the game writes its save in 128 pieces, and each one rewrites the `.sav` through a checked temporary file
+(`runtime/src/savefile.cpp`). The session's first write copies the save it started from to `<save>.sav.bak`, unless
+there is no game in it. A write that fails is tried again after 30 frames and then every 300, with a warning over the
+picture. The tests are in `runtime/tests/savefile_test.cpp`, compiled and run by `tools/tests/test_savefile.py` (skipped
+without a C++ compiler).
+
 ## Settings
 
 The first time, the game creates `boej.ini` next to the executable, with the default values and comments. It is
@@ -214,7 +220,7 @@ for, downloads and installs the new version), `--install-mod <mod.zip or folder>
 `--mod-from-dump hack.nds`. For tests: `IE3_UPDATE_API` changes the releases API URL (accepts `file://`),
 `IE3_LAUNCHER_TAB=0..6` opens a page (0 = start screen, 1 Settings, 2 Mods, 3 Load game, 4 Updates, 5 Achievements,
 6 Gallery; `IE3_LAUNCHER_VIEW=1` opens the newest screenshot), `IE3_LAUNCHER_PLAY=1` opens the "Play" menu,
-`IE3_LAUNCHER_NEW_SAVE=<name>` opens the "New game" box with that name, `IE3_LAUNCHER_MOD=<folder>` selects a mod on
+`IE3_LAUNCHER_NEW_SAVE=<name>` opens the "New game" box with that name, `IE3_LAUNCHER_RESTORE=<save>` (with page 3) opens the box that restores its backup, `IE3_LAUNCHER_MOD=<folder>` selects a mod on
 the Mods page and `IE3_LAUNCHER_SHOT=file.bmp` saves the window and closes. The game accepts `--check-mods` (the
 mod check the Mods page shows).
 

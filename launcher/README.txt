@@ -59,8 +59,13 @@ you can also drag the .sav onto the launcher's window or put it in the
 Files are always named <name>-<number>.sav, with the name in lowercase and
 only letters and numbers: "Second Run" becomes secondrun-1.sav, and a save
 imported as My Save.sav becomes mysave-1.sav (with the game open, this
-waits for it to close). The game writes over the chosen save: make a copy
-before using an important one.
+waits for it to close). The game writes over the chosen save. The first time
+you save in a session, the save from before it is kept as <save>.sav.bak;
+"Load game" shows "Restore the backup" under the save (with the game
+closed), and the save of now becomes the backup, so you can undo it. There
+is one backup per save: keep your own copy of an important one. If the save
+cannot be written (full disk), the game warns you, keeps the previous save
+and tries again by itself.
 
 ACHIEVEMENTS
 Each save has its own achievements, on your PC only (nothing online). The
@@ -87,7 +92,7 @@ FILES CREATED IN THIS FOLDER
 - saves\              the saves (boej.sav at first; the launcher names each
                       one after its player, and the one chosen under Play is
                       the one used) and each one's achievements
-                      (.achievements.json)
+                      (.achievements.json) and backup (.sav.bak)
 - savestates\         the savestates (slots 1 to 5)
 - screenshots\        the screenshots (F12), shown in the launcher's Gallery
 - boej.ini            settings (also editable in the launcher)

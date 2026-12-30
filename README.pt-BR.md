@@ -117,7 +117,7 @@ necessário.
 | **Galeria** | as capturas de tela tiradas no jogo (F12), na pasta `screenshots/` |
 | **Atualizações** | baixa a versão nova e recompila o jogo sem pedir o dump; saves, configurações e mods ficam como estão |
 
-Tudo fica na pasta do launcher: `saves/` (com as conquistas de cada save), `savestates/`, `mods/`, `screenshots/`, `logs/` e o
+Tudo fica na pasta do launcher: `saves/` (com as conquistas e o backup de cada save), `savestates/`, `mods/`, `screenshots/`, `logs/` e o
 `boej.ini` (configurações). O [`LEIA-ME.txt`](launcher/LEIA-ME.txt) que vai na release explica cada um.
 
 </details>

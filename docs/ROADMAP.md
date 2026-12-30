@@ -15,13 +15,13 @@ not a promise. Three areas have their own detailed plan, and this page only poin
 
 ### Save protection
 
-`save_flush()` (`runtime/src/arm7_card.cpp`) already writes to a temporary file and renames it, but does not check that
-the write worked: with a full disk, a truncated file could take the place of a good save.
+The save is written to a temporary file and renamed only after the write is checked (`runtime/src/savefile.cpp`), so a
+full disk does not damage it, and `<save>.bak` keeps the save from before the session.
 
-- [ ] Check the write and the close before the rename; on failure, keep the old save and tell the player
-- [ ] Keep the save from before the session as `<save>.bak`, copied at the session's first write
-- [ ] Restore the `.bak` from the launcher's Load game page
-- [ ] Tests for a failed write and for the `.bak`
+- [x] Check the write and the close before the rename; on failure, keep the old save, tell the player and try again
+- [x] Keep the save from before the session as `<save>.bak`, copied at the session's first write
+- [x] Restore the `.bak` from the launcher's Load game page
+- [x] Tests for a failed write and for the `.bak`
 
 ### Tests on every push
 

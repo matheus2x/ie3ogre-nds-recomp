@@ -129,9 +129,9 @@ int mods_cli(const std::string& command, const std::string& path);  // --install
 
 void saves_update();  // every frame: lists saves/ again when it changed, renames saves after their players
 void saves_drop(const std::string& path);  // a .sav dropped on the window or chosen: copy it to saves/
-bool saves_loadable();                     // a save in saves/ has a game saved in it
+bool saves_loadable();                     // a save in saves/ has a game saved in it, or its backup does
 // "Carregar jogo": the saves as cards (the team icons become textures of this renderer). True
-// when one was clicked: [game] save is that one now.
+// when one was clicked: [game] save is that one now. Also restores the backups (<save>.bak).
 bool saves_load_tab(SDL_Renderer* renderer);
 void new_game_open();   // opens the "Novo jogo" box (a name for the new save)
 bool new_game_popup();  // every frame on the home screen; true when the player starts: [game] save is the new one

@@ -5222,3 +5222,30 @@ cópia com os textos trocados por japoneses e cifrada de novo; não havia um sav
 vistas sem janela: Carregar jogo (pt e en), Savestates e Idioma do jogo. Sem commit.
 
 **Pasta de teste do Windows:** atualizada com este código e recompilada (67,2 s); saves conferidos, iguais aos de antes.
+
+## 2026-12-30 — Proteção do save: gravação conferida, `.bak` da sessão e restauração no launcher
+
+**Pedido:** a etapa "Proteção do save" do roadmap.
+
+- **Gravação (`savefile.cpp`, novo, do jogo e do launcher):** o arquivo temporário só toma o lugar do save se a escrita, o
+  esvaziamento do buffer e o fechamento derem certo. Antes, um disco cheio trocava o save por um arquivo truncado, e uma
+  falha ao renomear (o arquivo aberto por outro programa, no Windows) era uma exceção sem tratamento, que fechava o jogo.
+- **Falha (`arm7_card.cpp`):** o jogo não fica sabendo (continua dizendo que salvou); o port tenta de novo em 30 quadros e
+  depois a cada 300, e ao fechar ou reiniciar. Se a segunda tentativa falha, uma caixa no canto da imagem avisa até dar
+  certo. As conquistas e o histórico só contam o save quando ele chega ao disco.
+- **`<save>.sav.bak`:** o save de onde a sessão partiu, com a data dele, copiado na primeira gravação. Um save sem jogo ou
+  truncado não toma o lugar de um backup bom. Se o backup falha, o save é gravado mesmo assim e o backup é tentado de novo.
+- **Launcher (Carregar jogo):** "Restaurar o backup de <data>" embaixo do card, com uma caixa que compara os dois (data,
+  capítulo, nível, tempo). Os dois trocam de lugar, então dá para desfazer; as conquistas continuam. Não com o jogo aberto.
+  Um save danificado, que antes sumia da lista, aparece se o backup dele tiver jogo. Renomear leva o `.bak` junto, e um
+  save novo não usa um nome que ainda tenha `.bak`.
+
+**Limites:** um backup só por save. Se o `.sav` for apagado, o `.bak` sozinho não aparece no launcher (renomear para `.sav`
+resolve). Um save corrompido por dentro, mas com a assinatura no lugar, conta como save com jogo.
+
+**Verificação:** 84 testes ok; o novo compila e roda `runtime/tests/savefile_test.cpp` (disco cheio pelo `/dev/full`,
+temporário bloqueado, renomear que falha, `.bak` entre sessões, restaurar e desfazer). No jogo sem janela, salvando pelo
+menu (セーブ, 128 gravações): normal, o `.bak` fica igual ao save de antes; bloqueado e depois liberado, o save sai igual ao
+normal; bloqueado até o fim, o save não muda e o aviso aparece. Telas do launcher vistas sem janela. Launcher e runtime
+compilam com o llvm-mingw. **Não visto:** o clique em "Restaurar" na janela (a função por trás dele está nos testes) e o
+comportamento no Windows. Sem commit.

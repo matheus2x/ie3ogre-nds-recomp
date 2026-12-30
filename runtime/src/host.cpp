@@ -406,6 +406,7 @@ void quit(const char* reason) {
         std::fclose(g_host.wav);
     }
     replay_finish(g_host.frame);
+    card_flush();
     achievements_flush();
     NTR_LOG("[host] exit at frame %llu\n", (unsigned long long)g_host.frame);
     session_end(reason);
@@ -1115,6 +1116,18 @@ void draw_toast() {
     SDL_SetRenderScale(r, 1, 1);
 }
 
+// While the game's save cannot be written (arm7_card.cpp).
+void draw_save_warning() {
+    start_ui();
+    ui::begin_overlay_frame(g_host.renderer);
+    ui::warning_popup(L("Your game was not saved!", "O jogo não foi salvo!"),
+                      L("The save file could not be written. Check the free disk space and keep the game open: it tries "
+                        "again every few seconds. The previous save was kept.",
+                        "Não foi possível gravar o arquivo do save. Veja se há espaço livre no disco e deixe o jogo aberto: ele "
+                        "tenta de novo a cada poucos segundos. O save anterior foi mantido."));
+    ui::end_overlay_frame(g_host.renderer);
+}
+
 // The achievements unlocked since the last frame, one at a time, each for a few seconds
 // (sliding in and out), in the top right corner of the picture.
 void draw_achievement_popup() {
@@ -1254,6 +1267,7 @@ void restart() {
     argv.push_back(nullptr);
     NTR_LOG("[host] restarting the game\n");
     replay_finish(g_host.frame);
+    card_flush();
     achievements_flush();
     session_end("reiniciou pelo menu");
     log_close();
@@ -1801,6 +1815,7 @@ void host_present(const uint32_t* top, int top_scale, const uint32_t* bottom, in
     g_host.frame++;
     savestate_finished();
     update_rewind();
+    card_frame();
     achievements_frame();
     if (g_host.frame == g_host.state_save_frame) savestate_request_save(1);
     if (g_host.frame == g_host.state_load_frame) savestate_request_load(1);
@@ -1880,7 +1895,8 @@ void host_present(const uint32_t* top, int top_scale, const uint32_t* bottom, in
     SDL_RenderClear(g_host.renderer);
     draw_screens(0, 0, 1);
     draw_toast();
-    draw_achievement_popup();
+    if (card_save_failing()) draw_save_warning();
+    else draw_achievement_popup();
     if (g_host.frame == g_host.window_shot_frame) {
         if (SDL_Surface* shot = SDL_RenderReadPixels(g_host.renderer, nullptr)) {
             SDL_SaveBMP(shot, g_host.window_shot_path.c_str());

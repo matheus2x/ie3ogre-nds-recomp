@@ -82,6 +82,12 @@ menu de pausa tem a página **Savestates**, com a data de cada slot. Carregar n�
 que o criou, e com os mesmos mods: depois de uma atualização (que recompila o jogo) ou de trocar os mods, os slots
 antigos aparecem como "de outra versão do jogo ou com outros mods".
 
+**Save:** o jogo grava o save em 128 pedaços, e cada um regrava o `.sav` por um arquivo temporário conferido
+(`runtime/src/savefile.cpp`). A primeira gravação da sessão copia o save de onde ela partiu para `<save>.sav.bak`, a não
+ser que não haja jogo nele. Uma gravação que falha é tentada de novo depois de 30 quadros e então a cada 300, com um aviso
+sobre a imagem. Os testes estão em `runtime/tests/savefile_test.cpp`, compilados e rodados pelo
+`tools/tests/test_savefile.py` (pulado sem um compilador de C++).
+
 ## Configurações
 
 Na primeira vez, o jogo cria o `boej.ini` ao lado do executável, com os valores padrão e comentários.
@@ -209,7 +215,7 @@ tópicos), seguido de como instalar e conferir o download. Para ver antes de cri
 
 O launcher aceita na linha de comando `--prepare [dump.nds]` (prepara sem janela), `--update` (procura, baixa e
 instala a versão nova), `--install-mod <mod.zip ou pasta>` (copia para `mods/`) e `--mod-from-dump hack.nds`. Para testes: `IE3_UPDATE_API` troca a
-URL da API de releases (aceita `file://`), `IE3_LAUNCHER_TAB=0..6` abre uma página (0 = tela inicial, 1 Configurações, 2 Mods, 3 Carregar jogo, 4 Atualizações, 5 Conquistas, 6 Galeria; `IE3_LAUNCHER_VIEW=1` abre a captura mais nova), `IE3_LAUNCHER_PLAY=1` abre o menu de "Jogar", `IE3_LAUNCHER_NEW_SAVE=<nome>` abre a caixa "Novo jogo" com esse nome, `IE3_LAUNCHER_MOD=<pasta>` seleciona
+URL da API de releases (aceita `file://`), `IE3_LAUNCHER_TAB=0..6` abre uma página (0 = tela inicial, 1 Configurações, 2 Mods, 3 Carregar jogo, 4 Atualizações, 5 Conquistas, 6 Galeria; `IE3_LAUNCHER_VIEW=1` abre a captura mais nova), `IE3_LAUNCHER_PLAY=1` abre o menu de "Jogar", `IE3_LAUNCHER_NEW_SAVE=<nome>` abre a caixa "Novo jogo" com esse nome, `IE3_LAUNCHER_RESTORE=<save>` (com a página 3) abre a caixa que restaura o backup dele, `IE3_LAUNCHER_MOD=<pasta>` seleciona
 um mod na página Mods e `IE3_LAUNCHER_SHOT=arquivo.bmp` salva a janela e fecha. O jogo aceita `--check-mods` (a
 checagem dos mods que a página Mods mostra).
 

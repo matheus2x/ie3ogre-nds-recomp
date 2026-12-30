@@ -45,5 +45,7 @@ struct SaveSummary {
 
 // `size` bytes of a .sav (anything shorter than kSaveDataSize is not a save).
 SaveSummary read_save_data(const uint8_t* data, size_t size);
+// A game was saved in it, readable here or of another schema version.
+inline bool has_saved_game(const SaveSummary& s) { return s.valid && !s.blank && (!s.empty || s.unknown); }
 
 }  // namespace ntr

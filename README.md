@@ -112,7 +112,7 @@ longer needed.
 | **Gallery** | the screenshots taken in the game (F12), in `screenshots/` |
 | **Updates** | downloads the new version and recompiles the game without asking for the dump; saves, settings and mods are kept |
 
-Everything stays in the launcher's folder: `saves/` (with each save's achievements), `savestates/`, `mods/`,
+Everything stays in the launcher's folder: `saves/` (with each save's achievements and backup), `savestates/`, `mods/`,
 `screenshots/`, `logs/` and `boej.ini` (settings). The [`README.txt`](launcher/README.txt) that ships with the release explains each one.
 
 </details>

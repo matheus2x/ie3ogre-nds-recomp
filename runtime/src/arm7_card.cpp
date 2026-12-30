@@ -4,12 +4,13 @@
 // address of a shared CARDiCommandArg (0x60 bytes). Each later word is a request id;
 // its parameters are in the shared block (+0x0C src, +0x10 dst, +0x14 len) and the
 // ARM7 writes the result to +0x00, then replies on tag 11 with the error bit set.
+#include <algorithm>
 #include <cstdlib>
 #include <filesystem>
-#include <fstream>
 #include <vector>
 
 #include <ntr/runtime.h>
+#include <ntr/savefile.h>
 
 #include "pxi.h"
 #include "runtime.h"
@@ -41,18 +42,38 @@ uint32_t g_shared = 0;
 bool g_expect_pointer = false;
 std::vector<uint8_t> g_save(kSaveSize, 0xFF);
 std::filesystem::path g_save_path;
+SaveFile g_file;
 
-void save_flush() {
-    if (g_save_path.empty()) return;
-    std::filesystem::create_directories(g_save_path.parent_path());
-    // Write to a temporary file and rename, so a crash never leaves a torn save.
-    auto tmp = g_save_path;
-    tmp += ".tmp";
-    {
-        std::ofstream out(tmp, std::ios::binary);
-        out.write(reinterpret_cast<const char*>(g_save.data()), g_save.size());
+// A write that failed (full disk, file locked by another program) is tried again on its own: the
+// save file still has the previous save, and g_save what the game wrote.
+constexpr int kFirstRetry = 30, kNextRetry = 300;  // frames
+bool g_unsaved = false;     // g_save is not in the file
+bool g_game_wrote = false;  // ... and holds a save of the game, not only an erase
+bool g_warn = false;        // a retry failed too: the player is told
+int g_retry_in = 0;
+
+// Writes the save file. `game_wrote`: the game saved (it also erases before writing).
+bool save_flush(bool game_wrote) {
+    if (g_save_path.empty()) return true;
+    g_game_wrote |= game_wrote;
+    std::string error;
+    if (!g_file.write(g_save.data(), g_save.size(), error)) {
+        if (!g_unsaved) {
+            NTR_LOG("[card] the game's save was not written, the previous one stays: %s\n", error.c_str());
+            session_event("o save do jogo não foi gravado: %s", error.c_str());
+        }
+        g_unsaved = true;
+        g_retry_in = g_warn ? kNextRetry : kFirstRetry;
+        return false;
     }
-    std::filesystem::rename(tmp, g_save_path);
+    if (g_unsaved) NTR_LOG("[card] the game's save was written after all\n");
+    g_unsaved = g_warn = false;
+    if (g_game_wrote) {
+        session_game_saved();
+        achievements_game_saved();
+    }
+    g_game_wrote = false;
+    return true;
 }
 
 uint32_t handle(uint32_t req) {
@@ -68,9 +89,7 @@ uint32_t handle(uint32_t req) {
         case REQ_WRITE_BACKUP:
         case REQ_PROGRAM_BACKUP:
             for (uint32_t i = 0; i < len; i++) g_save[(dst + i) % kSaveSize] = rd8(src + i);
-            save_flush();
-            session_game_saved();
-            achievements_game_saved();
+            save_flush(true);
             return RESULT_SUCCESS;
         case REQ_VERIFY_BACKUP:
             for (uint32_t i = 0; i < len; i++) {
@@ -80,11 +99,11 @@ uint32_t handle(uint32_t req) {
         case REQ_ERASE_PAGE:
         case REQ_ERASE_SECTOR:
             for (uint32_t i = 0; i < len; i++) g_save[(dst + i) % kSaveSize] = 0xFF;
-            save_flush();
+            save_flush(false);
             return RESULT_SUCCESS;
         case REQ_ERASE_CHIP:
             std::fill(g_save.begin(), g_save.end(), 0xFF);
-            save_flush();
+            save_flush(false);
             return RESULT_SUCCESS;
         default:
             NTR_LOG("[card] unsupported request %u\n", req);
@@ -146,9 +165,10 @@ void arm7_card_init(const std::string& save_path) {
         g_save_path = fs_path(save_path);
     }
     std::string shown = utf8_string(g_save_path);
-    std::ifstream in(g_save_path, std::ios::binary);
-    if (in) {
-        in.read(reinterpret_cast<char*>(g_save.data()), g_save.size());
+    const bool loaded = g_file.open(g_save_path);
+    if (loaded) {
+        const std::vector<uint8_t>& data = g_file.original();
+        std::copy_n(data.begin(), std::min(data.size(), g_save.size()), g_save.begin());
         NTR_LOG("[card] loaded save %s\n", shown.c_str());
         std::error_code ec;
         std::filesystem::path relative = std::filesystem::relative(g_save_path, fs_path(host_base_path()), ec);
@@ -158,10 +178,24 @@ void arm7_card_init(const std::string& save_path) {
         NTR_LOG("[card] no save at %s: new game\n", shown.c_str());
         session_info("save", "jogo novo");
     }
-    replay_initial_save(g_save, bool(in));
+    replay_initial_save(g_save, loaded);
     achievements_init(utf8_string(g_save_path));
     pxi_register_service(11, on_word);
 }
+
+void card_frame() {
+    if (!g_unsaved || --g_retry_in > 0) return;
+    if (!save_flush(false)) {
+        g_warn = true;
+        g_retry_in = kNextRetry;
+    }
+}
+
+void card_flush() {
+    if (g_unsaved && !save_flush(false)) NTR_LOG("[card] closing without the game's last save\n");
+}
+
+bool card_save_failing() { return g_warn; }
 
 const std::vector<uint8_t>& card_save_data() { return g_save; }
 

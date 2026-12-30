@@ -59,8 +59,13 @@ colocá-lo na pasta "saves"; ele é copiado e o original não é mexido). Os arq
 ficam sempre como <nome>-<número>.sav, com o nome em minúsculas e só
 letras e números: "Segunda Jogada" vira segundajogada-1.sav, e um save
 importado como Meu Save.sav vira meusave-1.sav (com o jogo aberto, isso
-espera ele fechar). O jogo grava por cima do save escolhido: faça uma
-cópia antes de usar um save importante.
+espera ele fechar). O jogo grava por cima do save escolhido. Na primeira
+vez que você salva numa sessão, o save de antes dela fica guardado como
+<save>.sav.bak; "Carregar jogo" mostra "Restaurar o backup" embaixo do save
+(com o jogo fechado), e o save de agora vira o backup, então dá para
+desfazer. Há um backup por save: guarde a sua própria cópia de um save
+importante. Se não der para gravar o save (disco cheio), o jogo avisa,
+mantém o save anterior e tenta de novo sozinho.
 
 CONQUISTAS
 Cada save tem as suas conquistas, só no seu PC (nada online). O jogo
@@ -86,7 +91,8 @@ ARQUIVOS CRIADOS NESTA PASTA
 - cache\, toolchain\  código extraído do dump e o compilador
 - saves\             os saves (boej.sav no começo; o launcher dá a cada um o
                       nome do jogador, e o que você escolhe em Jogar é o usado)
-                      e as conquistas de cada um (.achievements.json)
+                      e as conquistas (.achievements.json) e o backup
+                      (.sav.bak) de cada um
 - savestates\         os savestates (slots 1 a 5)
 - screenshots\        as capturas de tela (F12), vistas na Galeria do launcher
 - boej.ini            configurações (também editáveis no launcher)

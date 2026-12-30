@@ -348,6 +348,9 @@ void gpu2d_state(StateIo& io);
 void gpu3d_state(StateIo& io);
 void sound_state(StateIo& io);
 void card_state(StateIo& io);
+void card_frame();         // every frame: a save that could not be written is tried again
+void card_flush();         // before exiting: the same, now
+bool card_save_failing();  // the game's last save is not on the disk (a warning over the picture)
 const std::vector<uint8_t>& card_save_data();  // the backup memory as the game last wrote it
 void rtc_state(StateIo& io);
 

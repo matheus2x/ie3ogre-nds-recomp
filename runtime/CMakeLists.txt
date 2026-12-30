@@ -10,6 +10,7 @@ add_library(ntr-common STATIC
     src/nitro.cpp
     src/package.cpp
     src/savedata.cpp
+    src/savefile.cpp
     src/setup.cpp
 )
 target_include_directories(ntr-common PUBLIC include)

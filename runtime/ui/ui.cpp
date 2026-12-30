@@ -1351,4 +1351,19 @@ void achievement_popup(const Achievement& achievement, SDL_Renderer* renderer, c
     dl->PopClipRect();
 }
 
+void warning_popup(const char* title, const char* text) {
+    const ImGuiIO& io = ImGui::GetIO();
+    ImDrawList* dl = ImGui::GetForegroundDrawList();
+    ImFont* font = ImGui::GetFont();
+    const float size = std::clamp(io.DisplaySize.y / 34, 13.0f, 40.0f), small = size * 0.8f, pad = size * 0.6f;
+    const float w = std::min(size * 20, io.DisplaySize.x - pad * 2), wrap = w - pad * 2;
+    const float title_h = font->CalcTextSizeA(size, FLT_MAX, wrap, title).y + small * 0.3f;
+    const float h = title_h + font->CalcTextSizeA(small, FLT_MAX, wrap, text).y + pad * 2;
+    const ImVec2 p0(io.DisplaySize.x - w - pad, pad), p1(p0.x + w, p0.y + h);
+    dl->AddRectFilled(p0, p1, IM_COL32(18, 20, 26, 235), size * 0.4f);
+    dl->AddRect(p0, p1, kHighlight, size * 0.4f, 0, std::max(1.0f, size / 10));
+    dl->AddText(font, size, ImVec2(p0.x + pad, p0.y + pad), kHighlight, title, nullptr, wrap);
+    dl->AddText(font, small, ImVec2(p0.x + pad, p0.y + pad + title_h), IM_COL32_WHITE, text, nullptr, wrap);
+}
+
 }  // namespace ntr::ui
