@@ -210,6 +210,19 @@ ModEntry read_mod(const std::string& folder) {
 
 }  // namespace
 
+// Looked up again when the list of mods on changes (it is asked every frame).
+bool mods_translation_on() {
+    static std::string seen;
+    static bool on = false;
+    const std::string enabled = settings().get("mods", "enabled");
+    if (enabled != seen) {
+        seen = enabled;
+        const std::vector<std::string> folders = enabled_list();
+        on = std::any_of(folders.begin(), folders.end(), [](const std::string& f) { return read_mod(f).type == "translation"; });
+    }
+    return on;
+}
+
 bool mods_take_settings_request() {
     bool asked = g_open_settings;
     g_open_settings = false;

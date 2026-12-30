@@ -153,7 +153,8 @@ are ignored, with a warning. Errors and warnings show on the Mods page and in th
 (`[mods]` lines).
 
 **Savestates** keep which mods were in use: a slot saved with other mods (or with another version of one of the
-mod's files) does not open, because the game had already read the old files.
+mod's files) does not open, because the game had already read the old files. The same goes for the game's language: the
+slot says which one it was saved in, to choose it and restart.
 
 ## Tools
 
@@ -283,4 +284,6 @@ builds a table that takes the text of each version to the text of the same instr
 the top strip is about to be drawn (a hook on `Font_DrawString`, `hle.cpp`), a text that is not from the scripts in
 use is replaced by the right one, in the drawn copy and in the structure at `0x020AA044` that goes to the save. The
 load screen's card reads the save directly and only changes after saving again. A save made with a mod that is no
-longer in the folder is not recognized.
+longer in the folder is not recognized. From the same text, the launcher's Load game page marks a save made in Japanese
+when the game is set to a translation, and the other way round (`savedata.cpp`); it does not tell one translation from
+another.

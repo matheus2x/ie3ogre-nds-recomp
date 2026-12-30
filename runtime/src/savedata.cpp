@@ -16,6 +16,24 @@ constexpr size_t kHeader = 0x2E;  // SRecordHeader, after SRecordInfo
 constexpr uint32_t kTeamBits = 89483;  // TeamData.team_member[0].unitno_: 16 x 12 bits
 constexpr uint32_t kUnitBits = 32683, kUnitStride = 562, kUnits = 100;  // UnitData.unit_save[]
 constexpr uint32_t kUnitNo = 20, kUniformNo = 507;  // in a unit_save: 12 and 5 bits
+// The top screen's texts, one after the other: the label, the objective and the place.
+constexpr uint32_t kLabelBits = 120595;
+constexpr struct {
+    uint32_t bits, size;
+} kTexts[] = {{kLabelBits, 0x10}, {kLabelBits + 0x10 * 8, 0x40}, {kLabelBits - 0x32 * 8, 0x20}};
+
+// Shift-JIS kana or kanji. The translations write their letters in one byte: ASCII, and
+// A1..DF for the accented ones (tools/translate.py), which never start a character of two. The
+// full-width digits, letters and punctuation do not count: a translation may keep them.
+bool japanese(const uint8_t* s, size_t n) {
+    for (size_t i = 0; i + 1 < n && s[i]; i++) {
+        const uint8_t a = s[i], b = s[i + 1];
+        if (!((a >= 0x81 && a <= 0x9F) || (a >= 0xE0 && a <= 0xFC))) continue;
+        if ((a == 0x82 && b >= 0x9F) || a == 0x83 || a >= 0x88) return true;
+        i++;
+    }
+    return false;
+}
 
 uint32_t lcg(uint32_t x) { return x * 0x5D588B65u + 0x269EC3u; }
 
@@ -110,6 +128,13 @@ SaveSummary read_save_data(const uint8_t* data, size_t size) {
     }
     for (uint32_t i = 0; i < 16; i++) {
         if (uint16_t unit = uint16_t(bits(kTeamBits + i * 12, 12))) info.team_units.push_back(unit);
+    }
+    for (const auto& field : kTexts) {  // the first one that is there tells
+        uint8_t text[0x40];
+        for (uint32_t i = 0; i < field.size; i++) text[i] = uint8_t(bits(field.bits + i * 8, 8));
+        if (!text[0]) continue;
+        info.text = japanese(text, field.size) ? SaveText::Japanese : SaveText::Translated;
+        break;
     }
     return info;
 }

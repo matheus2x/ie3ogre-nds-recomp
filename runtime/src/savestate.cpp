@@ -5,8 +5,9 @@
 // host stacks of the fibers that run the game's threads and tasks. So a savestate also
 // holds those stacks (fiber.cpp), and loading puts them back at the same addresses. That
 // only works with the same executable at the same address: the file records an identity
-// of the build (and of where its code and stacks are, and of the mods in use) and is
-// refused by any other build.
+// of the build (and of where its code and stacks are) and is refused by any other build. The
+// game has also read files of its language and of the mods in use, so those must be the same
+// too; they are recorded apart, to tell the player which one to change.
 //
 // Saving and loading happen on the main fiber, with every game fiber suspended: the host
 // asks for it (savestate_request_*), the next poll() of the running fiber hands control
@@ -20,7 +21,8 @@
 // nothing. Going back loads the newest, then rebuilds and loads each older one in turn.
 //
 // File: "IE3STATE", u32 format version, u32 0, u64 build identity, u64 save time (Unix),
-// u64 payload size, u64 payload FNV-1a hash, then the payload (the modules' *_state).
+// u64 payload size, u64 payload FNV-1a hash, u64 fingerprint of the language and mods, the
+// language's code (16 bytes, NUL padded), then the payload (the modules' *_state).
 #include <algorithm>
 #include <chrono>
 #include <ctime>
@@ -28,6 +30,7 @@
 #include <filesystem>
 #include <system_error>
 
+#include <ntr/languages.h>
 #include <ntr/registry.h>
 #include <ntr/runtime.h>
 
@@ -43,8 +46,9 @@ bool g_savestate_loaded = false;
 namespace {
 
 constexpr char kMagic[8] = {'I', 'E', '3', 'S', 'T', 'A', 'T', 'E'};
-constexpr uint32_t kVersion = 1;
-constexpr size_t kHeaderSize = 48;
+constexpr uint32_t kVersion = 2;
+constexpr size_t kLanguageSize = 16;
+constexpr size_t kHeaderSize = 56 + kLanguageSize;
 
 enum class Op { None, Save, Load, RewindCapture, RewindStep };
 Op g_op = Op::None;
@@ -82,7 +86,6 @@ uint64_t identity() {
     }
     f.add(fiber_region());
     f.add(sizeof(Cpu));
-    f.add(mods_fingerprint());  // the game has read files that come from the mods
     return f.h;
 }
 
@@ -134,6 +137,9 @@ bool write_file(const std::filesystem::path& path, const std::vector<uint8_t>& p
     Fnv hash;
     hash.add(payload.data(), payload.size());
     put64(header + 40, hash.h);
+    put64(header + 48, mods_fingerprint());
+    const std::string language = mods_language();
+    std::memcpy(header + 56, language.data(), std::min(language.size(), kLanguageSize - 1));
 
     std::error_code ec;
     std::filesystem::create_directories(path.parent_path(), ec);
@@ -156,10 +162,16 @@ bool write_file(const std::filesystem::path& path, const std::vector<uint8_t>& p
     return true;
 }
 
-enum class Check { Ok, Missing, Invalid, OtherBuild };
+enum class Check { Ok, Missing, Invalid, OtherBuild, OtherLanguage, OtherMods };
+
+// What a slot's header says besides the check.
+struct Saved {
+    uint64_t at = 0;       // Unix time
+    std::string language;  // the code of the game's language then
+};
 
 // Reads the header (and, with `payload`, the rest) of a slot's file.
-Check read_file(int slot, uint64_t& saved_at, std::vector<uint8_t>* payload) {
+Check read_file(int slot, Saved& saved, std::vector<uint8_t>* payload) {
     FILE* f = open_file(slot_path(slot), "rb");
     if (!f) return Check::Missing;
     uint8_t header[kHeaderSize];
@@ -168,8 +180,13 @@ Check read_file(int slot, uint64_t& saved_at, std::vector<uint8_t>* payload) {
         result = Check::Invalid;
     } else if (load32(header + 8) != kVersion || get64(header + 16) != identity()) {
         result = Check::OtherBuild;
+    } else {
+        const char* code = reinterpret_cast<const char*>(header + 56);
+        saved.language.assign(code, strnlen(code, kLanguageSize));
+        if (saved.language != mods_language()) result = Check::OtherLanguage;
+        else if (get64(header + 48) != mods_fingerprint()) result = Check::OtherMods;
     }
-    saved_at = get64(header + 24);
+    saved.at = get64(header + 24);
     if (result == Check::Ok && payload) {
         uint64_t size = get64(header + 32);
         payload->resize(size_t(size));
@@ -220,9 +237,9 @@ bool restore(std::vector<uint8_t>& payload, std::string& error) {
 
 void load(int slot) {
     std::string name = "Slot " + std::to_string(slot);
-    uint64_t saved_at = 0;
+    Saved saved;
     std::vector<uint8_t> payload;
-    switch (read_file(slot, saved_at, &payload)) {
+    switch (read_file(slot, saved, &payload)) {
         case Check::Missing:
             g_savestate_message = name + L(" empty", " vazio");
             return;
@@ -233,6 +250,14 @@ void load(int slot) {
         case Check::OtherBuild:
             NTR_LOG("[state] slot %d was saved by another build of the game\n", slot);
             g_savestate_message = name + L(": from another build of the game", ": de outra versao do jogo");
+            return;
+        case Check::OtherLanguage:
+            NTR_LOG("[state] slot %d was saved with the game in \"%s\"\n", slot, saved.language.c_str());
+            g_savestate_message = name + L(": other language (", ": de outro idioma (") + saved.language + ")";
+            return;
+        case Check::OtherMods:
+            NTR_LOG("[state] slot %d was saved with other mods, or another version of them\n", slot);
+            g_savestate_message = name + L(": made with other mods", ": feito com outros mods");
             return;
         case Check::Ok:
             break;
@@ -422,15 +447,22 @@ void savestate_request_load(int slot) {
 }
 
 std::string savestate_describe(int slot) {
-    uint64_t saved_at = 0;
-    switch (read_file(slot, saved_at, nullptr)) {
+    Saved saved;
+    switch (read_file(slot, saved, nullptr)) {
         case Check::Missing: return "";
         case Check::Invalid: return L("Damaged file", "Arquivo danificado");
-        case Check::OtherBuild: return L("From another build of the game, another language or other mods",
-                                          "De outra versão do jogo, outro idioma ou outros mods");
+        case Check::OtherBuild: return L("From another build of the game", "De outra versão do jogo");
+        case Check::OtherLanguage: {
+            GameLanguage made;
+            made.code = saved.language;
+            return (made.code == kOriginalLanguage ? original_language_label() : made.label()) +
+                   L(": to load it, choose this language in Game language and restart the game",
+                     ": para carregar, escolha esse idioma em Idioma do jogo e reinicie o jogo");
+        }
+        case Check::OtherMods: return L("Made with other mods, or another version of them", "Feito com outros mods, ou outra versão deles");
         case Check::Ok: break;
     }
-    std::time_t t = std::time_t(saved_at);
+    std::time_t t = std::time_t(saved.at);
     char text[64];
     std::strftime(text, sizeof text, L("%Y-%m-%d %H:%M:%S", "%d/%m/%Y %H:%M:%S"), std::localtime(&t));
     return text;

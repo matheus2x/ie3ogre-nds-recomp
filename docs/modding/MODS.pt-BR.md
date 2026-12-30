@@ -152,7 +152,8 @@ uma fonte do jogo vence. A fonte vai junto com o mod: use uma de licença livre 
 ignorados, com um aviso. Os erros e avisos aparecem na página Mods e no log da sessão em `logs/sessoes/` (linhas `[mods]`).
 
 **Savestates** guardam quais mods estavam em uso: um slot salvo com outros mods (ou com outra versão de um
-arquivo do mod) não abre, porque o jogo já tinha lido os arquivos antigos.
+arquivo do mod) não abre, porque o jogo já tinha lido os arquivos antigos. O mesmo vale para o idioma do jogo: o slot
+diz em qual foi salvo, para escolher esse idioma e reiniciar.
 
 ## Ferramentas
 
@@ -278,4 +279,5 @@ monta uma tabela que leva o texto de cada versão ao texto da mesma instrução 
 de cima vai ser desenhada (gancho no `Font_DrawString`, `hle.cpp`), um texto que não é dos scripts em uso é
 trocado pelo certo, na cópia desenhada e na estrutura em `0x020AA044` que vai para o save. O card da tela de
 carregar lê o save direto e só muda depois de salvar de novo. Um save feito com um mod que já não está na pasta
-não é reconhecido.
+não é reconhecido. Pelo mesmo texto, a tela Carregar jogo do launcher marca um save feito em japonês quando o jogo está
+numa tradução, e o contrário (`savedata.cpp`); ela não distingue uma tradução de outra.

@@ -58,8 +58,8 @@ separado para baixar, adicionar e ligar).
   traduz: continua editando só `.json` e `.png` ([`TRANSLATING.pt-BR.md`](modding/TRANSLATING.pt-BR.md))
 - [x] Quem já usa o mod CyberLifePlus passa para a opção automaticamente, sem a tradução aplicada duas vezes
 - [x] As opções próprias do idioma, como a fonte HD, junto da configuração
-- [ ] Avisar quando um save ou savestate foi feito em outro idioma: savestates só abrem com os mesmos mods, e um save
-  feito com uma tradução mostra "????" em alguns nomes sem ela ([`MODS.pt-BR.md`](modding/MODS.pt-BR.md))
+- [x] Aviso quando um save ou savestate foi feito em outro idioma: o save abre normalmente, e o savestate diz qual
+  idioma escolher ([`MODS.pt-BR.md`](modding/MODS.pt-BR.md))
 - [x] Os créditos do CyberLife visíveis no launcher, não só no README do mod
 
 A troca do idioma vale quando o jogo abre de novo, como nos mods. O `.zip` do mod não é mais publicado à parte: a tradução

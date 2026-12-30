@@ -39,6 +39,7 @@
 #include <ntr/achievements.h>
 #include <ntr/nitro.h>
 #include <ntr/savedata.h>
+#include <ntr/ui.h>
 
 #include "launcher.h"
 
@@ -59,6 +60,7 @@ struct SaveInfo {
     bool unknown = false;  // valid, another schema version
     uint32_t play_frames = 0;
     int chapter = 0, level = 0, members = 0;
+    ntr::SaveText text = ntr::SaveText::Unknown;  // the language of the texts kept in it
     std::string user;
     std::vector<uint16_t> team_units;  // unit numbers of the team, by shirt number
 };
@@ -215,6 +217,7 @@ void read_save(const fs::path& path, SaveInfo& info) {
     info.chapter = s.chapter;
     info.level = s.level;
     info.members = s.members;
+    info.text = s.text;
     info.user = from_sjis(s.user, sizeof s.user);
     info.team_units = s.team_units;
     std::stable_sort(info.team_units.begin(), info.team_units.end(), [&](uint16_t a, uint16_t b) { return s.shirt[a] < s.shirt[b]; });
@@ -489,6 +492,13 @@ constexpr ImU32 kCardBody = IM_COL32(49, 115, 230, 255), kCardBodyLit = IM_COL32
 // is listed too, the game may read it).
 bool loadable(const SaveInfo& s) { return s.valid && !s.blank && !s.empty; }
 
+// The texts kept in the save (place and objective) are not in the language the game will open in.
+bool other_language(const SaveInfo& s) {
+    if (s.text == ntr::SaveText::Unknown) return false;
+    const bool translated = ntr::find_language(languages(), ntr::game_language(settings())) || mods_translation_on();
+    return translated != (s.text == ntr::SaveText::Translated);
+}
+
 // A save as a compact slot card, a button: the player in the band (the lightning box before it
 // on the save used last), the file and date at its right; under it the chapter, team level,
 // members and play time, and the team's faces in the light panel. True when clicked.
@@ -528,6 +538,16 @@ bool card(const SaveInfo& s, bool in_use, SDL_Renderer* renderer) {
         std::string file = s.file + (s.modified.empty() ? "" : "  ·  " + s.modified);
         ImVec2 size = font->CalcTextSizeA(small, FLT_MAX, 0, file.c_str());
         dl->AddText(font, small, ImVec2(band1.x - pad - size.x, band0.y + (band_h - size.y) / 2), kCardFile, file.c_str());
+        if (other_language(s)) {  // a tag after the name, when there is room
+            const char* tag = s.text == ntr::SaveText::Japanese ? L("saved in Japanese", "salvo em japonês")
+                                                                : L("saved in a translation", "salvo com tradução");
+            const ImVec2 t = font->CalcTextSizeA(small, FLT_MAX, 0, tag);
+            const float tx = x + width(title) + 12, th = t.y + 4, ty = band0.y + (band_h - th) / 2;
+            if (tx + t.x + 16 < band1.x - pad - size.x - 8) {
+                dl->AddRectFilled(ImVec2(tx, ty), ImVec2(tx + t.x + 16, ty + th), IM_COL32(255, 210, 31, 50), th / 2);
+                dl->AddText(font, small, ImVec2(tx + 8, ty + 2), ntr::ui::kHighlight, tag);
+            }
+        }
     }
 
     const float y = band1.y + 6, x0 = p.x + pad + 4, x1 = q.x - pad - 4;
@@ -661,6 +681,10 @@ bool saves_load_tab(SDL_Renderer* renderer) {
                                 "Clique num save para jogar nele. O jogo grava por cima quando você salvar."));
     ImGui::SameLine();
     if (ImGui::SmallButton(L("Open the saves folder", "Abrir pasta de saves"))) open_folder(paths().saves());
+    if (std::any_of(g_saves.begin(), g_saves.end(), [](const SaveInfo& s) { return loadable(s) && other_language(s); })) {
+        ImGui::TextDisabled("%s", L("Saves made in another language work: the texts kept in them change to the game's language as you play.",
+                                    "Saves feitos em outro idioma funcionam: os textos guardados passam para o idioma do jogo ao jogar."));
+    }
     ImGui::Spacing();
     if (!g_icons.loaded) load_icons();
     bool chosen = false;

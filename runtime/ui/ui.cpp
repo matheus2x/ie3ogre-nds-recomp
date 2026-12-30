@@ -673,8 +673,8 @@ void game_language_page(const SettingsOptions& options) {
     page_title(L("Game language", "Idioma do jogo"), nullptr);
     if (!begin_rows("game_language")) return;
     row(L("Game text", "Texto do jogo"),
-        L("Takes effect when the game starts again. Saves work in any language.",
-          "Vale quando o jogo abrir de novo. Os saves servem em qualquer idioma."));
+        L("Takes effect when the game starts again. Saves work in any language; savestates, only in the one they were made in.",
+          "Vale quando o jogo abrir de novo. Os saves servem em qualquer idioma; os savestates, só no idioma em que foram feitos."));
     if (game_language_combo(*g_config, options.languages)) save();
     end_rows();
     if (options.languages.empty()) {

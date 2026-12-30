@@ -5192,3 +5192,33 @@ aparecia inteira por um instante e só então sumia. Agora nada some: em japonê
 créditos são os de todas as traduções instaladas. O `Reveal` ficou só no aviso de reiniciar. No menu de pausa, "Idioma do
 jogo" passou para o primeiro item, acima de Savestates (no launcher continua nas configurações). Conferido com cliques
 simulados, quadro a quadro; pasta de teste do Windows atualizada e recompilada. Sem commit.
+
+## 2026-12-30 — Aviso de save e savestate feitos em outro idioma; queda ao fechar o jogo
+
+**Pedido:** o item do roadmap "avisar quando um save ou savestate foi feito em outro idioma".
+
+- **Savestates (`savestate.cpp`):** o cabeçalho (versão 2, 72 bytes) guarda à parte a impressão digital do idioma e dos
+  mods e o código do idioma; a identidade é só a da compilação. O menu de pausa agora distingue os motivos: outra versão
+  do jogo, outros mods ou outro idioma ("Português (Brasil): para carregar, escolha esse idioma em Idioma do jogo e
+  reinicie o jogo"). O aviso do atalho diz "de outro idioma (pt-BR)". Os savestates antigos já não abririam, por ser
+  outra compilação.
+- **Saves (`savedata.cpp`):** o save não tem campo de idioma, mas guarda o rótulo, o objetivo e o lugar como texto. No
+  `st_data` do esquema 0x24 o rótulo está no bit 120595, o objetivo logo depois (+0x10 bytes) e o lugar 0x32 bytes antes.
+  Kana ou kanji em Shift-JIS = japonês; senão, tradução. Vale para saves antigos e importados, sem arquivo extra. Limite:
+  não distingue uma tradução de outra.
+- **Launcher (Carregar jogo):** uma etiqueta no card, "salvo em japonês" ou "salvo com tradução", só quando difere do
+  idioma escolhido (uma tradução ligada como mod conta), e uma linha dizendo que o save funciona.
+- A página "Idioma do jogo" dizia só que os saves servem em qualquer idioma; agora diz também que os savestates não.
+
+**Queda ao fechar (já existia):** nos testes, o jogo caía (SIGSEGV) depois de "exit at frame" quando fechava logo depois de
+abrir. Duas threads de fundo, a que descomprime os arquivos dos mods e idiomas e a que lê os textos dos scripts, ainda
+usavam dados que o `exit` já tinha destruído. Agora a primeira para e a segunda é esperada antes disso (`mods.cpp`). O
+código anterior caiu em 17 de 24 aberturas curtas; o corrigido, em nenhuma de 90 (pt-BR e japonês, saindo nos quadros 5,
+60 e 130).
+
+**Verificação:** 83 testes das ferramentas ok. Savestate salvo em pt-BR: abre em pt-BR, é recusado em japonês (com o idioma
+no aviso) e com um mod a mais. Leitura do idioma: os saves do usuário (capítulos 1 e 11, feitos com a tradução) e uma
+cópia com os textos trocados por japoneses e cifrada de novo; não havia um save feito de fato em japonês para testar. Telas
+vistas sem janela: Carregar jogo (pt e en), Savestates e Idioma do jogo. Sem commit.
+
+**Pasta de teste do Windows:** atualizada com este código e recompilada (67,2 s); saves conferidos, iguais aos de antes.

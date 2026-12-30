@@ -12,6 +12,10 @@
 // each with its width from the table): the team (TeamData.team_member[0], the unit numbers)
 // and each unit's number and shirt number (UnitData.unit_save[]), at bit offsets worked out
 // from cnvdat.bin.
+//
+// The save also keeps the place, the objective's label ("もくてき") and the objective of the top
+// screen as text (hle.cpp, kSavedTexts), so it tells whether the game was in Japanese or in a
+// translation when it was made.
 #pragma once
 
 #include <cstddef>
@@ -23,6 +27,8 @@ namespace ntr {
 
 constexpr size_t kSaveDataSize = 0x10000;
 
+enum class SaveText { Unknown, Japanese, Translated };
+
 struct SaveSummary {
     bool valid = false;    // a save of this game
     bool empty = true;     // valid, but no game saved in it yet
@@ -30,6 +36,7 @@ struct SaveSummary {
     bool unknown = false;  // valid, another schema version
     uint32_t play_frames = 0;
     int chapter = 0, level = 0, members = 0;
+    SaveText text = SaveText::Unknown;   // the language of the texts kept in it
     uint8_t user[24] = {};               // the player's name, Shift-JIS
     std::vector<uint16_t> team_units;    // unit numbers of the team (team_member[0]), in save order
     std::vector<uint16_t> units;         // unit numbers in UnitData.unit_save[] (0 left out)

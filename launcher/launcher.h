@@ -119,6 +119,7 @@ bool game_language_ui();  // the choice of [game] language, for the home screen
 void mods_tab(SDL_Window* window);
 std::vector<ntr::ModSettings> mods_settings_list();  // the installed mods with options (the settings' Mods page)
 bool mods_take_settings_request();  // a mod's "Settings" button was clicked (the page is set): show the settings
+bool mods_translation_on();  // a translation is turned on as a mod
 void mods_drop(const std::string& path);  // a .zip or a mod folder dropped on the window: copy it to mods/
 // At startup: a translation turned on as a mod that is now one of languages() becomes [game] language.
 void mods_migrate_language();

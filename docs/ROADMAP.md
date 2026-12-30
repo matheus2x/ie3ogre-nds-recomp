@@ -61,8 +61,8 @@ The language of the game's text is **a setting of the port**, with the official 
 - [x] Whoever already uses the CyberLifePlus mod moves to the setting automatically, without the translation applied
   twice
 - [x] The language's own options, such as the HD font, next to the setting
-- [ ] Warn when a save or a savestate was made in another language: savestates only open with the same mods, and a
-  save made with a translation shows "????" in some names without it ([`MODS.md`](modding/MODS.md))
+- [x] A notice when a save or a savestate was made in another language: the save opens normally, the savestate says
+  which language to choose ([`MODS.md`](modding/MODS.md))
 - [x] CyberLife's credits visible in the launcher, not only in the mod's README
 
 Changing the language applies the next time the game opens, as with mods. The mod's `.zip` is no longer published on its

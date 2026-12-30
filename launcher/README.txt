@@ -114,6 +114,7 @@ DEFAULT CONTROLS (change them in the game's menu or the launcher's Settings)
   F5 saves a savestate, F9 loads it, F6/F7 change the slot (1 to 5); also
       in the pause menu, under "Savestates". They only work in this build
       of the game: an update recompiles it and old savestates do not load.
+      They also need the same game language and mods they were saved with.
   Tab (hold) or F2: fast-forward     C (hold) or F3: auto-A
   R (hold): rewind, up to 30 seconds by default; turn it on or off and
       change the time in the menu, under "Shortcuts"
