@@ -5167,6 +5167,10 @@ deste código (launcher, `SDL3.dll`, `sdk/`, `licenses/`, `achievements/`, os tr
 193 arquivos em 69,9 s, 79,3 s no total. No `boej.exe` sem janela, o idioma nativo dá a mesma imagem que o mod 1.27
 (quadro 1250). O `[mods] enabled` ainda tem o 1.27, para ver a troca automática ao abrir o launcher.
 
+**Capturas do README** (pedido do usuário): nova ordem — launcher, configurações de vídeo, conquistas, Carregar jogo
+(captura nova), formação, escolha do chute; a comparação DS × 16:9 fica. A de vídeo foi refeita (o menu agora tem "Idioma
+do jogo") e a da página Mods saiu (mostrava a tradução como mod).
+
 ## 2026-12-30 — Página "Idioma do jogo": troca suave e aviso para reiniciar
 
 **Pedido:** a troca do idioma no menu era brusca (a fonte HD e os créditos sumiam de uma vez), e faltava um aviso de que é

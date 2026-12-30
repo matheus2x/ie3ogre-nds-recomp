@@ -43,16 +43,16 @@
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/assets/screenshots/match-command.png" alt="Choosing a shot in a match"><br><sub>Choosing a shot in a match</sub></td>
-    <td align="center" width="50%"><img src="docs/assets/screenshots/formation.png" alt="The Formation screen with a player's stats"><br><sub>Formation and a player's stats</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/assets/screenshots/launcher-home.png" alt="The launcher's home screen"><br><sub>The launcher</sub></td>
-    <td align="center"><img src="docs/assets/screenshots/launcher-settings.png" alt="The launcher's Video settings"><br><sub>Settings, also in the pause menu</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/screenshots/launcher-home.png" alt="The launcher's home screen"><br><sub>The launcher</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/screenshots/launcher-settings.png" alt="The launcher's Video settings"><br><sub>Settings, also in the pause menu</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/screenshots/launcher-achievements.png" alt="The Achievements page"><br><sub>Achievements of each save</sub></td>
-    <td align="center"><img src="docs/assets/screenshots/launcher-mods.png" alt="The Mods page with the PT-BR translation on"><br><sub>Mods, with the PT-BR translation on</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/launcher-load.png" alt="The Load game page, with a card for each save"><br><sub>Play → Load game: each save with its team</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/formation.png" alt="The Formation screen with a player's stats"><br><sub>Formation and a player's stats</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/match-command.png" alt="Choosing a shot in a match"><br><sub>Choosing a shot in a match</sub></td>
   </tr>
 </table>
 

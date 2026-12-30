@@ -43,16 +43,16 @@
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/assets/screenshots/match-command.png" alt="Escolha do chute numa partida"><br><sub>Escolha do chute numa partida</sub></td>
-    <td align="center" width="50%"><img src="docs/assets/screenshots/formation.png" alt="Tela de Formação com os atributos de um jogador"><br><sub>Formação e atributos de um jogador</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/assets/screenshots/launcher-home.png" alt="Tela inicial do launcher"><br><sub>O launcher</sub></td>
-    <td align="center"><img src="docs/assets/screenshots/launcher-settings.png" alt="Configurações de vídeo do launcher"><br><sub>Configurações, também no menu de pausa</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/screenshots/launcher-home.png" alt="Tela inicial do launcher"><br><sub>O launcher</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/screenshots/launcher-settings.png" alt="Configurações de vídeo do launcher"><br><sub>Configurações, também no menu de pausa</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/screenshots/launcher-achievements.png" alt="Página Conquistas"><br><sub>Conquistas de cada save</sub></td>
-    <td align="center"><img src="docs/assets/screenshots/launcher-mods.png" alt="Página Mods com a tradução PT-BR ligada"><br><sub>Mods, com a tradução PT-BR ligada</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/launcher-load.png" alt="Página Carregar jogo, com um cartão para cada save"><br><sub>Jogar → Carregar jogo: cada save com seu time</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/formation.png" alt="Tela de Formação com os atributos de um jogador"><br><sub>Formação e atributos de um jogador</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/match-command.png" alt="Escolha do chute numa partida"><br><sub>Escolha do chute numa partida</sub></td>
   </tr>
 </table>
 
