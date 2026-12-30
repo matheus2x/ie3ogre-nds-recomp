@@ -29,6 +29,7 @@
 // mod is compared with the retail one over the ranges the recompiler used
 // (ModuleEntry::code); a difference there rejects the mod.
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <cstdio>
 #include <cstring>
@@ -750,9 +751,21 @@ std::vector<std::string> apply_mods() {
         }
     }
     if (!zipped.empty()) {
-        std::thread([zipped] {
-            for (const auto& z : zipped) z->get();
-        }).detach();
+        // Static, made after `mods`: at exit it stops before the files it reads are gone.
+        static struct Inflater {
+            std::atomic<bool> stop{false};
+            std::thread thread;
+            ~Inflater() {
+                stop = true;
+                if (thread.joinable()) thread.join();
+            }
+        } inflater;
+        inflater.thread = std::thread([zipped] {
+            for (const auto& z : zipped) {
+                if (inflater.stop) return;
+                z->get();
+            }
+        });
     }
     for (auto [index, o] : overlays) {
         const NitroOverlay& ov = game.overlays[index];
@@ -772,7 +785,15 @@ std::vector<std::string> apply_mods() {
 
 }  // namespace
 
-void mods_apply() { saved_texts_start(apply_mods()); }
+void mods_apply() {
+    saved_texts_start(apply_mods());
+    // Static, made after the game's image was opened: at exit it waits for the thread that reads it.
+    static struct SavedTextsEnd {
+        ~SavedTextsEnd() {
+            if (g_saved_texts.valid()) g_saved_texts.wait();
+        }
+    } end;
+}
 
 void mods_apply_settings(const Config& config) {
     // HD text: font by font of the game, the last mod in use that draws it in the set the player
