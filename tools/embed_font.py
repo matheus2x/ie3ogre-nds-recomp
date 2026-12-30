@@ -32,7 +32,7 @@ def array(name: str, data: bytes) -> str:
     return f"inline const unsigned char {name}[{len(data)}] = {{\n" + "\n".join(rows) + "\n};\n"
 
 
-def main() -> None:
+def header() -> str:
     parts = [
         "// Made by tools/embed_font.py from runtime/ui/fonts/ (Rubik, SIL OFL 1.1). Do not edit.\n",
         "#pragma once\n\n",
@@ -41,7 +41,11 @@ def main() -> None:
         data = (FONTS / f"Rubik-{weight}.ttf").read_bytes()
         parts.append(array(f"kRubik{weight}", data))
         parts.append("\n")
-    OUT.write_text("".join(parts), newline="\n")
+    return "".join(parts)
+
+
+def main() -> None:
+    OUT.write_text(header(), newline="\n")
     print(f"{OUT.relative_to(ROOT)}: {OUT.stat().st_size // 1024} KB")
 
 

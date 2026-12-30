@@ -25,11 +25,11 @@ full disk does not damage it, and `<save>.bak` keeps the save from before the se
 
 ### Tests on every push
 
-Today the tests only run in the release workflow (a tag, or by hand).
+`.github/workflows/tests.yml`. Before, the tests only ran in the release workflow (a tag, or by hand).
 
-- [ ] A workflow that runs `tools/tests` on every push and pull request, on Linux and Windows (no ROM needed)
-- [ ] Build `ntr-recomp`, the runtime and the launcher in it, so a build error shows before the tag
-- [ ] Check that generated files (`shaders_embedded.h`) match their sources
+- [x] A workflow that runs `tools/tests` on every push and pull request, on Linux and Windows (no ROM needed)
+- [x] Build `ntr-recomp`, the runtime and the launcher in it, so a build error shows before the tag
+- [x] Check that generated files (`shaders_embedded.h`) match their sources
 
 ### Verifiable releases (VirusTotal and hashes)
 

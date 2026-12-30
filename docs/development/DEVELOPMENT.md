@@ -20,6 +20,11 @@ python3 tools/compare_dumps.py retail.nds other.nds --json build/diff.json
 python3 -m unittest discover -s tools/tests -t tools
 ```
 
+On every push and pull request, `.github/workflows/tests.yml` runs these tests on Linux and Windows and compiles
+`ntr-recomp`, the runtime and the launcher for both (`python3 tools/release.py --build-only`, with `--platform linux`
+for Linux). The tests also fail if a shader or font changed and its generated header was not made again
+(`tools/shaders.py`, `tools/embed_font.py`).
+
 Dumps not in `dumps.json` are refused. For experiments, use `--allow-unknown`.
 
 ## Repository layout
@@ -36,7 +41,7 @@ Dumps not in `dumps.json` are refused. For experiments, use `--allow-unknown`.
 | `config/boej/` | `dumps.json` (known dumps), `layout/<variant>.json` (addresses, overlays, hashes), `dsd/` (ds-decomp's functions, sections and relocations), `names.tsv` (identified names, with evidence), `hle.tsv` (functions replaced on the host) and `code_blobs.tsv` (code dsd classifies as data). No game data |
 | `languages/` | The translations that ship with the port, one folder per language, only `.bps` patches (no game data), made from `translations/` by `translate.py build <language> --install`; the CI has no dump to make them |
 | `docs/` | `ROADMAP.md` (what is planned), `development/` (this document and the diary, `DIARY.pt-BR.md`, in Portuguese), `modding/` (mods, translating, the PT-BR translation's status), `graphics/` (GPU roadmap and remaster) and `assets/` (the README logo and screenshots); each document also in Portuguese (`*.pt-BR.md`) |
-| `.github/workflows/` | Release CI (`release.yml`) |
+| `.github/workflows/` | CI: tests and build on every push (`tests.yml`) and the release (`release.yml`) |
 | `build/` | Local output (extraction, generated code). Ignored by git |
 
 ## Static analysis

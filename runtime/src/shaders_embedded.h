@@ -1,4 +1,5 @@
 // Made by tools/shaders.py from runtime/shaders/. Do not edit.
+// Sources: sha256 16c3cee7f379c97015ee78b9359c56d1f90c23c2d3ab246b671c8d8856d37fdd
 #pragma once
 
 #include <cstddef>

@@ -25,11 +25,11 @@ um disco cheio não o estraga, e o `<save>.bak` guarda o save de antes da sessã
 
 ### Testes a cada push
 
-Hoje os testes só rodam no workflow da release (numa tag ou à mão).
+`.github/workflows/tests.yml`. Antes, os testes só rodavam no workflow da release (numa tag ou à mão).
 
-- [ ] Um workflow que roda `tools/tests` a cada push e pull request, em Linux e Windows (não precisa da ROM)
-- [ ] Compilar nele o `ntr-recomp`, o runtime e o launcher, para um erro de build aparecer antes da tag
-- [ ] Conferir se os arquivos gerados (`shaders_embedded.h`) batem com as fontes
+- [x] Um workflow que roda `tools/tests` a cada push e pull request, em Linux e Windows (não precisa da ROM)
+- [x] Compilar nele o `ntr-recomp`, o runtime e o launcher, para um erro de build aparecer antes da tag
+- [x] Conferir se os arquivos gerados (`shaders_embedded.h`) batem com as fontes
 
 ### Releases verificáveis (VirusTotal e hashes)
 

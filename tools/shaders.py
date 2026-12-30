@@ -12,11 +12,15 @@ SPIR-V comes from glslc (shaderc, also in the Vulkan SDK) or from dxc; DXIL only
 dxc is looked for in $DXC, in PATH and in ~/tools/dxc-*/bin/. Without it, the header gets
 no DXIL and the game turns the passes off under Direct3D 12 (it says so in the log).
 
+The header records a hash of the sources it was made from: tools/tests/test_generated.py fails
+when a shader changed and the header was not made again (no shader compiler needed to check).
+
 SMAA's lookup textures (runtime/shaders/smaa/AreaTex.h and SearchTex.h, as published) go in
 the header too, as plain bytes: R8G8 and R8, made into textures by host.cpp.
 """
 
 import glob
+import hashlib
 import os
 import pathlib
 import re
@@ -38,6 +42,16 @@ def find_dxc() -> str | None:
         return found
     candidates = sorted(glob.glob(str(pathlib.Path.home() / "tools" / "dxc-*" / "bin" / "dxc")))
     return candidates[-1] if candidates else None
+
+
+def sources_hash() -> str:
+    """SHA-256 of the names and contents of the sources, the same with LF or CRLF line ends."""
+    digest = hashlib.sha256()
+    files = [f for f in SOURCES.rglob("*") if f.suffix in (".hlsl", ".hlsli", ".h")]
+    for name, f in sorted((f.relative_to(SOURCES).as_posix(), f) for f in files):
+        data = f.read_bytes().replace(b"\r\n", b"\n")
+        digest.update(f"{name} {len(data)}\n".encode() + data)
+    return digest.hexdigest()
 
 
 def compile_spirv(src: pathlib.Path, out: pathlib.Path, dxc: str | None) -> None:
@@ -94,6 +108,7 @@ def main() -> None:
         print("shaders.py: dxc not found; the header gets no DXIL (Direct3D 12)")
     parts = [
         "// Made by tools/shaders.py from runtime/shaders/. Do not edit.\n",
+        f"// Sources: sha256 {sources_hash()}\n",
         "#pragma once\n\n",
         "#include <cstddef>\n\n",
         "struct EmbeddedShader {\n",

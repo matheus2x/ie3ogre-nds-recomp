@@ -5249,3 +5249,24 @@ menu (セーブ, 128 gravações): normal, o `.bak` fica igual ao save de antes;
 normal; bloqueado até o fim, o save não muda e o aviso aparece. Telas do launcher vistas sem janela. Launcher e runtime
 compilam com o llvm-mingw. **Não visto:** o clique em "Restaurar" na janela (a função por trás dele está nos testes) e o
 comportamento no Windows. Sem commit.
+
+## 2026-12-30 — Testes a cada push
+
+**Pedido:** a etapa "Testes a cada push" do roadmap.
+
+- **`.github/workflows/tests.yml` (novo):** a cada push em qualquer branch e em pull requests; tags ficam com o
+  `release.yml`. Três jobs: Linux (testes e compilação, no Ubuntu 26.04, o primeiro LTS com pacote do SDL3), compilação
+  para Windows (cruzada, com o llvm-mingw, como na release) e testes no Windows (o teste em C++ usa o mesmo llvm-mingw que
+  o launcher baixa). Só leitura do repositório, sem publicar artefatos. Um push novo cancela a execução anterior.
+- **`tools/release.py --build-only`:** compila `ntr-recomp`, runtime e launcher, sem montar o pacote. O runtime não era
+  compilado inteiro na release, só no PC do jogador: um erro nele passava pela tag.
+- **Arquivos gerados (`test_generated.py`):** o SPIR-V muda com a versão do compilador, então comparar os bytes no CI
+  falharia sem motivo. O `shaders_embedded.h` guarda o SHA-256 das fontes de `runtime/shaders/`, e o teste o confere (e
+  que há DXIL). As texturas do SMAA e o `fonts_embedded.h` são comparados por inteiro.
+
+**Limites:** `game/main.cpp` e o jogo não são compilados no CI (precisam do código gerado da ROM). O hash não percebe uma
+edição à mão do header nem uma mudança nas opções de compilação do `shaders.py`.
+
+**Verificação:** os shaders regenerados saíram iguais, só com a linha do hash a mais; mudar um shader faz o teste falhar.
+87 testes ok aqui, no Ubuntu 26.04 (contêiner) e no Windows (Python 3.14, arquivos com CRLF). As duas compilações passam em
+contêineres do Ubuntu 26.04 e 24.04. **Não visto:** o workflow rodando no GitHub, o que só acontece depois do push.

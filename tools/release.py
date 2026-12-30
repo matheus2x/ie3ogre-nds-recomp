@@ -3,6 +3,7 @@
 
   python3 tools/release.py                     # Windows x64 (cross-compiled with llvm-mingw)
   python3 tools/release.py --platform linux    # native Linux (system compiler and SDL3)
+  python3 tools/release.py --build-only        # only compiles, the runtime too (the tests workflow)
 
 Output in build/release/: ie3ogre-recomp-<version>-<platform>.zip and sha256sums.txt,
 the assets the launcher's updater looks for, and mod-<name>-<version>.zip for each official
@@ -110,8 +111,8 @@ def llvm_mingw_host() -> Path:
     return folder
 
 
-def build(platform: str) -> tuple[Path, Path]:
-    """Builds the launcher and ntr-recomp; returns (build dir, SDL3 folder or None)."""
+def build(platform: str, targets: tuple[str, ...] = ("ie3-launcher", "ntr-recomp")) -> tuple[Path, Path]:
+    """Builds the launcher and ntr-recomp (or other targets); returns (build dir, SDL3 folder or None)."""
     if platform == "windows":
         out = ROOT / "build" / "cmake-llvm"
         config = ["-DCMAKE_TOOLCHAIN_FILE=" + str(ROOT / "cmake" / "toolchains" / "llvm-mingw-x86_64.cmake"),
@@ -125,7 +126,7 @@ def build(platform: str) -> tuple[Path, Path]:
     if platform == "windows":
         env["LLVM_MINGW"] = str(llvm_mingw_host())
     run(["cmake", "-S", ROOT, "-B", out, *config], env=env)
-    run(["cmake", "--build", out, "--target", "ie3-launcher", "ntr-recomp", "-j", os.cpu_count() or 4])
+    run(["cmake", "--build", out, "--target", *targets, "-j", os.cpu_count() or 4])
     sdl = out / "_deps" / "sdl3_mingw-src" / "x86_64-w64-mingw32" if platform == "windows" else None
     return out, sdl
 
@@ -188,10 +189,16 @@ def official_mods(release: Path) -> list[Path]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--platform", choices=["windows", "linux"], default="windows")
+    ap.add_argument("--build-only", action="store_true",
+                    help="compile ntr-recomp, the runtime and the launcher, and make no package")
     args = ap.parse_args()
     platform = args.platform
     exe = ".exe" if platform == "windows" else ""
     version = (ROOT / "VERSION").read_text().strip()
+
+    if args.build_only:
+        build(platform, ("ntr-recomp", "ntr-runtime", "ie3-launcher"))
+        return 0
 
     out, sdl = build(platform)
     release = ROOT / "build" / "release"

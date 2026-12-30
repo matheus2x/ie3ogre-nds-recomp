@@ -1,0 +1,70 @@
+# Tests: on every push and pull request, the unit tests on Linux and Windows and a build of
+# ntr-recomp, the runtime and the launcher for both. No ROM is needed, so the game itself is
+# not built. Nothing is published: a failure only shows on the commit. Releases are in
+# release.yml.
+name: Tests
+
+on:
+  push:
+    branches: ["**"]  # not the tags: release.yml runs on them
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:  # a newer push replaces the run in progress
+  group: tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux (tests and build)
+    runs-on: ubuntu-26.04  # the first LTS with SDL3 packaged
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tools/tests -t tools
+
+      - name: Install SDL3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libsdl3-dev
+
+      - name: Build
+        run: python3 tools/release.py --platform linux --build-only
+
+  windows-build:
+    name: Windows (build)  # cross-compiled, as in the release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: python3 tools/release.py --platform windows --build-only
+
+  windows-tests:
+    name: Windows (tests)
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      # The C++ tests are compiled with what compiles the game on the player's PC.
+      - name: Get llvm-mingw
+        run: |
+          cd tools
+          archive=$(python -c "import release; t = release.LLVM_MINGW_TARGET; print(release.fetch(t['url'], t['sha256']))" | tail -n 1 | tr -d '\r')
+          7z x -y -bso0 -o"$RUNNER_TEMP" "$archive"
+          folder=$(python -c "import release; print(release.LLVM_MINGW_TARGET['dir'])" | tr -d '\r')
+          printf '%s\n' "$RUNNER_TEMP\\$folder\\bin" >> "$GITHUB_PATH"
+          echo "CXX=x86_64-w64-mingw32-clang++" >> "$GITHUB_ENV"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tools/tests -t tools
