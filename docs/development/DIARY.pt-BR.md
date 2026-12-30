@@ -5091,3 +5091,26 @@ iguais aos do `texts/` (sem commit).
 
 **Verificação:** 82 testes ok; `image.py check`: 2494 imagens, 0 problema; `translate.py build pt-BR --install`:
 53.762 linhas ok, 582 patches (86 `tt*`), versão 1.32. Não visto no jogo (item na fase 6). Sem commit.
+
+## 2026-12-30 — Roadmap próprio, README novo com capturas e comparação com o ie-recomp
+
+**Pedido:** comparar com o `ie-recomp`/`ie-recomp-engine` (NassCT), levar o recomendado para o roadmap (mais VirusTotal com
+hash na release e o idioma do jogo como opção nativa) e deixar o README mais agradável, com capturas.
+
+- **Comparação:** o motor deles partiu deste projeto (MIT, com crédito) e cobre IE1/IE2 de DS; o IE3 deles é o de 3DS.
+  Vieram para o roadmap: proteção do save, testes a cada push, profundidade de polígonos planos, leitura além do fim
+  do cartucho, widescreen no 3D e 3D na GPU. As tabelas de salto que eles tiveram que corrigir não são problema
+  aqui: nas 959 do BOEJ, as que têm `pop {pc}`/`bx lr` no meio têm o limite dado pelo `cmp`.
+- **Roadmap:** a lista do README foi para `docs/ROADMAP.md`/`.pt-BR.md`, por prioridade; `GRAPHICS`, `REMASTER` e
+  `TRANSLATION-STATUS` continuam com o detalhe de cada área.
+- **README:** capturas no topo, tabela de recursos mais curta, passos de "como jogar" em quatro linhas; as tabelas
+  longas ficaram em seções que abrem. A organização se inspira nos READMEs do ie-recomp e do LCE Emerald Launcher.
+- **Capturas (`docs/assets/screenshots/`):** feitas sem abrir janela, com `SDL_VIDEO_DRIVER=offscreen`. Jogo: replays
+  de `logs/replays` até o quadro desejado, `NTR_STATE_SAVE` ali, e outra execução com `NTR_STATE_LOAD=10` e
+  `NTR_WINDOW_SHOT` uns 180 quadros depois (o aviso "Slot 1 loaded" dura 2,5 s), 3D em 4×, CyberLifePlus 1.32.
+  Launcher: `IE3_LAUNCHER_TAB`/`IE3_LAUNCHER_SHOT`; na página Mods, uma cópia que espera 900 quadros em vez de 60,
+  para a conferência do mod terminar.
+- **Achado (não corrigido):** o launcher termina com `terminate called without an active exception` quando sai enquanto
+  a página Mods ainda confere os mods (`g_worker.thread` em `launcher/mods.cpp` não recebe `join`).
+
+Só documentação e imagens; nada do código mudou. Sem commit.

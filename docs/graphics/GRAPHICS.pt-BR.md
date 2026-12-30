@@ -123,7 +123,7 @@ O geometry engine fica na CPU; só a rasterização vai para a GPU.
 - [ ] Opcional: `color_depth = ds|full` (8 bits por canal, menos banding no fog e na translucidez)
 - [ ] Opcional: `texture_filter = off|bilinear|anisotropic` (o DS não filtra); filtros de textura, pacotes de
   texturas e o resto do visual "remaster" estão em [`REMASTER.pt-BR.md`](REMASTER.pt-BR.md)
-- [ ] Caminho aberto para as texturas em alta resolução dos mods (já no roadmap do `README.md`; plano em
+- [ ] Caminho aberto para as texturas em alta resolução dos mods (já no [`ROADMAP.pt-BR.md`](../ROADMAP.pt-BR.md); plano em
   [`REMASTER.pt-BR.md`](REMASTER.pt-BR.md))
 
 ## Fase 3 — Anti-aliasing de verdade

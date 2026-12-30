@@ -1,86 +1,108 @@
 <p align="center">
-  <img src="docs/assets/ie3-ogre-logo.png" alt="Inazuma Eleven 3: Sekai heno Chousen!! The Ogre" width="600">
+  <img src="docs/assets/ie3-ogre-logo.png" alt="Inazuma Eleven 3: Sekai heno Chousen!! The Ogre" width="520">
 </p>
 
 <h1 align="center">Inazuma Eleven 3: The Ogre — Recomp</h1>
 
 <p align="center">
-  <b>English</b> · <a href="README.pt-BR.md">Português</a>
+  <b>The Nintendo DS game as a native PC program.</b><br>
+  Sharper 3D, widescreen layout, savestates, controllers, mods and a PT-BR translation. No emulator.
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/matheus2x/ie3ogre-nds-recomp?label=release&style=flat-square&labelColor=30363d&color=57606a"></a>
-  <img alt="Windows x64 · Linux (from source)" src="https://img.shields.io/badge/platform-Windows_x64_%C2%B7_Linux_%28source%29-57606a?style=flat-square&labelColor=30363d&color=57606a">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-57606a?style=flat-square&labelColor=30363d&color=57606a"></a>
+  <a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/matheus2x/ie3ogre-nds-recomp?label=release&style=for-the-badge&labelColor=0b0e1f&color=3173e6"></a>
+  <img alt="Windows 10 and 11, x64" src="https://img.shields.io/badge/Windows-10_%7C_11-3173e6?style=for-the-badge&labelColor=0b0e1f">
+  <img alt="Linux: from source" src="https://img.shields.io/badge/Linux-from_source-57606a?style=for-the-badge&labelColor=0b0e1f">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-57606a?style=for-the-badge&labelColor=0b0e1f"></a>
 </p>
 
 <p align="center">
-  A native PC port of <b>Inazuma Eleven 3: Sekai heno Chousen!! The Ogre</b> (Nintendo DS)<br>
-  through <b>static recompilation</b> from ARM to C++. No emulator: the game's code becomes a PC program.
-</p>
-
-<p align="center">
-  <a href="#what-the-port-adds">What it adds</a> ·
+  <a href="../../releases/latest"><b>Download</b></a> ·
   <a href="#how-to-play">How to play</a> ·
   <a href="#controls">Controls</a> ·
   <a href="#mods-and-the-pt-br-translation">Mods</a> ·
-  <a href="#building">Building</a> ·
-  <a href="docs/development/DEVELOPMENT.md">Development</a> ·
-  <a href="#reporting-problems">Problems</a>
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="#reporting-problems">Report a problem</a>
 </p>
 
-> [!WARNING]
-> **Pre-alpha.** The game runs with 2D/3D graphics, sound, videos and controls, and the story has been played past
-> the first match, but there are still bugs. Back up your saves and report problems on the [issues](../../issues)
-> page.
+<p align="center"><sub><b>English</b> · <a href="README.pt-BR.md">Português</a></sub></p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/match-technique.png" width="800" alt="A goalkeeper's technique in a match, in the 16:9 layout: the bottom screen large, both DS screens beside it">
+</p>
 
 > [!IMPORTANT]
-> **The game is not included.** Releases carry no game data or code: the launcher prepares everything on your PC
-> from a dump of **your own** cartridge. This is a non-profit fan project with no affiliation to LEVEL-5 or
-> Nintendo.
+> **The game is not included.** You need a dump of **your own** cartridge; the launcher builds the game from it on your
+> PC. Non-profit fan project, not affiliated with LEVEL-5 or Nintendo.
 
-> [!NOTE]
-> AI tools assist the development of this project. Its direction, technical decisions and testing are the
-> maintainer's, who reviews every change before publishing it.
+> [!WARNING]
+> **Pre-alpha.** The game runs with graphics, sound, videos and controls, and the story has been played past the first
+> match, but there are still bugs. Back up your saves.
 
-> [!NOTE]
-> The game itself is the Japanese version. The launcher and the in-game pause menu are in English by default, with
-> Brazilian Portuguese as an option ("Language / Idioma" on the launcher's home screen). The documentation in `docs/` is in
-> English, each document with a Brazilian Portuguese version next to it (`*.pt-BR.md`); only the diary is Portuguese-only.
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/assets/screenshots/match-command.png" alt="Choosing a shot in a match"><br><sub>Choosing a shot in a match</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/screenshots/formation.png" alt="The Formation screen with a player's stats"><br><sub>Formation and a player's stats</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/launcher-home.png" alt="The launcher's home screen"><br><sub>The launcher</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/launcher-settings.png" alt="The launcher's Video settings"><br><sub>Settings, also in the pause menu</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/launcher-achievements.png" alt="The Achievements page"><br><sub>Achievements of each save</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/launcher-mods.png" alt="The Mods page with the PT-BR translation on"><br><sub>Mods, with the PT-BR translation on</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="27%"><img src="docs/assets/screenshots/field-ds.png" alt="The game at the DS's resolution, both screens stacked"><br><sub>At the DS's resolution</sub></td>
+    <td align="center" width="73%"><img src="docs/assets/screenshots/field.png" alt="The same place in the port, with 4x 3D in the 16:9 layout"><br><sub>In the port: 3D at 4×, 16:9 layout</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Game screenshots taken with the PT-BR translation mod; without it, the game's text is in Japanese.</sub></p>
 
 ## What the port adds
 
-Everything the cartridge does, plus:
+| | |
+|---|---|
+| 🎨 **Sharper picture** | 3D from **1× to 10×** the DS's resolution, with anti-aliasing |
+| 🖥️ **16:9 layout** | the bottom screen large with both screens beside it, or the two stacked as on the DS |
+| 💾 **Savestates and rewind** | 5 slots, and up to 30 seconds back |
+| ⏩ **Your pace** | fast-forward from 2× to 10× and auto-A |
+| 🎮 **Controls** | keyboard, controllers, and the mouse as the stylus; everything can be remapped |
+| 🏆 **Achievements** | 34 per save, all local, with a popup in the game |
+| 🧩 **Mods** | folders or `.zip` files, including the **PT-BR translation** |
+| ⚙️ **Launcher** | prepares and updates the game, and manages saves, mods and screenshots, in English or Portuguese |
+| 💬 **Discord** | Rich Presence with chapter, team level and time played (can be turned off) |
+| 🐞 **Easy bug reports** | a log and an exact replay of every session; F8 marks the moment |
 
-| | On the DS | In this port |
-|---|---|---|
-| 🎨 **Graphics** | 3D at 256×192 | 3D at **1× to 10×** with anti-aliasing; **16:9** layout (the bottom screen large, the two small ones beside it) or stacked screens |
-| 💾 **Progress** | the game's save | **5 savestates** and up to 30 s of **rewind** |
-| 🏆 **Achievements** | — | **34 local achievements** per save (chapters, team level, roster, the captain of each team you face), with a popup in game, a page in the pause menu and in the launcher. Nothing online: each save has a `.achievements.json` next to it |
-| ⏩ **Speed** | normal | **fast-forward** from 2× to 10× and auto-A |
-| 🎮 **Controls** | buttons and stylus | keyboard, mouse on the touch screen and **controllers**, all remappable |
-| ⚙️ **Interface** | — | a **pause menu** (settings, savestates, achievements) and a **launcher** that prepares, updates and manages saves and mods, in English or Portuguese |
-| 💬 **Discord** | — | **Rich Presence**: your profile shows the game, the save's chapter and team level and the time played (on by default, can be turned off in the launcher; talks only to the Discord app on your PC) |
-| 🧩 **Content** | the cartridge | **mods** as folders or `.zip` files, including the PT-BR translation |
-| 🐞 **Bug reports** | — | a log, an exact replay and a history of every session (F8 marks the moment) |
-
-Nintendo WFC (Wi-Fi) is shut down and stays disabled.
+Nintendo WFC (Wi-Fi) is shut down and stays disabled. What comes next is in the [**roadmap**](docs/ROADMAP.md).
 
 ## How to play
 
-**Requirements:** Windows 10 or 11 (x64), a dump of your cartridge (see below) and an internet connection the
-first time, to download the compiler.
+**You need:** Windows 10 or 11 (x64), a dump of your cartridge, and an internet connection the first time.
 
-1. Download `ie3ogre-recomp-<version>-windows.zip` from the [latest release](../../releases/latest) and extract it
-   to a folder you can write to (Documents, for example; avoid "Program Files").
-2. Open `ie3-launcher.exe` and pick your dump, or drag the `.nds` onto the window.
-3. The launcher checks the dump, creates `boej.pak` (the game's data, ~450 MB), downloads the
-   [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) compiler once (~190 MB) and compiles `boej.exe`. This takes
-   one to a few minutes, depending on your CPU. Then just click **Play**: the dump is no longer needed. **Play**
-   offers **New game**, **Load game** (your saves as cards: click one to play it) and **Import save** (a `.sav`
-   from a cartridge or emulators).
+1. **Download** `ie3ogre-recomp-<version>-windows.zip` from the [latest release](../../releases/latest) and extract it
+   to a folder you can write to, such as Documents (avoid "Program Files").
+2. **Open** `ie3-launcher.exe` and drag your `.nds` onto the window.
+3. **Wait** one to a few minutes while the launcher builds the game. This happens only once, and again after updates.
+4. **Play.** Start a new game, load a save or import a `.sav` from a cartridge or an emulator.
 
-The other pages of the launcher's menu:
+<details>
+<summary><b>What the launcher does with your dump</b></summary>
+
+It checks the dump, creates `boej.pak` (the game's data, ~450 MB), downloads the
+[llvm-mingw](https://github.com/mstorsjo/llvm-mingw) compiler once (~190 MB) and compiles `boej.exe`. After that the dump is no
+longer needed.
+
+</details>
+
+<details>
+<summary><b>The launcher's pages and folders</b></summary>
 
 | Page | What it does |
 |---|---|
@@ -92,6 +114,8 @@ The other pages of the launcher's menu:
 
 Everything stays in the launcher's folder: `saves/` (with each save's achievements), `savestates/`, `mods/`,
 `screenshots/`, `logs/` and `boej.ini` (settings). The [`README.txt`](launcher/README.txt) that ships with the release explains each one.
+
+</details>
 
 ### Supported dump
 
@@ -113,6 +137,9 @@ not supported. If your dump has a different SHA-1, open an issue with the hash.
 | Start / Select | Enter / Right Shift or Backspace | Start / Back |
 | Touch screen | mouse on the bottom screen | — |
 
+<details>
+<summary><b>Keyboard shortcuts</b></summary>
+
 | Shortcut | Key |
 |---|---|
 | Pause menu (settings, savestates, achievements, reset, quit) | Esc |
@@ -123,6 +150,8 @@ not supported. If your dump has a different SHA-1, open an issue with the hash.
 | Rewind (hold; up to 30 s by default) | R |
 | Mark a problem in the log | F8 |
 | Fullscreen / screenshot (PNG in `screenshots/`) | F11 / F12 |
+
+</details>
 
 Everything can be remapped in the launcher or the pause menu. Savestates also hold the running recompiled code:
 they only load in the same `boej.exe` and with the same mods (an update recompiles the game).
@@ -159,15 +188,7 @@ The game's ARM9 and its 133 overlays are translated to C++ by `ntr-recomp` (16,0
 x86-64. What used to be DS hardware (2D and 3D graphics, sound, touch, cartridge) and the ARM7 are reimplemented
 on the PC, along with the parts of the BIOS and the NitroSDK the game uses.
 
-- [x] ARMv5TE/Thumb → C++ recompiler (`ntr-recomp`): ARM9, ITCM and 133 overlays
-- [x] Runtime: memory, IRQs, timers, DMA, overlays and threads as fibers; BIOS, NitroSDK and ARM7 in HLE
-- [x] Software 2D and 3D rendering, audio (16 channels at 32 kHz) and Mobiclip videos
-- [x] Launcher with nothing from the game in it: the game is recompiled on the player's PC
-- [x] Mods: replace files and overlay data, whole or as BPS patches (no game data)
-- [ ] Linux release (source builds only for now)
-- [ ] Achievements from live game state (today they are checked against the save)
-- [ ] Mods: documented formats, high-resolution textures, a special move editor
-- [ ] Optional GPU rendering (Vulkan/D3D12), better anti-aliasing, TAA, FSR and DLSS ([roadmap](docs/graphics/GRAPHICS.md))
+What is done and what comes next: [**roadmap**](docs/ROADMAP.md).
 
 ## Building
 
@@ -190,6 +211,7 @@ Each one also in Brazilian Portuguese (`*.pt-BR.md`).
 
 | Document | Contents |
 |---|---|
+| [Roadmap](docs/ROADMAP.md) | what is planned, by priority, and what is done |
 | [Development](docs/development/DEVELOPMENT.md) | repository layout, building, releases, static analysis, settings, logs and environment variables |
 | [Mods](docs/modding/MODS.md) | the mod format, BPS patches, tools and how it works inside |
 | [Translating](docs/modding/TRANSLATING.md) | translating the game into another language: only `.json` and `.png` to edit, and `tools/translate.py` makes the mod |
@@ -206,6 +228,9 @@ Each one also in Brazilian Portuguese (`*.pt-BR.md`).
   `docs/modding/TRANSLATION-STATUS.md` checklist too. A change to a document goes into both its English and its `.pt-BR.md`
   version.
 - Run the tests (`python3 -m unittest discover -s tools/tests -t tools`) before opening a pull request.
+
+AI tools assist the development of this project. Its direction, technical decisions and testing are the maintainer's,
+who reviews every change before publishing it.
 
 ## Credits
 
@@ -238,7 +263,7 @@ Third-party components keep their own licenses ([`launcher/TERCEIROS.txt`](launc
 translation in `mods/CyberLifePlus/` and `translations/` builds on the CyberLife group's work and is not covered
 by the MIT License.
 
-*Inazuma Eleven* and its characters, logos and artwork, including the logo in `docs/assets/`, the icon in
+*Inazuma Eleven* and its characters, logos and artwork, including the logo and the game screenshots in `docs/assets/`, the icon in
 `game/icon.ico` and the captains' portraits in `achievements/icons/`, belong to LEVEL-5 Inc. This is a fan project with no affiliation to LEVEL-5 or Nintendo. You need
 a legitimate copy of the game to play. The generated `boej.pak` and `boej.exe` contain the game's data and code:
 they are for personal use only and must not be distributed.
