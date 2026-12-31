@@ -408,3 +408,4 @@ main	0x0206bc20	Font2_BlitTiled8	call; vtable+0x18: the same into an 8 bpp tiled
 main	0x0206bf74	Font2_BlitLinear8	call; vtable+0x1C: the same into an 8 bpp linear buffer
 main	0x02019170	NNS_G2dCharCanvasDrawChar	call; (canvas, font, x, y, cl, code): canvas +0 chars, +4/+8 width/height in characters, +0xC bpp, +0x10 param, +0x14 vtable (0x0208BF08 BG, 0x0208BF14 1D OBJ); value v of the glyph in color cl + v - 1
 main	0x02042e4c	Font_DrawString	call; vtable+8 of the font class (0x0208FFEC): (font, x, y, SJIS string, ...), each letter advances CWDH advance + the spacing at +0x14
+main	0x020425fc	Font_DrawText	call; (font, SJIS string, 4 bpp linear buffer, width px, height px; x, y, color, ... on the stack): text into a texture (field menu, balloons of the match), with \n and wrapping, the same spacing at +0x14 as Font_DrawString

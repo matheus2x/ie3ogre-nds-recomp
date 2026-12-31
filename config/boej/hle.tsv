@@ -29,6 +29,7 @@ Task_Yield	task_yield	back to the scheduler fiber
 Task_Exit	task_exit	ends the task's fiber
 blob_ov127_02130754	mobiclip_decode	Mobiclip decoder blob (hand-written ARM, computed jumps, lr set ahead): runs in the interpreter
 Font_DrawString	font_draw_string	the name entry field draws one letter per box; the objective's lines line up
+Font_DrawText	font_draw_text	a text drawn with no space between letters gets 1 px when the font's letters touch
 Font_BlitTiled4	font_blit_tiled4	HD text: tags the letter's pixels (text_hd.cpp)
 Font_BlitLinear4	font_blit_linear4	HD text: tags the letter's pixels
 Font_BlitTiled8	font_blit_tiled8	HD text: tags the letter's pixels

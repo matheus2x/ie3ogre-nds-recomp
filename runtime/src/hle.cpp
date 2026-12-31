@@ -232,6 +232,56 @@ void hle_font_draw_string(Cpu& c, GuestFn orig) {
     c.r[14] = lr;
 }
 
+// Some texts are drawn into a texture with no space between the letters (the field menu, the
+// balloons of a match): the letters of the game's fonts fill their cell, with the gap inside. In
+// a translated font the narrow letters advance just their ink, so there they touch ("Mochila").
+// A text mostly of those gets 1 px between the letters, if every line still fits in the texture.
+namespace {
+
+constexpr uint32_t kFontSpacing = 0x14;  // field of the font object: pixels between letters
+constexpr uint32_t kNarrowFontRows = 8;  // cell height: FONT12, and FONT8 only as a translation draws it (7 rows in the game, like RUBI8)
+
+bool wants_space(const Cpu& c) {
+    const uint32_t font = c.r[0], width = c.r[3];
+    if (!c.r[1] || !width || rd32(font + kFontSpacing)) return false;
+    if (rd8(rd32(rd32(font + 4) + 8) + 1) < kNarrowFontRows) return false;
+    Cpu q = c;
+    const int cell = rd8(rd32(rd32(font + 4) + 8));
+    uint32_t line = 0, letters = 0, narrow = 0;
+    for (uint32_t at = c.r[1]; uint8_t lead = rd8(at); at++) {
+        if (lead == '\n') {
+            line = 0;
+            continue;
+        }
+        const bool single = (lead >= 0x20 && lead <= 0x7E) || (lead >= 0xA1 && lead <= 0xDF);
+        const uint32_t code = single ? lead : uint32_t(lead) << 8 | rd8(at + 1);
+        if (!single && !rd8(++at)) break;
+        q.r[0] = font + 4;
+        q.r[1] = code;
+        call_address(q, kFontGlyphIndex);
+        const uint32_t glyph = q.r[0] == kNoGlyph ? rd16(rd32(font + 4) + 2) : q.r[0];
+        q.r[0] = font + 4;
+        q.r[1] = glyph;
+        call_address(q, kFontGlyphWidths);
+        const int ink = int8_t(rd8(q.r[0])) + rd8(q.r[0] + 1), advance = int8_t(rd8(q.r[0] + 2));
+        line += uint32_t(std::max(advance, 0)) + 1;
+        if (line > width) return false;
+        letters++;
+        narrow += advance < cell && ink >= advance;
+    }
+    return narrow * 2 > letters;
+}
+
+}  // namespace
+
+void hle_font_draw_text(Cpu& c, GuestFn orig) {
+    if (!wants_space(c)) return orig(c);
+    const uint32_t field = c.r[0] + kFontSpacing;
+    wr32(field, 1);
+    orig(c);
+    wr32(field, 0);
+}
+
 // The text windows of overlay 16 (func_ov016_020f2184, 020f2304: profiles, item and technique
 // descriptions, gallery titles, overlay messages) read the text with the furigana parser
 // (func_ov016_020f24e8) and leave an 8 px band for the readings above every line: the text
