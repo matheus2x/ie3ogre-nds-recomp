@@ -5270,3 +5270,22 @@ edição à mão do header nem uma mudança nas opções de compilação do `sha
 **Verificação:** os shaders regenerados saíram iguais, só com a linha do hash a mais; mudar um shader faz o teste falhar.
 87 testes ok aqui, no Ubuntu 26.04 (contêiner) e no Windows (Python 3.14, arquivos com CRLF). As duas compilações passam em
 contêineres do Ubuntu 26.04 e 24.04. **Não visto:** o workflow rodando no GitHub, o que só acontece depois do push.
+
+## 2026-12-30 — `TRANSLATION-STATUS` reorganizado (só documentação)
+
+**Pedido:** deixar o checklist da tradução e o documento inteiro mais fáceis de entender.
+
+- **Ordem nova:** estado e índice no topo, depois o que falta, o que já foi feito, os números, o padrão de nomes, como
+  continuar e as regras técnicas. De 1.045 para cerca de 640 linhas.
+- **O que falta:** sem as fases; itens com código fixo por tipo: T (traduzir), I (investigar ou decidir), J (conferir no
+  jogo, agrupado pelo que é preciso para chegar à tela), F (fonte HD) e R (créditos e release). O que fica como está de
+  propósito tem uma lista própria.
+- **O que já foi feito:** uma linha por assunto, com a versão. O detalhe de cada etapa continua neste diário, e o texto
+  antigo do checklist, no histórico do git.
+- **Números medidos de novo** (v1.33): 99,4 % com repetições (4.421 de 784.517 caracteres) e 99,5 % dos textos únicos. A
+  tabela antiga ainda dava 22.291 caracteres em japonês no scout (são 0), 54.072 nos NPCs (996) e 3.010 no blog (0).
+- **Imagens em inglês:** o `export` da tradução comparado com o do original dá 469 imagens mudadas pelo CyberLife sem
+  edição nossa. Vistas em folhas de contato (dos mapas, uma em cada seis), viraram os itens T1 a T12.
+- **Regras técnicas:** o mesmo conteúdo, por assunto; as partes das overlays e das imagens foram divididas em itens
+  curtos. Corrigido o `pic3d`, que dizia só 4 bpp (o `image.py` lê 2, 4 e 8 desde a v1.31).
+- As referências à "Fase 3" (`REMASTER`, `text_hd.cpp`) apontam para a seção nova. Nada mudou na tradução. Sem commit.

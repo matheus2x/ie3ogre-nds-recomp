@@ -1,5 +1,5 @@
 // HD text: the game's letters drawn again at the window's resolution
-// (docs/modding/TRANSLATION-STATUS.md, phase 3).
+// (docs/modding/TRANSLATION-STATUS.md, "Font and HD text").
 //
 // The game draws every letter of FONT8, RUBI8 and FONT12 with one of four functions of its
 // font class (vtable 0x0208FFEC +0x10..+0x1C: 4 bpp tiled, 4 bpp linear, 8 bpp tiled, 8 bpp
