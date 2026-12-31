@@ -1082,7 +1082,9 @@ void draw_polygon(const Polygon& p, int band, int bands) {
     bool blending = disp3d & 8;
     bool antialias = disp3d & 0x10;
     bool depth_equal = attr & (1u << 14);
-    bool update_depth = !p.translucent || (attr & (1u << 11));
+    // For the translucent pixels. The opaque ones always update the depth, even those of a
+    // translucent polygon (one with an A3I5 or A5I3 texture, like the monsters of the techniques).
+    bool translucent_depth = attr & (1u << 11);
     bool shadow_mask = mode == 3 && id == 0;
     float scale = float(g_scale);
 
@@ -1188,6 +1190,7 @@ void draw_polygon(const Polygon& p, int band, int bands) {
                     }
                     flags = (flags | kTranslucent) & ~kAntialias;  // fully covered
                     g_translucent_id[at] = uint8_t(id);
+                    if (translucent_depth) pix_depth = depth;
                 } else {
                     // Pixel centers less than half a pixel inside an outline edge are
                     // partly covered: 0.5 at the edge, 1 half a pixel in.
@@ -1198,10 +1201,10 @@ void draw_polygon(const Polygon& p, int band, int bands) {
                     // Edge marking and shadows compare only opaque IDs: a translucent
                     // polygon leaves the one below in place.
                     flags = (flags & ~kIdMask) | id;
+                    pix_depth = depth;
                 }
                 g_back.color[at] = color;
                 g_back.alpha[at] = out.a;
-                if (update_depth) pix_depth = depth;
                 flags = (flags & ~kFog) | ((attr >> 15) & 1 ? kFog : 0);
             }
         }
