@@ -3,6 +3,7 @@
 import struct
 import unittest
 import zlib
+from types import SimpleNamespace
 
 import image as imagetool
 from ntr import lz10
@@ -112,6 +113,31 @@ class PacTest(unittest.TestCase):
         self.assertEqual(Picture(p.encode(), "2d", 6).rows, p.rows)
         self.assertEqual(len(sections(p.encode())[2]), 64)  # the flipped cells reuse the tile
 
+    def test_same_size(self):
+        # one tile in the picture, three in the file: the blank ones go in before the last, which
+        # the map names, so the game counts the same tiles
+        d = pac([bytes(32), struct.pack("<4H", 0, 1, 2 | 1 << 10, 0), bytes([0x11] * 32 + [0x22] * 32 + [0x33] * 32)])
+        p = Picture(d, "2d", 4)
+        p.rows = [[1] * 24 + [2] * 8 for _ in range(8)]
+        self.assertEqual(len(sections(p.encode())[2]), 64)
+        q = p.encode(same_size=True)
+        self.assertEqual(len(sections(q)[2]), 96)
+        self.assertEqual(max(e & 0x3FF for e in struct.unpack("<4H", sections(q)[1])), 2)
+        self.assertEqual(Picture(q, "2d", 4).rows, p.rows)
+        p.rows = [[(x // 8 * 3 + y) % 15 + 1 for x in range(32)] for y in range(8)]  # more tiles than before: all stay
+        self.assertEqual(Picture(p.encode(same_size=True), "2d", 4).rows, p.rows)
+
+    def test_too_many_tiles(self):
+        few, many = tiled(6, 2), Picture(tiled(6, 2), "2d", 6)
+        game = SimpleNamespace(retail=lambda _: few, modded=lambda _: few)
+        self.assertEqual(imagetool.too_many(game, "pic2d/x.pac_", {"x.pac_": many}), [])
+        many.rows[0][0] = 16 + 7
+        self.assertEqual(imagetool.too_many(game, "pic2d/x.pac_", {"x.pac_": many}),
+                         ["pic2d/x.pac_: 3 tiles, 1 more than fit"])
+        based = many.encode()  # the mod's base already has them: it fits
+        game.modded = lambda _: based
+        self.assertEqual(imagetool.too_many(game, "pic2d/x.pac_", {"x.pac_": many}), [])
+
     def test_guess_width(self):
         # two plain tiles: 4 cells per row draw A A B B, any other width breaks the halves
         cells = [0, 0, 1, 1] * 2
@@ -219,6 +245,22 @@ class EditTest(unittest.TestCase):
         p.rows[2][1] = painter.base.rows[2][1] = 9  # ink the two share, not joined to the letters
         painter.paint(p, {"erase": [0, 0, 16, 3], "ink": [9], "under": "base"})
         self.assertEqual(p.rows[2][1], 9)
+
+    def test_erase_under_retail(self):
+        """The base's letters go: a pixel takes the retail's, or the nearest when the retail had a letter there."""
+        painter = imagetool.Painter(None)
+        p, painter.retail = (Picture(texture(16, 8, [(0, 0, 16, 8)]), "3d") for _ in range(2))
+        p.rows = [[3] * 16 for _ in range(8)]
+        painter.retail.rows = [[3] * 16 for _ in range(8)]
+        p.rows[0][4:8] = [9, 9, 9, 9]
+        painter.retail.rows[0][4:8] = [2, 12, 2, 2]
+        p.rows[2][1] = 12  # a colour of the retail letters in the picture's own art
+        e = {"erase": [0, 0, 16, 3], "ink": [9], "old": [12], "under": "retail"}
+        self.assertEqual(painter.problems(p, e), [])
+        painter.paint(p, e)
+        self.assertEqual(p.rows[0][4:8], [2, 3, 2, 2])
+        self.assertEqual(p.rows[2][1], 12)
+        self.assertIn("old", painter.problems(p, {"erase": [0, 0, 1, 1], "ink": [9], "under": "retail"})[0])
 
     def test_frames_are_relative(self):
         p = Picture(texture(16, 8, [(0, 0, 16, 4), (0, 4, 16, 4)]), "3d")

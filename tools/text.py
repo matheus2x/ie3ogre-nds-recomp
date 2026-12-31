@@ -67,6 +67,8 @@ RECORDS = {**{f"PracticeGame{n}F.dat": (0x4A, ((0x0C, 22), (0x26, 22)), None) fo
            # the players: full name, the name the lists show and its reading (in kana in the game)
            "unitbase.dat": (0x68, ((0x00, 28), (0x1C, 16), (0x2C, 32)), None),
            "unitbase_npc.dat": (0x50, ((0x00, 16), (0x10, 16), (0x20, 32)), None),
+           # what the players shout in a match, in the balloon over them (drawn with FONT8)
+           "livetalk.dat": (0x10, ((0x00, 12),), None),
            # the blog (script/): an 8-byte header, the post's title and body; the comments under a
            # post. The fan translation wrote them for the furigana parser, as the subtitles (BLOG)
            "blogpost.dat": (0x24E, ((0x08, 0x42), (0x4A, 0x204)), BLOG),
@@ -76,8 +78,9 @@ RECORD_DIRS = {"blogpost.dat": SCRIPT, "blogres.dat": SCRIPT}
 # rows and pixels of a field, measured in the game when the originals' are narrower than the box:
 # the blog's title (the list of posts, from x = 30), body (x = 63 to 251) and comment (x = 2 to 193); the
 # name the lists show (the friends list, from x = 49 to the key at x = 112; the top screen's cards and the
-# duel draw it in FONT8 and cut it after 10 letters, and at 40 pixels on the duel's right side)
-RECORD_BOXES = {("blogpost.dat", 0x08): (1, 200), ("blogpost.dat", 0x4A): (5, 186), ("blogres.dat", 0x08): (2, 190),
+# duel draw it in FONT8 and cut it after 10 letters, and at 40 pixels on the duel's right side); the
+# balloon of a match
+RECORD_BOXES = {("livetalk.dat", 0x00): (1, 28), ("blogpost.dat", 0x08): (1, 200), ("blogpost.dat", 0x4A): (5, 186), ("blogres.dat", 0x08): (2, 190),
                 ("unitbase.dat", 0x1C): (1, 64)}
 # record tables whose fields are measured each against its own originals (not against all of them)
 FIELD_RULES = {"unitbase.dat", "unitbase_npc.dat", "blogpost.dat"}
@@ -107,7 +110,7 @@ LABEL_RULES = {
 # overlay strings too short for jp_text (one kanji), but shown: "(by TP)" of the technique list
 SHORT_STRINGS = {"ov070:0x5284"}
 # labels drawn with FONT8, and measured with it
-FONT8_LABELS = {sid for sid in LABEL_RULES if sid.startswith("ov045:")}
+FONT8_LABELS = {sid for sid in LABEL_RULES if sid.startswith("ov045:")} | {f"livetalk.dat:{k * 0x10}" for k in range(0x20)}
 # item.dat brings item.STR (names, then descriptions), command.dat the descriptions of command.STR;
 # "ov" is the strings of the overlays, "movie" the subtitles
 TABLES = ("item.dat", "tacticscmd.STR", "unitbase.STR", "games.STR", "rpgtitle.STR", "command.dat", "sp_binder.dat", "movie_view_f.dat", "ov",

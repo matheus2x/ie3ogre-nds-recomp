@@ -2,7 +2,7 @@
 
 *In English: [`TRANSLATION-STATUS.md`](TRANSLATION-STATUS.md).*
 
-**Versão atual: 1.33.** Todo o diálogo do jogo está em português: história, NPCs, telefonemas, falas das partidas e
+**Versão atual: 1.36.** Todo o diálogo do jogo está em português: história, NPCs, telefonemas, falas das partidas e
 perfis. O levantamento dá **99,4 %** do texto traduzido. O trabalho que resta é de três tipos:
 
 1. **Imagens em inglês:** botões, faixas e telas que são desenho, e não texto, e que o CyberLife deixou em inglês.
@@ -28,35 +28,21 @@ interface, 3 fonte, 4 conteúdo opcional, 5 volume e 6 conferir no jogo.
 
 ### Traduzir (T): imagens
 
-Levantamento de 2026-12-30: 469 imagens mudadas pelo CyberLife não têm edição nossa. Parte delas já está em português
-ou é só ícone; as que ainda têm inglês estão abaixo, por tela. O número é o de imagens do grupo, contando alguns
-ícones sem texto.
+No levantamento de 2026-12-30, 469 imagens mudadas pelo CyberLife não tinham edição nossa (289 depois da v1.34). Parte
+delas já está em português ou é só ícone; as que ainda têm inglês estão abaixo, por tela. O número é o de
+imagens do grupo, contando alguns ícones sem texto.
 
-- [ ] **T1. Nomes nos mapas** (96): "Sea Snake Island", "Entrance", "Docks", "Fuji Forest". `pic3d/gmap*`
 - [ ] **T2. Treinos** (32): os cursos de Naniwa e Inabikari ("Attack Course", "Speed course cleared!") e o treino
   especial com o resultado e os status. `pic3d/inabikari*`, `pic3d/tokkun_*`, `pic2d/menu/SVInabikari*`, `MMTk`,
   `_mbdn_bg00`
 - [ ] **T3. Técnicas** (41): a tela de técnicas ("Learn special move", "Partner 1", "Not in your team!"), os selos de
   tipo (Drib., Block, Shot, Save, Skill), o fichário e o ensino de técnicas. `pic3d/menu_special_comand`, `waza_*`,
   `pic2d/menu/SMSpCmd`, `SMWd`, `SMWazaBinder`
-- [ ] **T4. Torneio** (21): "Play this Tournament?", "Champion!!", "Starting", "team LV". `pic3d/menu_tournament`,
-  `pic2d/menu/SMTournament`
-- [ ] **T5. Jogos-treino e batalhas** (29): "Play a match?", "Win with +2 goals!", "Use story team", "Field Battle",
-  "Penalty Shootout". `pic3d/practice`, `practice_rule`, `field`, `VsCom`, `menu_field`, `pkprepare`,
-  `pic2d/menu/SMPractice`
-- [ ] **T6. Formação** (17): "Formation - Story -", "See more", "Change". `pic3d/formation2`
 - [ ] **T7. Scout, trocas e mapa de contatos** (60): "Transfer", "Do you want to recruit?", "Friendship", "New
   player", "Please insert a coin", as mensagens de salvar da troca. `pic3d/trade`, `scout`, `replaceunit.pkb`, `ps_*`,
   `jinmyaku`, `capsule`, `pic2d/menu/SMJinmyaku`, `jmup_bg00`
-- [ ] **T8. Loja e mochila** (10): "Nber owned", "Prestige", "Buy/Sell/Cancel", "Cannot be sold", "Who?".
-  `pic3d/shop`, `item`
 - [ ] **T9. Partida por conexão** (30): regras ("Game Time", "Extra Time", "15 Min/half"), membros, uniforme,
   resultado e perfil. `pic3d/wc_*`, `pic2d/menu/MMProfd`, `MMProfu`
-- [ ] **T10. Configurações e tutorial** (8): "B Button", "Sound", "Volume", "Controls/System" e a lista de tópicos da
-  ajuda. `pic2d/menu/MASConfig`, `MASTutorial`
-- [ ] **T11. Nome, emblema, senhas e sair** (18): "Enter a team name.", "Choose the emblem of the team!", "Quit?",
-  "Code inazuma mobile", "Wifi secret codes", "Loading failed…", "Expert". `pic2d/menu/nedn_bg*`, `MMQuit`,
-  `klup_bg00`, `SMMovieLink`, `SMCollection`, `sfdn_i09`, `MMSlot:SFDN_I01`, `pic3d/emblem*`, `explain`
 - [ ] **T12. Sobras com dificuldade própria:**
   - os selos "MAX Ability" e "Ability+Boost" (`SMStat:MSUP_F13`);
   - "(A) Continue" no fim da partida (`MPSPrd:RST_DN_B01`), em pedaços de sprite que a largura fixa do `image.py`
@@ -64,12 +50,10 @@ ou é só ícone; as que ainda têm inglês estão abaixo, por tela. O número �
   - os logotipos do Superlink e do Premium Link (`SLDN_T00`/`T01`, em `MTSWiM` e `wc_dl`). O T00 tem um "From C3 Corp"
     no lugar da leitura ツー・スリー; falta ao `image.py` apagar sobre fundo transparente e sobre o círculo;
   - "Oooh!" (`script/mln_i00`)
-- [ ] **T13. Textos da disputa que ainda não foram localizados:** o balão "To me!" dos jogadores, トータル テクニック
-  sobre os números e o nome do time embaixo à esquerda (日本代表候補A = "Convocados A"). Não estão em nenhuma imagem que
-  o `image.py` lê (nem nos 2.360 quadros do `pic3d`). Sobram as texturas dos modelos (`BTX0`/`BMD0`: 16.914, em
-  `model/obj/mr_nsbtx`, `mv_nsbtx`, `model/char/*` e `effect3d/eff.pkb`) e os sprites `spr/char/*`. Próximo passo: com
-  o jogo rodando, ver qual textura está carregada quando eles aparecem
 - [ ] **T14. Imagens que o CyberLife deixou em japonês:** nunca foram olhadas uma a uma, em `pic2d`, `pic3d` e `obj2d`
+- [ ] **T15. Nomes de lugares nos scripts** (~85 nomes, ~190 lugares do `eve`): o CyberLife os deixou em inglês ("Sea
+  Snake Harbor", "Hill Behind", "Raimon Station") e aparecem na placa da tela de cima. Usar os nomes do mapa (v1.34)
+- [ ] **T16. Botão da disputa de pênaltis em japonês:** パワーON! e あと (`MPSActPk`)
 
 ### Investigar ou decidir (I)
 
@@ -100,12 +84,12 @@ chegar lá.
   de fim de tempo, "Impedimento"/"Falta", as falas dos jogadores, os rótulos de quem fala nas partidas 34010007 e
   34010022, os menus da partida e os avisos da formação (v1.4, v1.10, v1.14, v1.20, v1.23, v1.25, v1.28, v1.31). Se os
   tempos do `ov001` não aparecerem, o desenho é o leitor de furigana e eles vão em pares
-- [ ] **J3. Torneio:** textos, copas, botões, tabelas e chaves (v1.13, v1.26, v1.31)
+- [ ] **J3. Torneio:** textos, copas, botões, tabelas, chaves e as imagens das telas (v1.13, v1.26, v1.31, v1.34)
 
 **Andando pelo jogo**
 
 - [ ] **J4. Loja:** o título "Comprar: G-Mart Inazuma" (o verbo aparece pelo leitor de furigana?), comprar, vender e
-  equipar (v1.13, v1.23)
+  equipar (v1.13, v1.23); os botões, "Não vende" e o "un" ao lado da quantidade (v1.34)
 - [ ] **J5. Treinos e ensino de técnicas:** o resultado (`ov096`), as mensagens (`ov064`) e as descrições (`ov045`)
   (v1.13, v1.14, v1.23)
 - [ ] **J6. Mochila com itens:** nomes e descrições de itens e táticas (a do save de teste está vazia), aprender
@@ -117,27 +101,32 @@ chegar lá.
 - [ ] **J9. Baús e portas** (v1.12): falta achar um baú perto do save de teste. O texto deve sair inteiro, sem as
   leituras que sobraram
 - [ ] **J10. Objetivos:** 217 dos 225 só foram simulados
-- [ ] **J11. Telas do tutorial** (86, v1.32), a lista da ajuda (`SYDN_B00`) e "Pegue a caneta!" (v1.31)
+- [ ] **J11. Telas do tutorial** (86, v1.32), os botões da ajuda (`SYDN_B00`) e "Pegue a caneta!" (v1.31)
 - [ ] **J12. História:** títulos dos capítulos, "A seguir...", os botões de `jsd_w01`/`hmd_w02`/`mln_w04` (v1.31), as
   9 legendas de vídeo (v1.18), os eventos do Fideo e do Rococó (v1.18), os telefonemas de recrutamento (v1.20), o
   scout, as rotas e os NPCs (v1.18)
 
 **Com um save mais avançado** (bloqueado no de teste)
 
-- [ ] **J13. Extras:** os outros 57 títulos da galeria, a Coleção, a ligação com o filme e a com celular (v1.4–v1.7)
+- [ ] **J13. Extras:** os outros 57 títulos da galeria, a Coleção, a ligação com o filme e a com celular
+  (v1.4–v1.7), com as telas de senha e de explicação (v1.34)
 - [ ] **J14. Scout e contatos:** busca, resultado, mapa de contatos e os outros métodos e lugares da ficha (v1.11), as
   outras linhas do fichário (v1.21) e os posts automáticos do blog, depois de recrutar alguém (v1.24)
-- [ ] **J15. Rotas de batalha e jogos-treino:** condições (`ov104`) e janelas `PRRD_W00`/`W03` (v1.5, v1.26)
+- [ ] **J15. Rotas de batalha e jogos-treino:** condições (`ov104`) e janelas `PRRD_W00`/`W03` (v1.5, v1.26); os
+  botões, os objetivos B/A/S e os avisos das telas (v1.34)
 - [ ] **J16. Superlink 2→3 e Link Premium Ogre:** o tutorial e os botões premium (v1.7, v1.8)
 
 **Com outro console, ou forçando um erro**
 
 - [ ] **J17. Comunicação:** janelas e avisos, Nível do time, Time A/B, painéis depois de um download, Registros e
-  Torneio do Passing, botões da troca (v1.7, v1.8, v1.26)
+  Torneio do Passing, botões da troca (v1.7, v1.8, v1.26); nome e emblema do time, "Partida com a CPU",
+  "Campo da partida" e pênaltis (v1.34)
 - [ ] **J18. Títulos do jogador:** vistos no cartão do Passing ("Onze rival"). Aparecem em outra tela, e lá o texto
   comum funciona? (v1.8)
 - [ ] **J19. Mensagens de falha ao carregar e salvar** (v1.7): estragar as duas cópias de um slot (bytes 0x200 e 0x8200)
   só o faz aparecer vazio. Falta saber o que o jogo confere, ou forçar o erro no HLE do save
+- [ ] **J20. Mapas de viagem** (v1.34): vistos Tóquio Norte, Tóquio Sul e Japão, com os lugares já abertos no save de
+  teste. Faltam os outros 22, sobretudo o de Liocott (nomes curtos em letra fina)
 
 ### Fonte HD (F)
 
@@ -169,8 +158,8 @@ Não são pendências:
   time" e "Cancel" (`ov131`), o `games.STR`, 2 descrições sem item e 50 leituras de furigana sem uso.
 - **3 nomes que não dá para encurtar,** só na base: Matsubayashi, Onigawara e Satanathos.
 - **Imagens do CyberLife:** os ícones no lugar dos kanji (elementos, técnica, voltar), os logotipos dos jogos, os
-  selos de nível das técnicas (改, 真, V2, G2…), "Menu", "NEW", "Ranking", "LEVEL UP!!" e "技LvUP!", o que ele já fez em
-  português (carregar e salvar, título, `tn00`–`08`, `mbvr*`…) e as sem nome na lista (`mbd_c` 228 e 349, `tcd_c020`).
+  selos de nível das técnicas (改, 真, V2, G2…), "Menu", "NEW", "Ranking", "LEVEL UP!!", "技LvUP!" e "TTP", o que ele já
+  fez em português (carregar e salvar, título, `tn00`–`08`, `mbvr*`…) e as sem nome na lista (`mbd_c` 228 e 349, `tcd_c020`).
 
 ## O que já foi feito
 
@@ -221,11 +210,16 @@ visto no jogo estão no [diário](../development/DIARY.pt-BR.md) (procure pela v
 - [x] **Recordes e ranking** (v1.18)
 - [x] **Uniformes e fichário de jogadores** (v1.21); letras da busca por nome (v1.22)
 - [x] **Partida:** telas do `pic2d`, 59 (v1.23); `common.pkb` (v1.25); botões dos comandos e táticas, relógio, faixas,
-  "Impedimento"/"Falta" e resultado (v1.28)
+  "Impedimento"/"Falta" e resultado (v1.28); "Dupla"/"Tripla", a faixa do bloqueio e o botão やめる (v1.35)
+- [x] **Painel da disputa pela bola** (`pic3d/mbd_s.pkb`): "Técnica" e o nome do time, 226 imagens (v1.36)
+- [x] **Balões dos jogadores na partida** (`livetalk.dat`): 24 gritos, "Passe!", "Aqui!" (v1.35)
 - [x] **Animações:** nomes de 354 técnicas e 22 táticas (v1.27); avisos da jogada e 39 nomes de lugares (v1.29)
 - [x] **Botões que se repetem nos menus:** 88 imagens (v1.23) e mais 9 (v1.26)
 - [x] **Times, campos e história:** nomes nas partidas, títulos dos capítulos, tabelas e chaves do torneio, "A
   seguir...", "Pegue a caneta!" (v1.31)
+- [x] **Formação, loja, mochila e torneio:** títulos, botões, avisos e tabelas, 47 imagens (v1.34)
+- [x] **Jogos-treino, batalhas, opções, lista da ajuda, nome, emblema, senhas e sair:** 54 imagens (v1.34)
+- [x] **Nomes nos mapas de viagem** (`gmap01`–`gmap25`): 79 imagens (v1.34); as outras já serviam ("Nara", "Hospital")
 - [x] **Tutorial:** 86 telas (v1.32). Sobram sombras leves em algumas caixas e um "Confirm/Back" pequeno no `tt38`
 
 ### Fonte e texto em HD
@@ -242,6 +236,9 @@ visto no jogo estão no [diário](../development/DIARY.pt-BR.md) (procure pela v
 - [x] **Busca por nome do fichário** (v1.22, `name_initial`, `name_list`): não trava mais e fica em ordem alfabética
 - [x] **Lugar e objetivo gravados no save** em outro idioma: trocados pelos do idioma em uso. O card da tela de carregar
   só muda depois de salvar de novo
+
+- [x] **Letras coladas no menu do campo e nos balões** (v1.35, `font_draw_text`): 1 px entre as letras estreitas. O jogo
+  em japonês não muda
 
 ### Ferramentas
 
@@ -385,6 +382,10 @@ maiúsculas e na ordem. As falas do diálogo seguem a dublagem ("Mão Fantasma")
   星の使徒グラウンド = Campo do Instituto Alien. As outras, pelo nome do time.
 - ～スタジアム = Estádio ～, com o bicho em português como a ilha (Hidra, Lince, Pavão, Condor, Tartaruga). Ｆ = Fronteira;
   Titanic e Ogre ficam.
+- Nos mapas: ～港 = Porto ～, スタジアムへの道 = Caminho do estádio, 市街地 = Cidade, 埠頭 = Cais, 大雪原 = Planície nevada,
+  宿舎前 = Albergue, 店舗通り = Rua das lojas, 噴水通り = Rua da fonte, 空き地前 = Terreno baldio, メインストリート = Rua
+  principal, Ｙ字路前 = Bifurcação em Y, 銅像広場 = Praça da estátua, 駅前広場 = Praça da estação, スクラップ広場 =
+  Ferro-velho, 路地裏 = Becos, 下道 = Rua de baixo, 虎ノ屋 = Restaurante Tora, 星の使徒研究所 = Instituto Alien.
 - ～エリア = Área ～ (italiana, do Brasil…).
 - 河川敷 = Beira do rio, 商店街の空き地 = Terreno do bairro de lojas, シカ公園 = Parque dos Cervos, 樹海 = Floresta do Fuji,
   裏山 = Colina Oculta, ナニワランド = Naniwaland, ナニワ地下修練場 = Subterrâneo de Naniwa, ガルシルド邸 = Mansão Garshield,
@@ -622,7 +623,7 @@ Os menus desenhados (botões, faixas, avisos) são imagens. O formato das ediç�
   normal, selecionado, apagado…
 - **`pic2d`:** um `.SPF_` (índice e dados juntos, LZ10) ou um `.pac_`, com paleta, mapa de tiles 8×8 e tiles. O mapa
   não diz a largura, que o `export` adivinha pelas emendas (`"width"` fixa).
-- **Pacotes com índice em hash** (`.pkh`/`.pkb`, como `common.pkb` e `mbv_c.pkb`): registros de 16 bytes (CRC32 do
+- **Pacotes com índice em hash** (`.pkh`/`.pkb`, como `common.pkb`, `mbv_c.pkb` e `mbd_s.pkb`): registros de 16 bytes (CRC32 do
   nome em minúsculas, offset, tamanho e a primeira palavra da entrada), em ordem de hash, com entradas LZ10 alinhadas
   em 16. Os nomes conhecidos ficam em `HASHED_NAMES` (`tools/ntr/image.py`).
 - **Pacotes PackNum de imagens 2D** (`pic2d/cmd`, `team`, `field`): a chave é o nº da técnica, da tática, do time ou do
@@ -637,6 +638,14 @@ Os menus desenhados (botões, faixas, avisos) são imagens. O formato das ediç�
 | `draw` | põe por cima um PNG pequeno da tradução; o transparente mantém a imagem, e a arte do jogo não vai para o repositório |
 | `keep` | devolve um retângulo como o CyberLife o deixou |
 | `frames` | repete a edição nos quadros de uma textura |
+
+**Quantos tiles cabem** (v1.35): na partida, o jogo põe as imagens de uma tela uma depois da outra na memória de vídeo
+e troca outras no mesmo lugar. Tiles a mais apagam o que vem depois: o custo da tática, a faixa "BLOQUEIO!!".
+
+- Nos pacotes de `PACK_CELLS` e nos `.pac_` sozinhos, cada imagem fica com o nº de tiles do original: o `apply` completa
+  com tiles vazios, **antes do último**, porque o jogo acha o próximo lugar livre pelo maior número do mapa.
+- Num `.SPF_`, a soma dos tiles não pode passar da do original (ou da do CyberLife, se for maior). O `check` e o `build`
+  recusam. Letras retas e fundo repetido gastam menos tiles.
 
 Botões B pequenos (48 px) usam "Sair": "Voltar" não cabe com a sombra. Os letreiros e os nomes nas animações são imagens
 inteiras (`translations/pt-BR/images/`), desenhadas com a Adwaita Sans Black.

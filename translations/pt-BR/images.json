@@ -1,4 +1,1411 @@
 {
+"pic3d/mbd_s.pkb": {
+  "mbd_s533r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Reservas 1", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s627r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Blizzard Bomber", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s004r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Selvagem", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s538r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Reservas 6", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s063r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ex. Infernal Z", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s640r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Cool Guys", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s554r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New N. Imperial", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "05f4d8b1.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Time B", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s591r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "First Raimon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s630r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "God Angels", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s013r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sally's Avenue", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s548r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Time Inazuma B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s524r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "FF Nacional B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s018r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Novo Japão", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s543r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ura Raimon B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s657r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Head Protects", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s586r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Real Alien", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s516r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Patricinhas A", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s602r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Mountains", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s021r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Drag. de Fogo", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s665r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Nova Raimon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s609r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. Grupo A", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s571r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. Europa", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s036r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Hakuren", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s501r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Time Kanon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s566r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Seleção Mundial", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s051r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Time K", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s579r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Japão Oeste", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s601r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Fires", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s515r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Alien B", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s572r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sel. Sul-Am.", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s029r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ogre", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s666r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ogre", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s045r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Young Inazuma", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s059r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Red Matador", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s502r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Alien A", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s035r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "SP Fixers", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s052r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Império", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s509r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Old Kidokawa", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s565r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Zeus", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s007r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Seng. Igajima", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s624r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Anjos Caídos 2", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s648r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Champ 2010", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s530r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sobrenat. Kai", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s557r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Genesis", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s643r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Clearago", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s060r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Brocken Bogue", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s599r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Windies", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s592r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Champion", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s527r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ura Raimon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s010r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Zeus", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s633r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Fire Boys", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s654r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Raimon R", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s540r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Maskman B", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s638r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Oiroke Bombers", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s585r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sentai Fajuto", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s518r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inazuma '09", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s043r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Robôs Guarda", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s660r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Onze Trapac.", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s574r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Zodiacs", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s513r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Kageyama AS", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s048r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Diamond Dust", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s607r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "El Machos", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s488r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ura Zeus", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s038r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Novo Imperial", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s563r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Senbayama", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s054r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Orfeu", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s610r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. Grupo B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s033r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Genesis", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s568r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Seleção da Ásia", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s504r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. Nac. A", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s645r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Demon Faces", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s629r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Gaia", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s551r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Manyuuji", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s536r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Reservas 4", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s015l.pac_": [
+    {"erase": [2, 0, 48, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [2, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 7], "under": "pic3d/mbd_s.pkb:mbd_s001l.pac_"},
+    {"erase": [0, 46, 80, 6], "fill": 0},
+    {"erase": [35, 46, 31, 1], "fill": 15},
+    {"erase": [41, 47, 25, 1], "fill": 15},
+    {"erase": [46, 48, 21, 1], "fill": 15},
+    {"erase": [51, 49, 17, 1], "fill": 15},
+    {"erase": [56, 50, 13, 1], "fill": 15},
+    {"erase": [61, 51, 9, 1], "fill": 15},
+    {"text": "Super Onze", "box": [0, 47, 80, 12], "colour": 7, "outline": 1, "bold": 1}
+  ],
+  "mbd_s622r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inazuma Legend", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s594r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Cute Stars", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s546r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Patricinhas B", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s652r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Elements", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s635r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Bad Boys", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s016r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Convocados A", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s521r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Quatro Olhos A", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s659r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Monsters", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s583r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Piston Berries", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s588r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Beisebol Orig.", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s552r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Yokato", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s009r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Kidokawa", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s646r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Space Boys", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s559r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Mikage", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s002r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Imperial", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s621r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "OTAKU", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s016l.pac_": [
+    {"erase": [2, 0, 48, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [2, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 7], "under": "pic3d/mbd_s.pkb:mbd_s001l.pac_"},
+    {"erase": [0, 46, 80, 6], "fill": 0},
+    {"erase": [35, 46, 31, 1], "fill": 15},
+    {"erase": [41, 47, 25, 1], "fill": 15},
+    {"erase": [46, 48, 21, 1], "fill": 15},
+    {"erase": [51, 49, 17, 1], "fill": 15},
+    {"erase": [56, 50, 13, 1], "fill": 15},
+    {"erase": [61, 51, 9, 1], "fill": 15},
+    {"text": "Convocados A", "box": [0, 49, 80, 9], "colour": 7, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s535r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Reservas 3", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s597r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Zetsu Yoroshiku", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s651r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Tiny Girl", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s529r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Super Meito", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s545r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Quatro Olhos B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s001l.pac_": [
+    {"erase": [2, 0, 48, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [2, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 7], "under": "pic3d/mbd_s.pkb:mbd_s015l.pac_"},
+    {"erase": [0, 46, 80, 6], "fill": 0},
+    {"erase": [35, 46, 31, 1], "fill": 15},
+    {"erase": [41, 47, 25, 1], "fill": 15},
+    {"erase": [46, 48, 21, 1], "fill": 15},
+    {"erase": [51, 49, 17, 1], "fill": 15},
+    {"erase": [56, 50, 13, 1], "fill": 15},
+    {"erase": [61, 51, 9, 1], "fill": 15},
+    {"text": "Raimon", "box": [0, 47, 80, 12], "colour": 7, "outline": 1, "bold": 1}
+  ],
+  "mbd_s522r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Intercâmbio", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s636r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Celebrities", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s580r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Japão Leste", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "6cc5fba8.pac_": [
+    {"erase": [2, 0, 48, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [2, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 12], "ink": [1, 7, 10], "under": "pic3d/mbd_s.pkb:mbd_s001l.pac_"},
+    {"erase": [0, 52, 80, 8], "ink": [1, 10]},
+    {"erase": [0, 46, 80, 6], "fill": 0},
+    {"erase": [35, 46, 31, 1], "fill": 15},
+    {"erase": [41, 47, 25, 1], "fill": 15},
+    {"erase": [46, 48, 21, 1], "fill": 15},
+    {"erase": [51, 49, 17, 1], "fill": 15},
+    {"erase": [56, 50, 13, 1], "fill": 15},
+    {"erase": [61, 51, 9, 1], "fill": 15},
+    {"text": "Time A", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s577r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Shin Pirates", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s054l.pac_": [
+    {"erase": [2, 0, 48, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [2, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 7], "under": "pic3d/mbd_s.pkb:mbd_s001l.pac_"},
+    {"erase": [0, 46, 80, 6], "fill": 0},
+    {"erase": [35, 46, 31, 1], "fill": 15},
+    {"erase": [41, 47, 25, 1], "fill": 15},
+    {"erase": [46, 48, 21, 1], "fill": 15},
+    {"erase": [51, 49, 17, 1], "fill": 15},
+    {"erase": [56, 50, 13, 1], "fill": 15},
+    {"erase": [61, 51, 9, 1], "fill": 15},
+    {"text": "Orfeu", "box": [0, 47, 80, 12], "colour": 7, "outline": 1, "bold": 1}
+  ],
+  "mbd_s663r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Real Inazuma", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s040r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Oumihara", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s027r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Leões Deserto", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s604r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Mids", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s510r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "FF Regional A", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s057r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Peq. Gigantes", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s560r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Meito", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s507r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Cara e Coroa", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s613r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Another Chaos", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "8360aa1f.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 12], "ink": [1, 7, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"erase": [0, 52, 80, 8], "ink": [1, 7]},
+    {"text": "Time B", "box": [0, 47, 80, 12], "colour": 7, "outline": 1, "bold": 1}
+  ],
+  "mbd_s028r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Anjos Caídos", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s573r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. A. Sul", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s667r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Fantasies", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s044r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Forest Team", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s023r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "C. Subterrâneo", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s578r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Super Animals", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s600r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Woods", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s514r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Time Masato", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s508r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Little Team", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s053r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Unicorn", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s564r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Kidokawa", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s503r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Adult Team", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s058r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Rose Griffon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s034r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Epsilon Kai", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s593r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Under 12", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s598r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ninja", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s556r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Epsilon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s642r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Skill Stars", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s061r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Great Horn", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s006r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Shuuyou Meito", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s625r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Another Colors", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s649r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "M.O.E", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s531r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "S. Osaka CCC", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s584r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Card", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s655r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Specials", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s541r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Tipos Suspeitos", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s639r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ikemen Sparks", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s526r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inazuma A", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s011r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inazuma KFC", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s632r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Dummy Emperors", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s590r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Fudou Heads", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s062r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Mens. do Céu", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s539r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Maskman", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s641r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Skinheads", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s555r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Gemini", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s532r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inaz. KFC Kai", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s626r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Fire Spark", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s005r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Mikage Sennou", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s587r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Doppels", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s542r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Suspeitos B", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s019r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Grandes Ondas", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s656r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Penguin", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s631r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Relations", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s549r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "SP Kai", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s012r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Kasamino", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s047r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Prominence", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s664r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Shin C. Mundial", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s608r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inazuma '10", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s570r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sel. Europa", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s517r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. Nac. B", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s603r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Forwards", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s020r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1}
+  ],
+  "mbd_s567r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. Mundial", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s050r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Cav. da Rainha", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s614r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Novo Japão Kai", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s037r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Manyuuji", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s500r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Neo Imperial", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s596r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Kick. da China", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s003r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sobrenatural", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s558r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Selvagem", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s620r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Hurricanes", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s017l.pac_": [
+    {"erase": [2, 0, 48, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [2, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 7], "under": "pic3d/mbd_s.pkb:mbd_s001l.pac_"},
+    {"erase": [0, 46, 80, 6], "fill": 0},
+    {"erase": [35, 46, 31, 1], "fill": 15},
+    {"erase": [41, 47, 25, 1], "fill": 15},
+    {"erase": [46, 48, 21, 1], "fill": 15},
+    {"erase": [51, 49, 17, 1], "fill": 15},
+    {"erase": [56, 50, 13, 1], "fill": 15},
+    {"erase": [61, 51, 9, 1], "fill": 15},
+    {"text": "Convocados B", "box": [0, 49, 80, 9], "colour": 7, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s534r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Reservas 2", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s008r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Senbayama", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s553r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Oumihara", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s647r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Keeper Stars", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s581r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Takabees", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s523r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "FF Regional B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s014r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Ex-Raimon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s637r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Big", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s650r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Surprise", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s528r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Card", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s544r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Japão Juvenil B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s026r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sel. Feminina", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s605r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Defense", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s511r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "FF Nacional A", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s576r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "12 Reis Celest.", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s662r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Brancos Kido", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s041r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Dark Emperors", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s031r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Gemini Storm", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s612r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. Américas", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s056r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Time Garshield", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s561r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Imperial", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s049r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Chaos", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s512r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Deuses e Univ.", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s606r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Keepers", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s042r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Osaka Gals", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s519r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Japão Juvenil A", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s661r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Vermelhos Endo", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s575r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Speed Star", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "ea518906.pac_": [
+    {"erase": [2, 0, 48, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [2, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 7], "under": "pic3d/mbd_s.pkb:mbd_s001l.pac_"},
+    {"erase": [0, 46, 80, 6], "fill": 0},
+    {"erase": [35, 46, 31, 1], "fill": 15},
+    {"erase": [41, 47, 25, 1], "fill": 15},
+    {"erase": [46, 48, 21, 1], "fill": 15},
+    {"erase": [51, 49, 17, 1], "fill": 15},
+    {"erase": [56, 50, 13, 1], "fill": 15},
+    {"erase": [61, 51, 9, 1], "fill": 15},
+    {"text": "Time A", "box": [0, 47, 80, 12], "colour": 7, "outline": 1, "bold": 1}
+  ],
+  "mbd_s611r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Sel. África", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s569r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Comb. da Ásia", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s032r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Epsilon", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s505r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inazuma '08", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s562r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Igajima", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s039r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Yokato", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s055r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "O Reino", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s595r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "The Bros", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s537r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Reservas 5", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s623r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Last Inazuma", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s644r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Level-Go", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s628r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Chaos Angels", "box": [0, 47, 80, 12], "colour": 10, "outline": 1}
+  ],
+  "mbd_s550r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "New Hakuren", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s589r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Inazuma Towns", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s582r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Os Palhaços", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s634r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Water Boys", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s017r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Convocados B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s520r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Cara e Coroa B", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ],
+  "mbd_s658r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Masquerade", "box": [0, 47, 80, 12], "colour": 10, "outline": 1, "bold": 1}
+  ],
+  "mbd_s653r.pac_": [
+    {"erase": [34, 0, 46, 14], "ink": [1, 2, 11, 12, 13]},
+    {"text": "Técnica", "box": [35, 1, 44, 12], "colour": [11, 11, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13], "outline": 1, "bold": 1},
+    {"erase": [0, 40, 80, 20], "ink": [1, 10], "under": "pic3d/mbd_s.pkb:mbd_s020r.pac_"},
+    {"text": "Second Raimon", "box": [0, 49, 80, 9], "colour": 10, "outline": 1, "font": "FONT8"}
+  ]
+},
 "pic3d/option": {
   "OPDN_B00.PAC_": [
     {"frames": [0], "erase": [18, 4, 27, 14], "ink": [15, 3]},
@@ -97,6 +1504,10 @@
   ]
 },
 "pic2d/menu/MMSlot.SPF_": {
+  "SFDN_I01.PAC": [
+    {"erase": [0, 0, 32, 16], "fill": 0},
+    {"text": "Mestre", "box": [0, 2, 32, 12], "colour": 15}
+  ],
   "SFDN_B02.PAC": [
     {"erase": [70, 9, 150, 15], "from": 200},
     {"text": "Extras", "box": [40, 10, 144, 12], "colour": 15, "shadow": 3}
@@ -120,12 +1531,12 @@
   "ATDN_BG00.PAC": [
     {"erase": [26, 7, 176, 12], "ink": [15, 13]},
     {"erase": [8, 19, 192, 37], "ink": [15, 13]},
-    {"text": "Os dados salvos do slot\nestão corrompidos. Comece\ncom \"Novo Jogo\".", "box": [8, 6, 192, 50], "line": 16, "colour": 15}
+    {"text": "Os dados salvos do slot\nestão corrompidos. Comece\ncom \"Novo Jogo\".", "box": [8, 5, 192, 50], "line": 16, "colour": 15}
   ],
   "ATDN_BG01.PAC": [
     {"erase": [26, 7, 176, 12], "ink": [15, 13]},
     {"erase": [8, 19, 192, 37], "ink": [15, 13]},
-    {"text": "Os dados salvos do slot\nestão corrompidos. Os dados\nrecuperados podem ser antigos.", "box": [8, 6, 192, 50], "line": 16, "colour": 15}
+    {"text": "Os dados salvos do slot\nestão corrompidos. Os dados\nrecuperados podem ser antigos.", "box": [8, 5, 192, 50], "line": 16, "colour": 15}
   ],
   "SFDN_B04.PAC": [
     {"erase": [8, 6, 32, 12], "ink": [4, 15]},
@@ -1374,18 +2785,18 @@
     {"text": "O rival está traçando jogadas", "box": [2, 77, 172, 14], "colour": 15, "outline": 10}
   ],
   "GMDN_U00.PAC": [
-    {"erase": [0, 4, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Intervalo", "box": [2, 2, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 36, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Fim do tempo normal", "box": [2, 34, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 68, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Prorrogação: intervalo", "box": [2, 66, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 100, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Fim da prorrogação", "box": [2, 98, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 132, 256, 24], "ink": [2, 7, 8]},
-    {"text": "Fim de jogo", "box": [2, 130, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 2, "scale": 2, "bold": 1},
     {"erase": [0, 164, 256, 24], "ink": [7, 8, 9]},
-    {"text": "Pênaltis", "box": [2, 162, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 9, "scale": 2, "bold": 1}
+    {"erase": [0, 4, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 36, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 68, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 100, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 132, 256, 24], "ink": [2, 7, 8]},
+    {"text": "Intervalo", "box": [3, 2, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Fim do tempo normal", "box": [2, 34, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Prorrogação: intervalo", "box": [4, 66, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Fim da prorrogação", "box": [2, 98, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Fim de jogo", "box": [3, 130, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 2, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Pênaltis", "box": [3, 162, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"}
   ],
   "MBD_C02.PAC": {"width": 22, "edits": [
     {"erase": [0, 0, 176, 16], "from": 0},
@@ -1593,18 +3004,18 @@
     {"text": "O rival está traçando jogadas", "box": [2, 77, 172, 14], "colour": 15, "outline": 10}
   ],
   "GMDN_U00.PAC": [
-    {"erase": [0, 4, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Intervalo", "box": [2, 2, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 36, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Fim do tempo normal", "box": [2, 34, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 68, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Prorrogação: intervalo", "box": [2, 66, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 100, 256, 24], "ink": [1, 14, 9]},
-    {"text": "Fim da prorrogação", "box": [2, 98, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": 2, "bold": 1},
-    {"erase": [0, 132, 256, 24], "ink": [2, 7, 8]},
-    {"text": "Fim de jogo", "box": [2, 130, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 2, "scale": 2, "bold": 1},
     {"erase": [0, 164, 256, 24], "ink": [7, 8, 9]},
-    {"text": "Pênaltis", "box": [2, 162, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 9, "scale": 2, "bold": 1}
+    {"erase": [0, 4, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 36, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 68, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 100, 256, 24], "rows": [164, 187]},
+    {"erase": [0, 132, 256, 24], "ink": [2, 7, 8]},
+    {"text": "Intervalo", "box": [3, 2, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Fim do tempo normal", "box": [2, 34, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Prorrogação: intervalo", "box": [4, 66, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Fim da prorrogação", "box": [2, 98, 252, 26], "colour": [1, 1, 1, 1, 1, 1, 1, 14], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Fim de jogo", "box": [3, 130, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 2, "scale": [1, 2], "bold": 1, "font": "FONT12"},
+    {"text": "Pênaltis", "box": [3, 162, 252, 26], "colour": [8, 8, 8, 8, 8, 8, 8, 7], "outline": 9, "scale": [1, 2], "bold": 1, "font": "FONT12"}
   ],
   "MBD_C17.PAC": {"width": 22, "edits": [
     {"erase": [0, 0, 176, 16], "from": 0},
@@ -2186,8 +3597,8 @@
 "pic2d/menu/SMBlog2.SPF_": {
   "BLUP_BG01.PAC": [
     {"erase": [159, 136, 35, 7], "ink": [12]},
-    {"erase": [145, 136, 14, 7], "from": 170},
-    {"text": "Comentários", "box": [145, 135, 49, 8], "colour": 12, "font": "FONT8"}
+    {"erase": [152, 136, 7, 7], "from": 170},
+    {"text": "Comentário", "box": [152, 136, 43, 8], "colour": 12, "font": "FONT8"}
   ]
 },
 "pic3d/binder": {
@@ -2803,7 +4214,7 @@
 "pic2d/MPSActSPow.SPF_": {
   "MBD_C16.PAC": {"width": 22, "edits": [
     {"erase": [0, 0, 176, 16], "from": 0},
-    {"text": "Escolha a força do chute!", "box": [0, 1, 176, 14], "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7], "outline": 1, "bold": 1}
+    {"text": "Escolha a força do chute!", "box": [2, 1, 168, 14], "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7], "outline": 1, "bold": 1}
   ]}
 },
 "pic2d/MPSClrM.SPF_": {
@@ -2887,16 +4298,16 @@
   "RST_UP_T01.PAC": [
     {"erase": [20, 2, 104, 24], "ink": [11, 12, 13, 14, 15]},
     {"erase": [20, 11, 104, 5], "from": 0},
-    {"text": "Intervalo", "box": [2, 1, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": 2, "bold": 1},
+    {"text": "Intervalo", "box": [2, 2, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": 2, "bold": 1},
     {"erase": [0, 34, 144, 24], "ink": [11, 12, 13, 14, 15]},
-    {"text": "Fim do tempo normal", "box": [2, 33, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": [1, 2], "bold": 1},
+    {"text": "Fim do tempo normal", "box": [2, 34, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": [1, 2], "bold": 1},
     {"erase": [0, 66, 144, 24], "ink": [11, 12, 13, 14, 15]},
-    {"text": "Prorrogação: intervalo", "box": [2, 65, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": [1, 2], "bold": 1},
+    {"text": "Prorrogação: intervalo", "box": [2, 66, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": [1, 2], "bold": 1},
     {"erase": [0, 98, 144, 24], "ink": [11, 12, 13, 14, 15]},
-    {"text": "Fim da prorrogação", "box": [2, 97, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": [1, 2], "bold": 1},
+    {"text": "Fim da prorrogação", "box": [2, 98, 140, 24], "colour": [15, 15, 15, 15, 15, 15, 15, 14], "outline": [1, 11], "scale": [1, 2], "bold": 1},
     {"erase": [20, 130, 104, 24], "ink": [11, 12, 13, 14, 15]},
     {"erase": [20, 139, 104, 5], "from": 0},
-    {"text": "Fim de jogo", "box": [2, 129, 140, 24], "colour": [13, 13, 13, 13, 13, 13, 13, 12], "outline": [1, 11], "scale": 2, "bold": 1}
+    {"text": "Fim de jogo", "box": [2, 130, 140, 24], "colour": [13, 13, 13, 13, 13, 13, 13, 12], "outline": [1, 11], "scale": 2, "bold": 1}
   ]
 },
 "pic2d/SPSAct.SPF_": {
@@ -2922,9 +4333,9 @@
 "pic2d/SPSEnc.SPF_": {
   "MBU_Z05.PAC": {"width": 6, "edits": [
     {"erase": [2, 2, 44, 11], "ink": [9]},
-    {"text": "Dupla", "box": [2, 3, 44, 9], "colour": 9, "font": "FONT8", "bold": 1},
+    {"text": "Dupla", "box": [2, 2, 44, 11], "colour": 9, "bold": 1},
     {"erase": [2, 18, 44, 11], "ink": [14]},
-    {"text": "Tripla", "box": [2, 19, 44, 9], "colour": 14, "font": "FONT8", "bold": 1}
+    {"text": "Tripla", "box": [2, 18, 44, 11], "colour": 14, "bold": 1}
   ]},
   "MBU_N05.PAC": {"width": 6, "edits": [
     {"erase": [16, 0, 16, 8], "from": 0},
@@ -2976,6 +4387,121 @@
   ]
 },
 "pic3d/menu_tournament": {
+  "TMD_B02.PAC_": [
+    {"erase": [17, 3, 28, 11], "ink": [10, 15]},
+    {"text": "Parar", "box": [17, 4, 28, 9], "colour": 15, "outline": 10, "font": "FONT8"},
+    {"erase": [17, 19, 28, 9], "ink": [7, 15]},
+    {"erase": [17, 28, 28, 2], "ink": [15]},
+    {"text": "Parar", "box": [17, 21, 28, 9], "colour": 15, "outline": 7, "font": "FONT8"},
+    {"erase": [17, 34, 28, 11], "ink": [9, 13]},
+    {"text": "Parar", "box": [17, 36, 28, 9], "colour": 13, "outline": 9, "font": "FONT8"},
+    {"erase": [17, 51, 28, 11], "ink": [10, 15]},
+    {"text": "Sair", "box": [17, 50, 28, 12], "colour": 15, "outline": 10},
+    {"erase": [17, 67, 28, 9], "ink": [7, 15]},
+    {"erase": [17, 76, 28, 2], "ink": [15]},
+    {"text": "Sair", "box": [17, 67, 28, 12], "colour": 15, "outline": 7},
+    {"erase": [17, 82, 28, 11], "ink": [9, 13]},
+    {"text": "Sair", "box": [17, 82, 28, 12], "colour": 13, "outline": 9}
+  ],
+  "TMD_B03.PAC_": [
+    {"erase": [19, 3, 48, 11], "ink": [10, 15]},
+    {"text": "Jogar", "box": [19, 2, 49, 12], "colour": 15, "outline": 10},
+    {"erase": [19, 19, 48, 9], "ink": [7, 15]},
+    {"erase": [19, 28, 48, 2], "ink": [15]},
+    {"text": "Jogar", "box": [19, 19, 49, 12], "colour": 15, "outline": 7},
+    {"erase": [19, 34, 48, 11], "ink": [9, 13]},
+    {"text": "Jogar", "box": [19, 34, 49, 12], "colour": 13, "outline": 9}
+  ],
+  "TMD_B04.PAC_": [
+    {"erase": [18, 5, 49, 13], "ink": [6, 15]},
+    {"text": "Jogar", "box": [19, 6, 48, 12], "colour": 15, "outline": 6},
+    {"erase": [18, 30, 49, 8], "ink": [13, 15]},
+    {"erase": [18, 38, 49, 5], "ink": [15]},
+    {"text": "Jogar", "box": [19, 31, 48, 12], "colour": 15, "outline": 13}
+  ],
+  "TMD_B05.PAC_": [
+    {"erase": [18, 5, 49, 13], "ink": [6, 15]},
+    {"text": "Parar", "box": [19, 6, 48, 12], "colour": 15, "outline": 6},
+    {"erase": [18, 30, 49, 8], "ink": [13, 15]},
+    {"erase": [18, 38, 49, 5], "ink": [15]},
+    {"text": "Parar", "box": [19, 31, 48, 12], "colour": 15, "outline": 13}
+  ],
+  "TMD_B11.PAC_": [
+    {"erase": [34, 12, 119, 24], "from": 153},
+    {"text": "Novo torneio", "box": [34, 17, 119, 12], "colour": 15, "shadow": 9},
+    {"erase": [34, 60, 119, 24], "from": 153},
+    {"text": "Novo torneio", "box": [34, 65, 119, 12], "colour": 15, "shadow": 9},
+    {"erase": [34, 108, 119, 24], "from": 153},
+    {"text": "Novo torneio", "box": [34, 113, 119, 12], "colour": 15, "shadow": 12},
+    {"erase": [34, 156, 119, 24], "from": 153},
+    {"text": "Torneio atual", "box": [34, 161, 119, 12], "colour": 15, "shadow": 9},
+    {"erase": [34, 204, 119, 24], "from": 153},
+    {"text": "Torneio atual", "box": [34, 209, 119, 12], "colour": 15, "shadow": 9},
+    {"erase": [34, 252, 119, 24], "from": 153},
+    {"text": "Torneio atual", "box": [34, 257, 119, 12], "colour": 15, "shadow": 12}
+  ],
+  "TMD_I03.PAC_": [
+    {"erase": [0, 0, 32, 16], "fill": 0},
+    {"text": "Nada", "box": [0, 1, 30, 12], "colour": 14}
+  ],
+  "TMD_I04.PAC_": [
+    {"erase": [0, 0, 88, 32], "fill": 0},
+    {"text": "Campeão!!", "box": [0, 3, 88, 26], "colour": [14, 14, 14, 14, 14, 14, 14, 13], "outline": 1, "scale": [1, 2], "bold": 1, "gap": 3}
+  ],
+  "TMD_W07.PAC_": [
+    {"erase": [69, 3, 118, 26], "ink": [1, 13, 14]},
+    {"text": "Campeão!!", "box": [40, 3, 176, 26], "colour": [14, 14, 14, 14, 14, 14, 14, 13], "outline": 1, "scale": 2, "bold": 1}
+  ],
+  "TMD_W00.PAC_": [
+    {"erase": [34, 53, 50, 14], "ink": [7, 4]},
+    {"text": "Jogar", "box": [34, 54, 49, 12], "colour": 4, "outline": 7},
+    {"erase": [159, 53, 37, 14], "ink": [7, 4]},
+    {"text": "Parar", "box": [154, 54, 49, 12], "colour": 4, "outline": 7}
+  ],
+  "TMD_W01.PAC_": [
+    {"erase": [48, 54, 32, 12], "ink": [7, 15]},
+    {"text": "Sim", "box": [43, 54, 42, 12], "colour": 15, "outline": 7},
+    {"erase": [144, 54, 32, 12], "ink": [7, 15]},
+    {"text": "Não", "box": [139, 54, 42, 12], "colour": 15, "outline": 7}
+  ],
+  "TMD_W09.PAC_": [
+    {"erase": [56, 54, 32, 12], "ink": [2, 14]},
+    {"text": "Sim", "box": [51, 54, 42, 12], "colour": 14, "outline": 2},
+    {"erase": [152, 54, 32, 12], "ink": [2, 14]},
+    {"text": "Não", "box": [147, 54, 42, 12], "colour": 14, "outline": 2},
+    {"erase": [30, 18, 180, 20], "fill": 4},
+    {"text": "Jogar este torneio?", "box": [16, 22, 208, 12], "colour": 15}
+  ],
+  "TMD_W10.PAC_": [
+    {"erase": [56, 54, 32, 12], "ink": [2, 14]},
+    {"text": "Sim", "box": [51, 54, 42, 12], "colour": 14, "outline": 2},
+    {"erase": [152, 54, 32, 12], "ink": [2, 14]},
+    {"text": "Não", "box": [147, 54, 42, 12], "colour": 14, "outline": 2},
+    {"erase": [34, 14, 176, 25], "fill": 4},
+    {"text": "Começar o Passing?", "box": [16, 20, 208, 12], "colour": 15}
+  ],
+  "TMD_W11.PAC_": [
+    {"erase": [48, 62, 32, 12], "ink": [2, 14]},
+    {"text": "Sim", "box": [43, 62, 42, 12], "colour": 14, "outline": 2},
+    {"erase": [144, 62, 32, 12], "ink": [2, 14]},
+    {"text": "Não", "box": [139, 62, 42, 12], "colour": 14, "outline": 2}
+  ],
+  "TMD_W04.PAC_": [
+    {"erase": [5, 3, 83, 8], "ink": [15]},
+    {"text": "Itens ganhos", "box": [6, 2, 110, 12], "colour": 15, "align": "left"}
+  ],
+  "TMD_W05.PAC_": [
+    {"erase": [18, 1, 236, 12], "ink": [15]},
+    {"text": "Escolha o slot para salvar.", "box": [19, 1, 233, 12], "colour": 15}
+  ],
+  "TMD_W06.PAC_": [
+    {"erase": [18, 1, 236, 12], "ink": [15]},
+    {"text": "Escolha o torneio para participar.", "box": [19, 1, 233, 12], "colour": 15}
+  ],
+  "TMD_W08.PAC_": [
+    {"erase": [18, 1, 236, 12], "ink": [15]},
+    {"text": "Escolha o torneio para levar.", "box": [19, 1, 233, 12], "colour": 15}
+  ],
   "TMD_B00.PAC_": [
     {"erase": [19, 5, 23, 13], "ink": [10, 15]},
     {"text": "Sair", "box": [19, 5, 26, 12], "colour": 15, "outline": 10},
@@ -3123,6 +4649,18 @@
   ]
 },
 "pic3d/pkprepare": {
+  "PKDN_W00.PAC_": [
+    {"erase": [17, 4, 64, 15], "from": 16},
+    {"text": "Pênaltis", "box": [12, 5, 72, 14], "colour": 15, "shadow": 12, "bold": 1}
+  ],
+  "WC_MSG.PAC_": [
+    {"erase": [4, 6, 156, 37], "fill": 1},
+    {"text": "Erro de conexão\nA conexão caiu.", "box": [2, 3, 172, 40], "colour": 15, "line": 20},
+    {"erase": [4, 53, 168, 15], "fill": 1},
+    {"text": "Aguardando o rival", "box": [2, 53, 172, 14], "colour": 15},
+    {"erase": [4, 77, 168, 15], "fill": 12},
+    {"text": "O rival está traçando jogadas", "box": [2, 77, 172, 14], "colour": 15}
+  ],
   "PKDN_B00.PAC_": [
     {"erase": [19, 6, 24, 12], "ink": [3, 15]},
     {"text": "OK", "box": [19, 6, 26, 12], "colour": 15, "outline": 3},
@@ -3132,6 +4670,85 @@
   ]
 },
 "pic3d/practice_rule": {
+  "PRRD_B02.PAC_": [
+    {"erase": [11, 4, 187, 15], "from": 10},
+    {"text": "Começar com o time de rede 1", "box": [8, 5, 192, 12], "colour": 15, "outline": 6},
+    {"erase": [11, 28, 187, 15], "from": 10},
+    {"text": "Começar com o time de rede 1", "box": [8, 30, 192, 12], "colour": 15, "outline": 7},
+    {"erase": [11, 52, 187, 15], "from": 10},
+    {"text": "Começar com o time de rede 2", "box": [8, 53, 192, 12], "colour": 15, "outline": 6},
+    {"erase": [11, 76, 187, 15], "from": 10},
+    {"text": "Começar com o time de rede 2", "box": [8, 78, 192, 12], "colour": 15, "outline": 7},
+    {"erase": [11, 100, 187, 15], "from": 10},
+    {"text": "Começar com o time de rede 3", "box": [8, 101, 192, 12], "colour": 15, "outline": 6},
+    {"erase": [11, 124, 187, 15], "from": 10},
+    {"text": "Começar com o time de rede 3", "box": [8, 126, 192, 12], "colour": 15, "outline": 7}
+  ],
+  "PRRD_C01.PAC_": [
+    {"erase": [25, 3, 187, 16], "from": 24},
+    {"text": "Jogar com o time da história", "box": [25, 6, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 27, 187, 16], "from": 24},
+    {"text": "Jogar com o time da história", "box": [25, 30, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 51, 187, 16], "from": 24},
+    {"text": "Jogar com o time da história", "box": [25, 55, 187, 12], "colour": 15, "outline": 9},
+    {"erase": [25, 75, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 1", "box": [25, 78, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 99, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 1", "box": [25, 102, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 123, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 1", "box": [25, 127, 187, 12], "colour": 15, "outline": 9},
+    {"erase": [25, 147, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 2", "box": [25, 150, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 171, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 2", "box": [25, 174, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 195, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 2", "box": [25, 199, 187, 12], "colour": 15, "outline": 9}
+  ],
+  "PRRD_C03.PAC_": [
+    {"erase": [25, 3, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 3", "box": [25, 6, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 27, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 3", "box": [25, 30, 187, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 51, 187, 16], "from": 24},
+    {"text": "Jogar com o time de rede 3", "box": [25, 55, 187, 12], "colour": 15, "outline": 9},
+    {"erase": [25, 75, 164, 18], "from": 24},
+    {"text": "Jogar em equipe com amigos", "box": [25, 78, 164, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 99, 164, 18], "from": 24},
+    {"text": "Jogar em equipe com amigos", "box": [25, 102, 164, 12], "colour": 15, "outline": 6},
+    {"erase": [25, 123, 164, 19], "from": 24},
+    {"text": "Jogar em equipe com amigos", "box": [25, 127, 164, 12], "colour": 15, "outline": 9}
+  ],
+  "PRRD_BG02.PAC_": [
+    {"erase": [10, 3, 70, 12], "ink": [15, 9]},
+    {"text": "Jogar sozinho", "box": [11, 2, 120, 12], "colour": 15, "align": "left"},
+    {"erase": [10, 115, 70, 10], "ink": [15, 9]},
+    {"text": "Jogar com os amigos", "box": [11, 114, 120, 12], "colour": 15, "align": "left"},
+    {"erase": [56, 127, 156, 9], "fill": 5},
+    {"text": "Aqui, a conexão é só com o Ogre", "box": [56, 128, 154, 8], "colour": 15, "font": "FONT8"},
+    {"erase": [16, 163, 116, 23], "fill": 14},
+    {"text": "* Conta para as vitórias e o rank.", "box": [18, 166, 220, 12], "colour": 9, "align": "left"}
+  ],
+  "PRRD_M00.PAC_": [
+    {"erase": [44, 3, 188, 28], "fill": 8},
+    {"text": "Só dá para conectar com o", "box": [61, 4, 139, 12], "colour": 15},
+    {"text": "Ogre", "box": [200, 4, 27, 12], "colour": 15, "outline": 11},
+    {"text": "Não conecta com o", "box": [42, 17, 100, 12], "colour": 15},
+    {"text": "Spark", "box": [142, 17, 31, 12], "colour": 15, "outline": 10},
+    {"text": "nem o", "box": [173, 17, 33, 12], "colour": 15},
+    {"text": "Bomber", "box": [206, 17, 40, 12], "colour": 15, "outline": 12}
+  ],
+  "PRRD_W04.PAC_": [
+    {"erase": [40, 4, 144, 20], "fill": 3},
+    {"text": "Começar a partida?", "box": [10, 8, 204, 12], "colour": 15},
+    {"erase": [18, 37, 188, 14], "from": 16},
+    {"text": "Começar com o time de rede 1", "box": [14, 37, 196, 12], "colour": 13, "outline": 2},
+    {"erase": [18, 61, 188, 14], "from": 16},
+    {"text": "Começar com o time de rede 2", "box": [14, 61, 196, 12], "colour": 13, "outline": 2},
+    {"erase": [18, 85, 188, 14], "from": 16},
+    {"text": "Começar com o time de rede 3", "box": [14, 85, 196, 12], "colour": 13, "outline": 2},
+    {"erase": [96, 110, 32, 12], "ink": [2, 13]},
+    {"text": "Não", "box": [91, 110, 42, 12], "colour": 13, "outline": 2}
+  ],
   "PRRD_C00.PAC_": [
     {"erase": [19, 53, 23, 13], "ink": [3, 15]},
     {"text": "Sair", "box": [19, 53, 26, 12], "colour": 15, "outline": 3},
@@ -3202,6 +4819,12 @@
   ]
 },
 "pic3d/emblem_c": {
+  "EMDN_W00.PAC_": [
+    {"erase": [40, 150, 32, 12], "ink": [1, 13]},
+    {"text": "Sim", "box": [35, 150, 42, 12], "colour": 13, "outline": 1},
+    {"erase": [136, 150, 32, 12], "ink": [1, 13]},
+    {"text": "Não", "box": [131, 150, 42, 12], "colour": 13, "outline": 1}
+  ],
   "EMDN_B02.PAC_": [
     {"erase": [8, 6, 32, 12], "ink": [10, 15]},
     {"text": "Sim", "box": [3, 6, 42, 12], "colour": 15, "outline": 10},
@@ -3216,6 +4839,110 @@
   ]
 },
 "pic3d/formation2": {
+  "MSDN_B07.PAC_": [
+    {"erase": [24, 5, 59, 10], "ink": [2, 11]},
+    {"text": "Formação", "box": [8, 4, 92, 12], "colour": 2}
+  ],
+  "MSDN_BG0.PAC_": [
+    {"erase": [190, 38, 34, 8], "ink": [10, 15]},
+    {"text": "Reservas", "box": [176, 36, 60, 12], "colour": 15, "shadow": 10},
+    {"erase": [176, 133, 59, 10], "ink": [2, 11]},
+    {"text": "Formação", "box": [160, 132, 92, 12], "colour": 2}
+  ],
+  "MSDN_BG1.PAC_": [
+    {"erase": [176, 133, 59, 10], "ink": [2, 11]},
+    {"text": "Formação", "box": [160, 132, 92, 12], "colour": 2}
+  ],
+  "MSDN_I06.PAC_": [
+    {"erase": [3, 4, 9, 9], "fill": 14},
+    {"erase": [12, 4, 8, 9], "fill": 12},
+    {"text": "A", "box": [4, 4, 7, 8], "colour": 15, "font": "FONT8"},
+    {"text": "D", "box": [13, 4, 7, 8], "colour": 15, "font": "FONT8"},
+    {"erase": [3, 20, 17, 9], "fill": 14},
+    {"text": "ATA", "box": [2, 20, 20, 8], "colour": 15, "font": "FONT8"},
+    {"erase": [3, 36, 17, 9], "fill": 12},
+    {"text": "DEF", "box": [2, 36, 20, 8], "colour": 15, "font": "FONT8"},
+    {"erase": [3, 52, 17, 9], "fill": 10},
+    {"text": "CHU", "box": [2, 52, 20, 8], "colour": 15, "font": "FONT8"}
+  ],
+  "MSDN_T01.PAC_": [
+    {"erase": [7, 2, 76, 12], "from": 84},
+    {"text": "Formação", "box": [7, 2, 76, 12], "colour": 15, "shadow": 3},
+    {"erase": [86, 2, 62, 13], "from": 84},
+    {"text": "- História -", "box": [84, 2, 64, 12], "colour": 8, "shadow": 7},
+    {"erase": [175, 1, 40, 13], "ink": [4, 15]},
+    {"text": "Dados", "box": [176, 1, 40, 12], "colour": 15, "outline": 4, "align": "left"}
+  ],
+  "MSDN_T02.PAC_": [
+    {"erase": [7, 2, 76, 12], "from": 84},
+    {"text": "Formação", "box": [7, 2, 76, 12], "colour": 15, "shadow": 3},
+    {"erase": [86, 2, 62, 13], "from": 84},
+    {"text": "- Batalha -", "box": [84, 2, 64, 12], "colour": 8, "shadow": 7},
+    {"erase": [175, 1, 40, 13], "ink": [4, 15]},
+    {"text": "Dados", "box": [176, 1, 40, 12], "colour": 15, "outline": 4, "align": "left"}
+  ],
+  "WFD_T00.PAC_": [
+    {"erase": [7, 2, 76, 12], "from": 84},
+    {"text": "Formação", "box": [7, 2, 76, 12], "colour": 15, "shadow": 3},
+    {"erase": [86, 2, 62, 13], "from": 84},
+    {"text": "- Rede 1 -", "box": [84, 2, 64, 12], "colour": 8, "shadow": 7},
+    {"erase": [175, 1, 40, 13], "ink": [4, 15]},
+    {"text": "Dados", "box": [176, 1, 40, 12], "colour": 15, "outline": 4, "align": "left"}
+  ],
+  "WFD_T01.PAC_": [
+    {"erase": [7, 2, 76, 12], "from": 84},
+    {"text": "Formação", "box": [7, 2, 76, 12], "colour": 15, "shadow": 3},
+    {"erase": [86, 2, 62, 13], "from": 84},
+    {"text": "- Rede 2 -", "box": [84, 2, 64, 12], "colour": 8, "shadow": 7},
+    {"erase": [175, 1, 40, 13], "ink": [4, 15]},
+    {"text": "Dados", "box": [176, 1, 40, 12], "colour": 15, "outline": 4, "align": "left"}
+  ],
+  "WFD_T02.PAC_": [
+    {"erase": [7, 2, 76, 12], "from": 84},
+    {"text": "Formação", "box": [7, 2, 76, 12], "colour": 15, "shadow": 3},
+    {"erase": [86, 2, 62, 13], "from": 84},
+    {"text": "- Rede 3 -", "box": [84, 2, 64, 12], "colour": 8, "shadow": 7},
+    {"erase": [175, 1, 40, 13], "ink": [4, 15]},
+    {"text": "Dados", "box": [176, 1, 40, 12], "colour": 15, "outline": 4, "align": "left"}
+  ],
+  "WFD_T10.PAC_": [
+    {"erase": [7, 2, 76, 12], "from": 84},
+    {"text": "Formação", "box": [7, 2, 76, 12], "colour": 15, "shadow": 3},
+    {"erase": [86, 2, 62, 13], "from": 84},
+    {"text": "- Rede -", "box": [84, 2, 64, 12], "colour": 8, "shadow": 7},
+    {"erase": [175, 1, 40, 13], "ink": [4, 15]},
+    {"text": "Dados", "box": [176, 1, 40, 12], "colour": 15, "outline": 4, "align": "left"}
+  ],
+  "MSDN_W01.PAC_": [
+    {"erase": [6, 1, 70, 9], "ink": [12]},
+    {"text": "Formação", "box": [7, 0, 90, 12], "colour": 12, "align": "left"},
+    {"erase": [71, 11, 25, 10], "ink": [15]},
+    {"text": "pág", "box": [75, 10, 22, 12], "colour": 15, "align": "left"}
+  ],
+  "MSDN_W04.PAC_": [
+    {"erase": [6, 1, 82, 9], "ink": [14]},
+    {"text": "Táticas especiais", "box": [7, 0, 110, 12], "colour": 14, "align": "left"},
+    {"erase": [111, 11, 25, 10], "ink": [15]},
+    {"text": "pág", "box": [115, 10, 22, 12], "colour": 15, "align": "left"}
+  ],
+  "MSDN_W02.PAC_": [
+    {"erase": [14, 11, 28, 9], "ink": [15]},
+    {"text": "Mudar", "box": [13, 11, 30, 8], "colour": 15, "font": "FONT8"}
+  ],
+  "MSDN_W03.PAC_": [
+    {"erase": [14, 11, 28, 9], "ink": [15]},
+    {"text": "Mudar", "box": [13, 11, 30, 8], "colour": 15, "font": "FONT8"}
+  ],
+  "MSDN_W00.PAC_": [
+    {"erase": [50, 134, 35, 12], "ink": [3, 15]},
+    {"text": "Menu", "box": [50, 133, 34, 12], "colour": 15, "outline": 3}
+  ],
+  "WMDN_W00.PAC_": [
+    {"erase": [32, 46, 32, 12], "ink": [2, 13]},
+    {"text": "Sim", "box": [27, 46, 42, 12], "colour": 13, "outline": 2},
+    {"erase": [128, 46, 32, 12], "ink": [2, 13]},
+    {"text": "Não", "box": [123, 46, 42, 12], "colour": 13, "outline": 2}
+  ],
   "WFD_B00.PAC_": [
     {"erase": [26, 78, 23, 11], "ink": [13, 15]},
     {"erase": [26, 89, 23, 2], "ink": [15]},
@@ -3307,6 +5034,66 @@
   ]
 },
 "pic3d/shop": {
+  "SHDN_W01.PAC_": [
+    {"erase": [3, 11, 62, 11], "fill": 1},
+    {"text": "Você tem", "box": [5, 10, 60, 12], "colour": 15, "align": "left"},
+    {"erase": [3, 25, 62, 11], "fill": 1},
+    {"text": "Garra", "box": [5, 25, 60, 12], "colour": 15, "align": "left"},
+    {"erase": [127, 12, 9, 9], "fill": 1},
+    {"text": "un", "box": [124, 12, 12, 8], "colour": 15, "font": "FONT8", "align": "right"}
+  ],
+  "SHDN_W02_01.PAC_": [
+    {"erase": [2, 11, 63, 10], "ink": [4, 8]},
+    {"text": "Você tem", "box": [4, 9, 60, 12], "colour": 4, "align": "left"},
+    {"erase": [2, 25, 59, 11], "ink": [4, 8]},
+    {"text": "Garra", "box": [4, 24, 56, 12], "colour": 4, "align": "left"},
+    {"erase": [128, 12, 9, 9], "fill": 7},
+    {"text": "un", "box": [124, 12, 12, 8], "colour": 15, "font": "FONT8", "align": "right"}
+  ],
+  "SHDN_W02_02.PAC_": [
+    {"erase": [2, 11, 63, 10], "ink": [4, 8]},
+    {"text": "Você tem", "box": [4, 9, 60, 12], "colour": 4, "align": "left"},
+    {"erase": [2, 25, 59, 11], "ink": [4, 8]},
+    {"text": "Garra", "box": [4, 24, 56, 12], "colour": 4, "align": "left"},
+    {"erase": [128, 12, 9, 9], "fill": 7},
+    {"text": "un", "box": [124, 12, 12, 8], "colour": 15, "font": "FONT8", "align": "right"}
+  ],
+  "SHDN_W02_03.PAC_": [
+    {"erase": [2, 11, 63, 10], "ink": [4, 8]},
+    {"text": "Você tem", "box": [4, 9, 60, 12], "colour": 4, "align": "left"},
+    {"erase": [2, 25, 59, 11], "ink": [4, 8]},
+    {"text": "Garra", "box": [4, 24, 56, 12], "colour": 4, "align": "left"},
+    {"erase": [128, 12, 9, 9], "fill": 7},
+    {"text": "un", "box": [124, 12, 12, 8], "colour": 15, "font": "FONT8", "align": "right"}
+  ],
+  "SHDN_W05.PAC_": [
+    {"erase": [9, 2, 76, 10], "ink": [10, 15]},
+    {"text": "Não vende", "box": [4, 1, 88, 12], "colour": 15, "outline": 10}
+  ],
+  "SHDN_W06.PAC_": [
+    {"erase": [24, 5, 46, 13], "from": 71},
+    {"text": "Comprar", "box": [23, 6, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 29, 46, 13], "from": 71},
+    {"text": "Vender", "box": [23, 30, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 53, 46, 13], "from": 71},
+    {"text": "Parar", "box": [23, 54, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 77, 46, 13], "from": 71},
+    {"text": "Comprar", "box": [23, 78, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 101, 46, 13], "from": 71},
+    {"text": "Vender", "box": [23, 102, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 125, 46, 13], "from": 71},
+    {"text": "Parar", "box": [23, 126, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 149, 46, 13], "from": 71},
+    {"text": "Comprar", "box": [23, 150, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 173, 46, 13], "from": 71},
+    {"text": "Vender", "box": [23, 174, 51, 12], "colour": 15, "outline": 10},
+    {"erase": [24, 197, 46, 13], "from": 71},
+    {"text": "Parar", "box": [23, 198, 51, 12], "colour": 15, "outline": 10}
+  ],
+  "SHDN_W10.PAC_": [
+    {"erase": [10, 5, 40, 11], "ink": [11]},
+    {"text": "Para quem?", "box": [11, 5, 80, 12], "colour": 11, "align": "left"}
+  ],
   "SHDN_B04.PAC_": [
     {"erase": [22, 31, 24, 10], "ink": [13, 15]},
     {"erase": [22, 41, 24, 2], "ink": [15]},
@@ -3355,6 +5142,20 @@
   ]
 },
 "pic3d/item": {
+  "ITD_A00.PAC_": [
+    {"erase": [38, 2, 52, 12], "from": 36},
+    {"text": "Itens", "box": [10, 2, 108, 12], "colour": 15},
+    {"erase": [135, 19, 25, 10], "ink": [15]},
+    {"text": "pág", "box": [139, 18, 22, 12], "colour": 15, "align": "left"}
+  ],
+  "ITD_W10.PAC_": [
+    {"erase": [10, 6, 40, 10], "ink": [11]},
+    {"text": "Para quem?", "box": [11, 5, 80, 12], "colour": 11, "align": "left"}
+  ],
+  "ITD_W20.PAC_": [
+    {"erase": [42, 86, 35, 12], "ink": [3, 15]},
+    {"text": "Menu", "box": [42, 85, 34, 12], "colour": 15, "outline": 3}
+  ],
   "ITD_B00.PAC_": [
     {"erase": [19, 197, 23, 13], "ink": [3, 15]},
     {"text": "Sair", "box": [19, 197, 26, 12], "colour": 15, "outline": 3},
@@ -3436,6 +5237,16 @@
   ]
 },
 "pic3d/menu_field": {
+  "WGD_BG04.PAC_": [
+    {"erase": [32, 171, 96, 11], "ink": [15]},
+    {"text": "Campo da partida", "box": [34, 170, 140, 12], "colour": 15, "align": "left"}
+  ],
+  "WMDN_W00.PAC_": [
+    {"erase": [32, 46, 32, 12], "ink": [2, 13]},
+    {"text": "Sim", "box": [27, 46, 42, 12], "colour": 13, "outline": 2},
+    {"erase": [128, 46, 32, 12], "ink": [2, 13]},
+    {"text": "Não", "box": [123, 46, 42, 12], "colour": 13, "outline": 2}
+  ],
   "WGD_B04.PAC_": [
     {"erase": [19, 5, 23, 13], "ink": [4, 15]},
     {"text": "Sair", "box": [19, 5, 26, 12], "colour": 15, "outline": 4},
@@ -3466,6 +5277,22 @@
   ]
 },
 "pic3d/field": {
+  "WGD_BG00.PAC_": [
+    {"erase": [40, 160, 74, 12], "ink": [1]},
+    {"text": "Partida com a CPU", "box": [42, 160, 170, 12], "colour": 1, "align": "left"}
+  ],
+  "WGD_BG01.PAC_": [
+    {"erase": [40, 160, 74, 12], "ink": [15]},
+    {"text": "Partida com a CPU", "box": [42, 160, 170, 12], "colour": 15, "align": "left"}
+  ],
+  "WGD_BG02.PAC_": [
+    {"erase": [80, 170, 96, 12], "ink": [15]},
+    {"text": "Campo da partida", "box": [32, 170, 192, 12], "colour": 15}
+  ],
+  "WGD_BG03.PAC_": [
+    {"erase": [80, 170, 96, 12], "ink": [15]},
+    {"text": "Campo da partida", "box": [32, 170, 192, 12], "colour": 15}
+  ],
   "WGD_B02.PAC_": [
     {"erase": [22, 31, 24, 10], "ink": [11, 15]},
     {"erase": [22, 41, 24, 2], "ink": [15]},
@@ -3686,6 +5513,56 @@
   ]
 },
 "pic3d/practice": {
+  "JSD_B02.PAC_": [
+    {"erase": [18, 5, 54, 14], "from": 16},
+    {"text": "Partidas", "box": [18, 7, 54, 12], "colour": 15}
+  ],
+  "JSD_B07.PAC_": [
+    {"erase": [19, 6, 34, 12], "ink": [3, 15]},
+    {"text": "Ajuda", "box": [19, 6, 34, 12], "colour": 15, "outline": 3}
+  ],
+  "JSD_B08.PAC_": [
+    {"erase": [19, 6, 34, 12], "from": 18},
+    {"text": "Ajuda", "box": [19, 6, 34, 12], "colour": 15, "outline": 13}
+  ],
+  "JSD_B10.PAC_": [
+    {"erase": [8, 7, 31, 12], "from": 7},
+    {"text": "Sim", "box": [3, 7, 42, 12], "colour": 15, "outline": 7},
+    {"erase": [8, 28, 31, 12], "from": 7},
+    {"text": "Não", "box": [3, 28, 42, 12], "colour": 15, "outline": 7}
+  ],
+  "JSD_B11.PAC_": [
+    {"erase": [8, 7, 31, 12], "from": 7},
+    {"text": "Sim", "box": [3, 7, 42, 12], "colour": 14, "outline": 6},
+    {"erase": [8, 28, 31, 12], "from": 7},
+    {"text": "Não", "box": [3, 28, 42, 12], "colour": 14, "outline": 6}
+  ],
+  "JSD_B12.PAC_": [
+    {"erase": [8, 7, 31, 12], "from": 7},
+    {"text": "Sim", "box": [3, 7, 42, 12], "colour": 15, "outline": 5},
+    {"erase": [8, 28, 31, 12], "from": 7},
+    {"text": "Não", "box": [3, 28, 42, 12], "colour": 15, "outline": 5}
+  ],
+  "JSD_B20_4.PAC_": [
+    {"erase": [4, 13, 32, 14], "ink": [9, 15]},
+    {"text": "Início", "box": [2, 8, 36, 24], "colour": 15, "outline": 9, "scale": [1, 2], "bold": 1, "gap": 0}
+  ],
+  "JSD_B30.PAC_": [
+    {"erase": [36, 10, 112, 25], "fill": 13},
+    {"text": "Jogar a partida?", "box": [38, 18, 110, 12], "colour": 15, "align": "left"}
+  ],
+  "JSD_B33.PAC_": [
+    {"erase": [11, 10, 101, 20], "fill": 13},
+    {"text": "Terminar?", "box": [13, 17, 98, 12], "colour": 15, "align": "left"}
+  ],
+  "JSD_W03.PAC_": [
+    {"erase": [25, 13, 186, 20], "fill": 7},
+    {"text": "Vencer uma partida", "box": [26, 19, 196, 12], "colour": 15, "align": "left"},
+    {"erase": [25, 38, 186, 20], "fill": 7},
+    {"text": "Vencer por 3 gols ou mais", "box": [26, 44, 196, 12], "colour": 15, "align": "left"},
+    {"erase": [25, 62, 186, 20], "fill": 7},
+    {"text": "Vencer por 5 a 0 ou mais", "box": [26, 68, 196, 12], "colour": 15, "align": "left"}
+  ],
   "JSD_B05.PAC_": [
     {"erase": [19, 5, 23, 13], "ink": [3, 15]},
     {"text": "Sair", "box": [19, 5, 26, 12], "colour": 15, "outline": 3}
@@ -3762,6 +5639,10 @@
   ]
 },
 "pic3d/VsCom": {
+  "WGD_BG00.PAC_": [
+    {"erase": [40, 160, 74, 12], "ink": [1]},
+    {"text": "Partida com a CPU", "box": [42, 160, 170, 12], "colour": 1, "align": "left"}
+  ],
   "WGD_B04.PAC_": [
     {"erase": [19, 5, 23, 13], "ink": [4, 15]},
     {"text": "Sair", "box": [19, 5, 26, 12], "colour": 15, "outline": 4},
@@ -3901,6 +5782,74 @@
   ]
 },
 "pic2d/menu/MASConfig.SPF_": {
+  "SYDN_B04.PAC": [
+    {"erase": [31, 9, 61, 16], "from": 30},
+    {"keep": [92, 8, 10, 19]},
+    {"text": "Correr", "box": [31, 12, 62, 12], "colour": 13, "shadow": 5},
+    {"erase": [31, 42, 61, 16], "from": 30},
+    {"keep": [92, 41, 10, 19]},
+    {"text": "Correr", "box": [31, 45, 62, 12], "colour": 15, "shadow": 9},
+    {"erase": [31, 73, 61, 16], "from": 30},
+    {"keep": [92, 72, 10, 19]},
+    {"text": "Correr", "box": [31, 76, 62, 12], "colour": 15, "shadow": 6},
+    {"erase": [31, 106, 61, 16], "from": 30},
+    {"keep": [92, 105, 10, 19]},
+    {"text": "Correr", "box": [31, 109, 62, 12], "colour": 15, "shadow": 9},
+    {"erase": [31, 137, 61, 16], "from": 30},
+    {"keep": [92, 136, 10, 19]},
+    {"text": "Andar", "box": [31, 140, 62, 12], "colour": 13, "shadow": 5},
+    {"erase": [31, 170, 61, 16], "from": 30},
+    {"keep": [92, 169, 10, 19]},
+    {"text": "Andar", "box": [31, 173, 62, 12], "colour": 15, "shadow": 9},
+    {"erase": [31, 201, 61, 16], "from": 30},
+    {"keep": [92, 200, 10, 19]},
+    {"text": "Andar", "box": [31, 204, 62, 12], "colour": 15, "shadow": 6},
+    {"erase": [31, 234, 61, 16], "from": 30},
+    {"keep": [92, 233, 10, 19]},
+    {"text": "Andar", "box": [31, 237, 62, 12], "colour": 15, "shadow": 9},
+    {"erase": [31, 265, 61, 16], "from": 30},
+    {"keep": [92, 264, 10, 19]},
+    {"text": "Alto-falante", "box": [31, 268, 62, 12], "colour": 13, "shadow": 5},
+    {"erase": [31, 298, 61, 16], "from": 30},
+    {"keep": [92, 297, 10, 19]},
+    {"text": "Alto-falante", "box": [31, 301, 62, 12], "colour": 15, "shadow": 9},
+    {"erase": [31, 329, 61, 16], "from": 30},
+    {"keep": [92, 328, 10, 19]},
+    {"text": "Alto-falante", "box": [31, 332, 62, 12], "colour": 15, "shadow": 6},
+    {"erase": [31, 362, 61, 16], "from": 30},
+    {"keep": [92, 361, 10, 19]},
+    {"text": "Alto-falante", "box": [31, 365, 62, 12], "colour": 15, "shadow": 9},
+    {"erase": [31, 393, 61, 16], "from": 30},
+    {"keep": [92, 392, 10, 19]},
+    {"text": "Fones", "box": [31, 396, 62, 12], "colour": 13, "shadow": 5},
+    {"erase": [31, 426, 61, 16], "from": 30},
+    {"keep": [92, 425, 10, 19]},
+    {"text": "Fones", "box": [31, 429, 62, 12], "colour": 15, "shadow": 9},
+    {"erase": [31, 457, 61, 16], "from": 30},
+    {"keep": [92, 456, 10, 19]},
+    {"text": "Fones", "box": [31, 460, 62, 12], "colour": 15, "shadow": 6},
+    {"erase": [31, 490, 61, 16], "from": 30},
+    {"keep": [92, 489, 10, 19]},
+    {"text": "Fones", "box": [31, 493, 62, 12], "colour": 15, "shadow": 9}
+  ],
+  "SYDN_B10.PAC": {"width": 7, "edits": [
+    {"erase": [19, 5, 33, 13], "ink": [3, 15]},
+    {"text": "Sair", "box": [19, 6, 34, 12], "colour": 15, "outline": 3},
+    {"erase": [19, 30, 33, 13], "from": 18},
+    {"text": "Sair", "box": [19, 30, 34, 12], "colour": 15, "outline": 13}
+  ]},
+  "SYDN_BG01.PAC": [
+    {"erase": [90, 5, 76, 10], "ink": [15]},
+    {"text": "Movimento com o botão B", "box": [28, 4, 200, 12], "colour": 15},
+    {"erase": [105, 53, 46, 10], "ink": [15]},
+    {"text": "Som", "box": [28, 52, 200, 12], "colour": 15},
+    {"erase": [18, 101, 50, 10], "ink": [15]},
+    {"text": "Volume", "box": [8, 100, 76, 12], "colour": 15},
+    {"erase": [28, 119, 37, 10], "ink": [15]},
+    {"text": "Música", "box": [8, 118, 76, 12], "colour": 15},
+    {"erase": [21, 144, 53, 10], "ink": [15]},
+    {"text": "Efeitos", "box": [8, 143, 76, 12], "colour": 15}
+  ],
   "SYDN_B09.PAC": [
     {"erase": [19, 6, 24, 12], "ink": [3, 15]},
     {"text": "OK", "box": [19, 6, 26, 12], "colour": 15, "outline": 3},
@@ -3994,6 +5943,130 @@
   ]
 },
 "pic2d/menu/MASTutorial.SPF_": {
+  "SYDN_B02.PAC": [
+    {"erase": [3, 2, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 18, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Básico RPG", "box": [2, 6, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 26, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 42, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Básico 1", "box": [2, 30, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 50, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 66, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Básico 2", "box": [2, 54, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 74, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 90, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Partida 1", "box": [2, 78, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 98, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 114, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Partida 2", "box": [2, 102, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 122, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 138, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Parâmetros", "box": [2, 126, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 146, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 162, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Em Chamas", "box": [2, 150, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 170, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 186, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Técnicas", "box": [2, 174, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 194, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 210, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Habilidades", "box": [2, 198, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 218, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 234, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Elementos", "box": [2, 222, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 242, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 258, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Botão S", "box": [2, 246, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 266, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 282, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Técnica", "box": [2, 270, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 290, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 306, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Chute em\ncadeia", "box": [2, 290, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 314, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 330, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Bloqueio\nde chute", "box": [2, 314, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 338, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 354, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Táticas\nespeciais", "box": [2, 338, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"}
+  ],
+  "SYDN_B03.PAC": [
+    {"erase": [3, 26, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 42, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Recuperação", "box": [2, 30, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 50, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 66, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Conexão", "box": [2, 54, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 74, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 90, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Download", "box": [2, 78, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 98, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 114, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Máquina e\nbatalha", "box": [2, 98, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 122, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 138, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Torneio", "box": [2, 126, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 146, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 162, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Contatos", "box": [2, 150, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 170, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 186, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Contratação", "box": [2, 174, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 194, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 210, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Superlink e\nPremium", "box": [2, 194, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 218, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 234, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Montar time", "box": [2, 222, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 242, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 258, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Rota de\npartidas", "box": [2, 242, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 266, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 282, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Treino\nespecial", "box": [2, 266, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 290, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 306, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Centro\nsubterrâneo", "box": [2, 290, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 314, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 330, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Caderno\nDefinitivo", "box": [2, 314, 76, 16], "colour": 15, "shadow": 12, "line": 8, "font": "FONT8"},
+    {"erase": [3, 338, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 354, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Opções", "box": [2, 342, 76, 12], "colour": 15, "shadow": 12},
+    {"erase": [3, 362, 74, 16], "ink": [12, 13, 14, 15]},
+    {"erase": [4, 378, 72, 2], "ink": [12, 13, 15]},
+    {"text": "Pós-jogo", "box": [2, 366, 76, 12], "colour": 15, "shadow": 12}
+  ],
+  "SYDN_B05.PAC": [
+    {"erase": [18, 5, 41, 12], "ink": [3, 15]},
+    {"text": "Próx.", "box": [18, 5, 41, 12], "colour": 15, "outline": 3},
+    {"erase": [18, 29, 41, 13], "from": 59},
+    {"text": "Próx.", "box": [18, 30, 41, 12], "colour": 15, "outline": 13},
+    {"erase": [18, 53, 41, 12], "from": 59},
+    {"text": "Próx.", "box": [18, 53, 41, 12], "colour": 12, "outline": 2}
+  ],
+  "SYDN_B06.PAC": {"width": 10, "edits": [
+    {"erase": [3, 2, 74, 17], "ink": [12, 13, 15]},
+    {"text": "Básico RPG", "box": [2, 6, 76, 12], "colour": 15, "shadow": 12}
+  ]},
+  "SYDN_T00.PAC": [
+    {"erase": [60, 7, 50, 11], "ink": [15]},
+    {"text": "Controles", "box": [42, 7, 84, 12], "colour": 15},
+    {"erase": [150, 7, 50, 11], "ink": [12]},
+    {"text": "Sistema", "box": [132, 7, 84, 12], "colour": 12},
+    {"erase": [60, 31, 50, 11], "ink": [15]},
+    {"text": "Controles", "box": [42, 31, 84, 12], "colour": 15},
+    {"erase": [150, 31, 50, 11], "ink": [12]},
+    {"text": "Sistema", "box": [132, 31, 84, 12], "colour": 12},
+    {"erase": [60, 55, 50, 11], "ink": [12]},
+    {"text": "Controles", "box": [42, 55, 84, 12], "colour": 12},
+    {"erase": [150, 55, 50, 11], "ink": [15]},
+    {"text": "Sistema", "box": [132, 55, 84, 12], "colour": 15},
+    {"erase": [60, 79, 50, 11], "ink": [12]},
+    {"text": "Controles", "box": [42, 79, 84, 12], "colour": 12},
+    {"erase": [150, 79, 50, 11], "ink": [15]},
+    {"text": "Sistema", "box": [132, 79, 84, 12], "colour": 15}
+  ],
   "SYDN_B00.PAC": [
     {"erase": [18, 6, 26, 12], "ink": [3, 15]},
     {"text": "Ver", "box": [19, 6, 26, 12], "colour": 15, "outline": 3},
@@ -4020,19 +6093,25 @@
 "pic2d/mbd_c04.pac_": {
   "mbd_c04.pac_": {"width": 32, "edits": [
     {"erase": [0, 0, 256, 16], "from": 0},
-    {"text": "Escolha o comando", "box": [1, 3, 253, 12], "align": "right", "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7, 7, 7, 7], "outline": 1, "bold": 1}
+    {"text": "Escolha o comando", "box": [0, 2, 253, 12], "align": "right", "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7, 7, 7, 7], "outline": 1, "bold": 0}
   ]}
 },
 "pic2d/mbd_c10.pac_": {
   "mbd_c10.pac_": {"width": 22, "edits": [
     {"erase": [0, 0, 176, 16], "from": 0},
-    {"text": "Botão B: cancelar passe", "box": [1, 3, 173, 12], "align": "right", "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7, 7, 7, 7], "outline": 1, "bold": 1}
+    {"text": "Botão B: cancelar passe", "box": [3, 3, 173, 12], "align": "right", "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7, 7, 7, 7], "outline": 1, "bold": 0}
   ]}
 },
 "pic2d/mbd_c19.pac_": {
   "mbd_c19.pac_": {"width": 22, "edits": [
     {"erase": [0, 0, 176, 16], "from": 0},
     {"text": "Mova os jogadores!", "box": [1, 3, 173, 12], "align": "right", "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7, 7, 7, 7], "outline": 1, "bold": 1}
+  ]}
+},
+"pic2d/sb_g01.pac_": {
+  "sb_g01.pac_": {"width": 5, "edits": [
+    {"erase": [8, 6, 24, 12], "ink": [8]},
+    {"draw": "stamps/button-back.png", "at": [10, 6]}
   ]}
 },
 "pic2d/mbd_c21.pac_": {
@@ -4044,7 +6123,7 @@
 "pic2d/mbd_c23.pac_": {
   "mbd_c23.pac_": {"width": 22, "edits": [
     {"erase": [0, 0, 176, 16], "from": 0},
-    {"text": "Lá vem a tática especial!", "box": [1, 3, 173, 12], "align": "right", "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7, 7, 7, 7], "outline": 1, "bold": 1}
+    {"text": "Lá vem a tática especial!", "box": [1, 4, 173, 12], "align": "right", "colour": [15, 15, 15, 15, 15, 8, 8, 8, 7, 7, 7, 7], "outline": 1, "bold": 1}
   ]}
 },
 "pic3d/script/gmdn_f00.pac_": {
@@ -12868,6 +14947,688 @@
     {"text": "Técnicas", "box": [131, 130, 100, 12], "colour": 255, "align": "left", "line": 12},
     {"text": "Itens", "box": [131, 146, 100, 12], "colour": 255, "align": "left", "line": 12},
     {"text": "Na batalha de futebol, use quantos quiser!", "box": [31, 167, 209, 17], "colour": 3, "outline": 176, "line": 16}
+  ]
+},
+"pic2d/menu/SMTournament.SPF_": {
+  "TMU_BS00.PAC": [
+    {"erase": [78, 7, 100, 14], "ink": [14]},
+    {"text": "Torneio", "box": [64, 8, 128, 12], "colour": 14}
+  ],
+  "TMU_BS01.PAC": [
+    {"erase": [12, 24, 23, 8], "ink": [15]},
+    {"text": "Você", "box": [11, 24, 26, 8], "colour": 15, "font": "FONT8"},
+    {"erase": [43, 39, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [44, 38, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [171, 39, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 38, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [43, 79, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [44, 78, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [171, 79, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 78, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [43, 119, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [44, 118, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [171, 119, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 118, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [43, 159, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [44, 158, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [171, 159, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 158, 40, 12], "colour": 7, "align": "left"}
+  ],
+  "TMU_BS03.PAC": [
+    {"erase": [171, 39, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 38, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [43, 79, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [44, 78, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [171, 79, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 78, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [43, 119, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [44, 118, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [171, 119, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 118, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [43, 159, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [44, 158, 40, 12], "colour": 7, "align": "left"},
+    {"erase": [171, 159, 42, 8], "ink": [7]},
+    {"text": "Nível", "box": [172, 158, 40, 12], "colour": 7, "align": "left"}
+  ],
+  "TMU_BS02.PAC": [
+    {"erase": [110, 88, 37, 7], "ink": [11]},
+    {"text": "Time", "box": [105, 88, 46, 8], "colour": 11, "font": "FONT8"},
+    {"erase": [38, 122, 80, 14], "ink": [11]},
+    {"text": "Nível do time", "box": [40, 123, 120, 12], "colour": 11, "align": "left"},
+    {"erase": [38, 147, 88, 13], "ink": [13, 14]},
+    {"text": "Títulos", "box": [40, 147, 120, 12], "colour": [14, 14, 14, 14, 13], "align": "left"},
+    {"erase": [202, 147, 14, 13], "ink": [13, 14]}
+  ]
+},
+"pic2d/menu/SMPractice.SPF_": {
+  "PRUP_BG01.PAC": [
+    {"erase": [42, 77, 103, 16], "from": 41},
+    {"text": "Vitórias", "box": [46, 79, 120, 12], "colour": [7, 7, 7, 7, 7, 7, 7, 6], "outline": 2, "bold": 1, "align": "left"},
+    {"erase": [190, 75, 19, 18], "from": 188}
+  ],
+  "PRUP_BG02.PAC": [
+    {"erase": [85, 54, 84, 26], "from": 84},
+    {"text": "Início", "box": [40, 54, 176, 26], "colour": [10, 10, 10, 10, 10, 10, 10, 9], "outline": 6, "scale": 2, "bold": 1},
+    {"erase": [36, 143, 190, 24], "fill": 1},
+    {"text": "Vença as partidas e avance!", "box": [10, 150, 236, 12], "colour": 3}
+  ],
+  "PRUP_BG03.PAC": [
+    {"erase": [94, 74, 66, 25], "from": 93},
+    {"text": "Concluído", "box": [40, 73, 176, 26], "colour": [7, 7, 7, 7, 7, 7, 7, 6], "outline": 2, "scale": 2, "bold": 1}
+  ]
+},
+"pic2d/menu/nedn_bg04.pac_": {
+  "nedn_bg04.pac_": [
+    {"erase": [32, 0, 222, 10], "ink": [13, 14, 15]},
+    {"erase": [32, 10, 222, 10], "ink": [15]},
+    {"text": "Digite o texto.", "box": [32, 5, 192, 12], "colour": 15}
+  ]
+},
+"pic2d/menu/nedn_bg05.pac_": {
+  "nedn_bg05.pac_": [
+    {"erase": [32, 0, 222, 10], "ink": [13, 14, 15]},
+    {"erase": [32, 10, 222, 10], "ink": [15]},
+    {"text": "Digite o nome do time.", "box": [32, 5, 192, 12], "colour": 15}
+  ]
+},
+"pic2d/menu/nedn_bg08.pac_": {
+  "nedn_bg08.pac_": [
+    {"erase": [32, 0, 222, 10], "ink": [13, 14, 15]},
+    {"erase": [32, 10, 222, 10], "ink": [15]},
+    {"text": "Digite a senha.", "box": [32, 5, 192, 12], "colour": 15}
+  ]
+},
+"pic2d/menu/nedn_bg10.pac_": {
+  "nedn_bg10.pac_": [
+    {"erase": [15, 0, 239, 10], "ink": [13, 14, 15]},
+    {"erase": [15, 10, 239, 10], "ink": [15]},
+    {"text": "Digite a senha que você pegou no cinema!", "box": [15, 5, 239, 12], "colour": 15}
+  ]
+},
+"pic2d/menu/klup_bg00.pac_": {
+  "klup_bg00.pac_": [
+    {"erase": [60, 69, 136, 22], "ink": [6]},
+    {"text": "Ligação com celular", "box": [40, 74, 176, 12], "colour": 6}
+  ]
+},
+"pic2d/menu/sfdn_i09.pac_": {
+  "sfdn_i09.pac_": [
+    {"erase": [26, 8, 148, 51], "fill": 1},
+    {"text": "Falha ao carregar.\nDesligue o console, recoloque\no cartão e tente de novo.", "box": [18, 8, 168, 50], "colour": 15, "line": 16}
+  ]
+},
+"pic2d/menu/SMMovieLink.SPF_": {
+  "EL_BG00.PAC": [
+    {"erase": [44, 69, 168, 22], "ink": [6]},
+    {"text": "Ligação com o filme", "box": [40, 74, 176, 12], "colour": 6}
+  ]
+},
+"pic2d/menu/SMCollection.SPF_": {
+  "BGMUP_BG01.PAC": [
+    {"erase": [48, 62, 160, 35], "ink": [7, 15]},
+    {"text": "Inazuma Eleven 3\nColeção secreta", "box": [40, 63, 176, 32], "colour": 15, "shadow": 7, "line": 17},
+    {"erase": [80, 105, 98, 16], "ink": [8, 12]},
+    {"text": "Desafio ao mundo!!", "box": [74, 107, 108, 12], "colour": 12}
+  ]
+},
+"pic2d/menu/MMQuit.SPF_": {
+  "PADN_01.PAC": [
+    {"erase": [18, 57, 220, 46], "fill": 12},
+    {"text": "Quer sair do jogo e\nvoltar à tela de título?", "box": [18, 63, 220, 34], "colour": 15, "line": 17, "shadow": 9},
+    {"erase": [14, 105, 230, 15], "ink": [14]},
+    {"text": "* O que não foi salvo será perdido.", "box": [14, 107, 230, 12], "colour": 14}
+  ],
+  "PADN_B00.PAC": [
+    {"erase": [14, 4, 36, 14], "from": 13},
+    {"text": "Sim", "box": [10, 5, 44, 12], "colour": 15, "outline": 2},
+    {"erase": [14, 28, 36, 14], "from": 13},
+    {"text": "Não", "box": [10, 29, 44, 12], "colour": 15, "outline": 2}
+  ],
+  "PADN_B01.PAC": {"width": 8, "edits": [
+    {"erase": [14, 4, 36, 14], "from": 13},
+    {"text": "Sim", "box": [10, 5, 44, 12], "colour": 15, "outline": 10},
+    {"erase": [14, 28, 36, 14], "from": 13},
+    {"text": "Não", "box": [10, 29, 44, 12], "colour": 15, "outline": 10}
+  ]},
+  "PADN_B02.PAC": [
+    {"erase": [14, 4, 36, 14], "from": 13},
+    {"text": "Sim", "box": [10, 5, 44, 12], "colour": 15, "outline": 2},
+    {"erase": [14, 28, 36, 14], "from": 13},
+    {"text": "Não", "box": [10, 29, 44, 12], "colour": 15, "outline": 2}
+  ]
+},
+"pic3d/emblem": {
+  "EMDN_B00.PAC_": [
+    {"erase": [24, 14, 42, 14], "ink": [4, 15]},
+    {"text": "OK", "box": [24, 14, 44, 12], "colour": 15, "outline": 4},
+    {"erase": [24, 46, 42, 14], "from": 22},
+    {"text": "OK", "box": [24, 47, 44, 12], "colour": 15, "outline": 11},
+    {"erase": [24, 78, 42, 14], "ink": [4, 15]},
+    {"text": "Sair", "box": [24, 78, 44, 12], "colour": 15, "outline": 4},
+    {"erase": [24, 110, 42, 14], "from": 22},
+    {"text": "Sair", "box": [24, 111, 44, 12], "colour": 15, "outline": 11}
+  ],
+  "EMDN_BG00.PAC_": [
+    {"erase": [27, 176, 226, 14], "fill": 5},
+    {"text": "Escolha o emblema do time.", "box": [28, 178, 220, 12], "colour": 15, "align": "left"}
+  ]
+},
+"pic3d/explain": {
+  "EXDN_BG00.PAC_": [
+    {"erase": [26, 2, 212, 20], "from": 245},
+    {"text": "Como usar o Inazuma Mobile", "box": [28, 7, 200, 12], "colour": 15, "shadow": 4},
+    {"erase": [8, 24, 240, 73], "from": 4},
+    {"text": "Faça os testes e a leitura da sorte no", "box": [9, 26, 240, 12], "colour": 4, "align": "left"},
+    {"text": "site do Inazuma Eleven e", "box": [9, 42, 144, 12], "colour": 4, "align": "left"},
+    {"text": "ganhe senhas!", "box": [138, 42, 90, 12], "colour": 3, "outline": [15, 15], "align": "left"},
+    {"text": "Digite a senha neste jogo para\nrecrutar novos personagens!", "box": [9, 61, 240, 30], "colour": 4, "line": 16, "align": "left"},
+    {"erase": [12, 102, 17, 6], "fill": 15},
+    {"text": "Aqui", "box": [10, 101, 20, 8], "colour": 11, "gap": 0, "font": "FONT8"},
+    {"erase": [22, 124, 150, 40], "fill": 6},
+    {"text": "* A senha depende do nome\ndo slot e pode não valer\nem outro Inazuma Eleven 3.", "box": [20, 126, 154, 37], "colour": 15, "line": 12}
+  ],
+  "EXDN_BG01.PAC_": [
+    {"erase": [18, 18, 216, 133], "ink": [2, 6]},
+    {"text": "Use o cartão dado aos primeiros que\ncompraram o ingresso antecipado\ndo filme do Inazuma Eleven\ne responda às perguntas!", "box": [18, 26, 216, 70], "colour": 2, "line": 17, "shadow": 6},
+    {"text": "Ganhe personagens\ne itens raros!", "box": [18, 107, 216, 34], "colour": 2, "line": 17, "shadow": 6}
+  ]
+},
+"pic3d/gmap01": {
+  "MADNP010.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [2, 0, 44, 26], "ink": [1, 14], "old": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [38, 24, 1, 8], "fill": 0},
+    {"text": "Tóquio\nSul", "box": [0, 0, 50, 24], "colour": 1, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP020.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 0, 38, 26], "ink": [1, 14], "old": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Tóquio\nNorte", "box": [0, 0, 40, 24], "colour": 1, "outline": 15, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap02": {
+  "MADNP012.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [0, 46, 43, 16], "ink": [6, 15], "old": [6, 7, 9, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Torre", "box": [0, 44, 42, 20], "colour": 6, "outline": 15, "bold": 1}
+  ],
+  "MADNP013.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [4, 25, 41, 26], "ink": [6, 15], "old": [6, 8, 12, 15], "under": "retail"},
+    {"erase": [35, 41, 1, 1], "fill": 0},
+    {"erase": [32, 45, 4, 3], "fill": 0},
+    {"text": "Beira\ndo rio", "box": [0, 10, 50, 54], "colour": 6, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP014.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 9, 53, 23], "ink": [3, 14], "old": [3, 5, 8, 10, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [37, 18, 2, 2], "fill": 0},
+    {"erase": [8, 19, 1, 1], "fill": 0},
+    {"text": "Bairro\nde lojas", "box": [0, 6, 50, 26], "colour": 3, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP015.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 9, 46, 23], "ink": [4, 15], "old": [4, 6, 8, 9, 11, 13, 15], "under": "retail"},
+    {"text": "R. do\nEndo", "box": [0, 10, 42, 22], "colour": 4, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP016.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 10, 48, 16], "ink": [3, 15], "old": [3, 6, 8, 9, 10, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Estação", "box": [0, 2, 48, 30], "colour": 3, "outline": 15, "bold": 1}
+  ],
+  "MADNP017.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [4, 16, 52, 27], "ink": [4, 14], "old": [4, 6, 7, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Instituto\nImperial", "box": [0, 0, 62, 54], "colour": 4, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP025.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 4, 47, 27], "ink": [2, 15], "old": [2, 6, 9, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Colina\nOculta", "box": [0, 2, 48, 30], "colour": 2, "outline": 15, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap03": {
+  "MADNP031.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [14, 34, 35, 17], "ink": [5, 15], "old": [5, 8, 11, 13, 15], "under": "retail"},
+    {"text": "Cidade", "box": [0, 20, 62, 44], "colour": 5, "outline": 16, "bold": 1}
+  ],
+  "MADNP032.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [11, 41, 64, 16], "ink": [6, 15], "old": [6, 8, 10, 12, 14, 15], "under": "retail"},
+    {"erase": [20, 49, 1, 1], "fill": 0},
+    {"erase": [22, 53, 1, 1], "fill": 0},
+    {"text": "Parque\ndos Cervos", "box": [0, 26, 86, 38], "colour": 6, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP033.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [2, 25, 51, 26], "ink": [4, 14], "old": [4, 6, 7, 8, 9, 11, 13, 14, 15], "under": "retail"},
+    {"text": "Emissora\nde TV", "box": [0, 10, 56, 54], "colour": 4, "outline": 15, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap04": {
+  "MADNP041.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [7, 33, 37, 17], "ink": [3, 15], "old": [3, 6, 10, 13, 14, 15], "under": "retail"},
+    {"text": "Cidade", "box": [0, 20, 50, 44], "colour": 3, "outline": 15, "bold": 1}
+  ],
+  "MADNP043.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [16, 25, 60, 29], "ink": [1, 13, 14], "old": [1, 3, 7, 9, 11, 15], "under": "retail"},
+    {"text": "Planície\nnevada", "box": [0, 16, 92, 48], "colour": 1, "outline": 15, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap05": {
+  "MADNP051.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [28, 58, 36, 17], "ink": [6, 15], "old": [6, 13, 14, 15], "under": "retail"},
+    {"text": "Cidade", "box": [0, 36, 92, 60], "colour": 6, "outline": 16, "bold": 1}
+  ]
+},
+"pic3d/gmap06": {
+  "MADNP061.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [25, 49, 37, 15], "ink": [7, 15], "old": [7, 10, 12, 14, 15], "under": "retail"},
+    {"erase": [50, 61, 1, 1], "fill": 0},
+    {"text": "Cidade", "box": [0, 52, 86, 12], "colour": 7, "outline": 15, "bold": 1}
+  ],
+  "MADNP062.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [17, 37, 45, 16], "ink": [6, 15], "old": [6, 8, 11, 13, 14, 15], "under": "retail"},
+    {"text": "Cais", "box": [0, 26, 80, 38], "colour": 6, "outline": 15, "bold": 1}
+  ]
+},
+"pic3d/gmap07": {
+  "MADNP071.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [15, 29, 37, 22], "ink": [6, 15], "old": [6, 8, 11, 12, 14, 15], "under": "retail"},
+    {"text": "Cidade", "box": [2, 16, 62, 48], "colour": 6, "outline": 16, "bold": 1}
+  ],
+  "MADNP072.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [2, 49, 116, 24], "ink": [5, 15], "old": [5, 10, 13, 14, 15], "under": "retail"},
+    {"erase": [80, 64, 1, 1], "fill": 0},
+    {"erase": [84, 64, 1, 1], "fill": 0},
+    {"text": "Naniwaland", "box": [0, 31, 120, 60], "colour": 5, "outline": 15, "bold": 1}
+  ]
+},
+"pic3d/gmap08": {
+  "MADNP081.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [34, 26, 37, 17], "ink": [5, 15], "old": [5, 9, 11, 13, 14, 15], "under": "retail"},
+    {"text": "Cidade", "box": [0, 4, 106, 60], "colour": 5, "outline": 15, "bold": 1}
+  ]
+},
+"pic3d/gmap09": {
+  "MADNP091.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [17, 41, 37, 17], "ink": [6, 15], "old": [6, 8, 10, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Cidade", "box": [0, 36, 70, 28], "colour": 6, "outline": 15, "bold": 1}
+  ]
+},
+"pic3d/gmap10": {
+  "MADNP021.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [0, 24, 64, 27], "ink": [89, 254], "old": [81, 89, 101, 105, 112, 121, 130, 133, 139, 144, 146, 157, 162, 166, 167, 169, 170, 171, 174, 176, 179, 181, 187, 189, 191, 193, 194, 198, 206, 212, 215, 221, 222, 228, 230, 234, 236, 237, 238, 242, 244, 245, 250, 253, 254, 255], "under": "retail"},
+    {"text": "Rest.\nTora", "box": [2, 10, 62, 54], "colour": 81, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP022.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [14, 43, 103, 16], "ink": [56, 248], "old": [46, 56, 58, 70, 73, 86, 87, 94, 95, 101, 112, 113, 117, 128, 137, 143, 146, 155, 167, 172, 174, 175, 178, 182, 183, 188, 192, 199, 200, 205, 212, 217, 219, 227, 233, 239, 246, 251, 254, 255], "under": "retail"},
+    {"text": "Estádio Fronteira", "box": [4, 38, 124, 26], "colour": 46, "outline": 255, "bold": 1}
+  ],
+  "MADNP023.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [32, 48, 52, 16], "ink": [117, 249], "old": [106, 117, 122, 127, 136, 147, 155, 163, 168, 170, 180, 188, 192, 195, 205, 215, 227, 233, 237, 238, 247, 251, 254, 255], "under": "retail"},
+    {"text": "Aeroporto", "box": [0, 46, 116, 18], "colour": 106, "outline": 255, "bold": 1}
+  ],
+  "MADNP024.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [6, 22, 71, 27], "ink": [106, 254], "old": [94, 95, 106, 115, 122, 126, 128, 130, 140, 145, 147, 149, 154, 164, 167, 187, 188, 202, 204, 207, 211, 213, 215, 217, 219, 223, 232, 235, 236, 241, 243, 245, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [51, 27, 7, 2], "fill": 0},
+    {"erase": [69, 32, 1, 1], "fill": 0},
+    {"erase": [60, 33, 1, 1], "fill": 0},
+    {"erase": [53, 34, 1, 1], "fill": 0},
+    {"erase": [66, 34, 1, 1], "fill": 0},
+    {"text": "Associação\nde Futebol", "box": [0, 8, 78, 56], "colour": 94, "outline": 255, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap11": {
+  "MADNP100.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 12, 45, 20], "ink": [4, 14], "old": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [17, 20, 4, 4], "fill": 0},
+    {"text": "Japão", "box": [0, 10, 40, 22], "colour": 4, "outline": 15, "bold": 1}
+  ],
+  "MADNP110.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 14, 41, 18], "ink": [7, 14], "old": [7, 8, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Inglaterra", "box": [0, 16, 40, 16], "colour": 7, "outline": 15, "font": "FONT8"}
+  ],
+  "MADNP120.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 14, 42, 18], "ink": [7, 14], "old": [7, 8, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [17, 19, 1, 2], "fill": 0},
+    {"erase": [17, 23, 1, 3], "fill": 0},
+    {"erase": [23, 26, 1, 1], "fill": 0},
+    {"erase": [15, 27, 1, 1], "fill": 0},
+    {"text": "Itália", "box": [0, 18, 42, 14], "colour": 7, "outline": 15, "bold": 1}
+  ],
+  "MADNP130.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 13, 54, 19], "ink": [5, 14], "old": [5, 6, 7, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Argentina", "box": [0, 12, 48, 20], "colour": 5, "outline": 15}
+  ],
+  "MADNP140.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 13, 42, 19], "ink": [6, 14], "old": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "EUA", "box": [0, 16, 40, 16], "colour": 6, "outline": 15, "bold": 1}
+  ],
+  "MADNP150.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 12, 44, 20], "ink": [6, 14], "old": [6, 8, 9, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [9, 18, 1, 1], "fill": 0},
+    {"erase": [24, 18, 1, 1], "fill": 0},
+    {"text": "Brasil", "box": [0, 12, 44, 20], "colour": 6, "outline": 15, "bold": 1}
+  ],
+  "MADNP160.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 13, 45, 19], "ink": [5, 15], "old": [5, 7, 8, 9, 10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [9, 18, 1, 1], "fill": 0},
+    {"erase": [34, 18, 1, 1], "fill": 0},
+    {"text": "Cotarl", "box": [0, 16, 40, 16], "colour": 5, "outline": 15, "bold": 1}
+  ],
+  "MADNP170.PAC_": [
+    {"erase": [0, 0, 48, 24], "fill": 0},
+    {"text": "Ilha\nHidra", "box": [0, 0, 50, 20], "colour": 2, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP180.PAC_": [
+    {"erase": [0, 0, 48, 24], "fill": 0},
+    {"text": "Ilha\nLince", "box": [0, 0, 44, 20], "colour": 2, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP190.PAC_": [
+    {"erase": [0, 0, 48, 24], "fill": 0},
+    {"text": "Ilha\nPavão", "box": [0, 0, 52, 22], "colour": 2, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP200.PAC_": [
+    {"erase": [0, 0, 48, 24], "fill": 0},
+    {"text": "Ilha\nCondor", "box": [0, 0, 48, 20], "colour": 2, "outline": 15, "line": 11, "bold": 1}
+  ],
+  "MADNP210.PAC_": [
+    {"erase": [0, 0, 48, 24], "fill": 0},
+    {"text": "Ilha\nTartaruga", "box": [0, 0, 48, 23], "colour": 2, "outline": 15, "line": 12}
+  ],
+  "MADNP220.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [8, 17, 30, 15], "ink": [6, 14], "old": [6, 8, 9, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [25, 25, 1, 1], "fill": 0},
+    {"erase": [31, 27, 1, 1], "fill": 0},
+    {"text": "Entrada", "box": [0, 18, 46, 14], "colour": 6, "outline": 15, "bold": 1}
+  ],
+  "MADNP230.PAC_": [
+    {"erase": [0, 0, 56, 24], "fill": 0},
+    {"text": "Monte\nMagnitude", "box": [0, 0, 62, 23], "colour": 2, "outline": 15, "line": 12}
+  ]
+},
+"pic3d/gmap12": {
+  "MADNP101.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [39, 69, 40, 16], "ink": [112, 254], "old": [97, 112, 126, 139, 152, 167, 183, 184, 190, 199, 215, 222, 227, 229, 234, 237, 239, 240, 244, 245, 246, 248, 250, 251, 253, 254, 255], "under": "retail"},
+    {"text": "Rua das lojas", "box": [0, 46, 120, 60], "colour": 97, "outline": 255, "bold": 1}
+  ],
+  "MADNP102.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [37, 67, 57, 27], "ink": [110, 254], "old": [96, 110, 116, 128, 147, 150, 162, 175, 181, 197, 203, 218, 228, 230, 231, 238, 244, 245, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Albergue", "box": [4, 50, 124, 60], "colour": 96, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap13": {
+  "MADNP111.PAC_": [
+    {"keep": [0, 0, 256, 64]},
+    {"erase": [52, 37, 63, 16], "ink": [119, 130, 254], "old": [119, 130, 136, 145, 162, 168, 175, 187, 200, 204, 209, 211, 217, 228, 229, 233, 234, 236, 241, 243, 245, 246, 248, 249, 252, 254, 255], "under": "retail"},
+    {"text": "Rua da fonte", "box": [0, 26, 168, 38], "colour": 119, "outline": 255, "bold": 1}
+  ],
+  "MADNP112.PAC_": [
+    {"keep": [0, 0, 256, 64]},
+    {"erase": [52, 37, 65, 16], "ink": [119, 132, 254], "old": [119, 132, 140, 146, 163, 166, 176, 179, 190, 199, 206, 209, 215, 229, 239, 241, 242, 247, 248, 249, 251, 253, 254, 255], "under": "retail"},
+    {"text": "Terreno baldio", "box": [0, 26, 170, 38], "colour": 119, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap14": {
+  "MADNP121.PAC_": [
+    {"keep": [0, 0, 256, 128]},
+    {"erase": [74, 54, 60, 16], "ink": [125, 254], "old": [114, 125, 136, 147, 152, 153, 161, 166, 176, 189, 200, 209, 213, 215, 219, 225, 226, 230, 231, 233, 234, 235, 236, 238, 239, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Rua principal", "box": [4, 31, 200, 60], "colour": 114, "outline": 255, "bold": 1}
+  ],
+  "MADNP122.PAC_": [
+    {"keep": [0, 0, 256, 64]},
+    {"erase": [82, 25, 50, 18], "ink": [122, 252], "old": [106, 122, 137, 151, 153, 163, 170, 171, 174, 188, 198, 199, 202, 204, 212, 218, 222, 224, 230, 233, 234, 237, 238, 241, 243, 245, 246, 248, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Parque", "box": [7, 3, 200, 60], "colour": 106, "outline": 255, "bold": 1}
+  ],
+  "MADNP123.PAC_": [
+    {"keep": [0, 0, 256, 64]},
+    {"erase": [30, 37, 83, 16], "ink": [101, 252], "old": [84, 101, 116, 120, 126, 132, 136, 144, 151, 155, 170, 179, 185, 186, 200, 201, 205, 207, 210, 212, 214, 223, 226, 228, 230, 231, 233, 235, 236, 238, 239, 240, 242, 243, 245, 246, 248, 249, 250, 251, 253, 254, 255], "under": "retail"},
+    {"text": "Campo", "box": [0, 24, 144, 40], "colour": 84, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap15": {
+  "MADNP131.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [25, 45, 69, 17], "ink": [91, 250], "old": [81, 91, 101, 102, 106, 114, 121, 122, 134, 153, 159, 181, 201, 204, 212, 213, 216, 219, 223, 225, 228, 233, 237, 242, 248, 251, 253, 254, 255], "under": "retail"},
+    {"text": "Bifurcação em Y", "box": [0, 42, 120, 22], "colour": 81, "outline": 255, "bold": 1}
+  ],
+  "MADNP132.PAC_": [
+    {"keep": [0, 0, 256, 128]},
+    {"erase": [32, 60, 76, 16], "ink": [115, 253], "old": [100, 115, 128, 129, 155, 171, 194, 212, 214, 220, 224, 226, 232, 234, 240, 243, 247, 250, 251, 252, 253, 255], "under": "retail"},
+    {"text": "Rua principal", "box": [0, 37, 140, 60], "colour": 100, "outline": 255, "bold": 1}
+  ],
+  "MADNP133.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [33, 59, 50, 18], "ink": [115, 254], "old": [105, 115, 120, 126, 130, 133, 136, 150, 167, 173, 182, 187, 190, 200, 201, 208, 221, 227, 228, 231, 234, 239, 244, 249, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Praça\nda estátua", "box": [0, 37, 116, 60], "colour": 105, "outline": 255, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap16": {
+  "MADNP141.PAC_": [
+    {"keep": [0, 0, 256, 128]},
+    {"erase": [42, 62, 60, 16], "ink": [131, 254], "old": [94, 105, 112, 131, 137, 150, 151, 165, 170, 171, 180, 193, 194, 200, 201, 203, 206, 209, 210, 216, 224, 228, 234, 236, 237, 241, 243, 244, 245, 247, 248, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Entrada", "box": [0, 40, 144, 60], "colour": 112, "outline": 255, "bold": 1}
+  ],
+  "MADNP142.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [39, 56, 51, 16], "ink": [128, 254], "old": [93, 102, 107, 110, 121, 126, 128, 142, 151, 162, 170, 184, 194, 196, 207, 208, 217, 223, 227, 231, 233, 234, 239, 241, 242, 244, 245, 247, 248, 250, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Praça\nda estação", "box": [0, 29, 128, 60], "colour": 107, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP143.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [51, 54, 62, 27], "ink": [130, 252], "old": [104, 114, 117, 126, 130, 136, 145, 146, 160, 166, 171, 172, 178, 179, 184, 185, 191, 192, 205, 206, 211, 218, 221, 229, 231, 236, 241, 242, 244, 246, 247, 248, 250, 251, 252, 253, 255], "under": "retail"},
+    {"text": "Ferro-velho", "box": [30, 38, 98, 60], "colour": 114, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap17": {
+  "MADNP151.PAC_": [
+    {"keep": [0, 0, 256, 256]},
+    {"erase": [35, 39, 78, 16], "ink": [105, 254], "old": [90, 105, 124, 136, 145, 146, 161, 163, 167, 178, 180, 182, 183, 187, 195, 198, 199, 209, 210, 213, 216, 222, 223, 227, 234, 236, 237, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [50, 49, 1, 1], "fill": 0},
+    {"text": "Rua principal", "box": [0, 16, 148, 60], "colour": 90, "outline": 255, "bold": 1}
+  ],
+  "MADNP152.PAC_": [
+    {"keep": [0, 0, 256, 128]},
+    {"erase": [29, 49, 67, 17], "ink": [109, 254], "old": [95, 99, 109, 130, 147, 151, 154, 162, 166, 170, 171, 181, 186, 189, 190, 202, 205, 207, 211, 212, 220, 221, 222, 223, 229, 230, 231, 233, 234, 235, 238, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Becos", "box": [0, 28, 126, 60], "colour": 95, "outline": 255, "bold": 1}
+  ],
+  "MADNP153.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [17, 64, 43, 28], "ink": [128, 254], "old": [109, 116, 128, 131, 145, 159, 178, 184, 188, 194, 200, 204, 205, 208, 221, 223, 225, 226, 228, 229, 233, 234, 235, 237, 239, 241, 243, 244, 247, 248, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Rua\nde baixo", "box": [0, 47, 78, 60], "colour": 116, "outline": 255, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap18": {
+  "MADNP161.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [35, 98, 60, 16], "ink": [131, 254], "old": [112, 114, 131, 149, 171, 179, 185, 204, 215, 226, 231, 232, 233, 235, 238, 241, 244, 246, 247, 249, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Entrada", "box": [2, 84, 126, 44], "colour": 114, "outline": 255, "bold": 1}
+  ],
+  "MADNP162.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [39, 94, 50, 18], "ink": [119, 254], "old": [110, 119, 139, 155, 158, 173, 189, 197, 199, 210, 217, 218, 219, 221, 225, 226, 227, 232, 233, 234, 236, 240, 241, 246, 247, 248, 251, 252, 254, 255], "under": "retail"},
+    {"text": "Praça", "box": [2, 76, 126, 52], "colour": 110, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap19": {
+  "MADNP171.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [19, 20, 51, 16], "ink": [150, 254], "old": [139, 143, 150, 152, 166, 179, 184, 188, 213, 218, 229, 239, 243, 244, 247, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Porto Hidra", "box": [0, 0, 76, 56], "colour": 139, "outline": 255, "bold": 1}
+  ],
+  "MADNP172.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [20, 23, 82, 16], "ink": [239, 254], "old": [237, 239, 240, 241, 242, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Caminho\ndo estádio", "box": [0, 0, 122, 58], "colour": 237, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP174.PAC_": [
+    {"keep": [0, 0, 128, 32]},
+    {"erase": [0, 17, 86, 15], "ink": [228, 232, 254], "old": [228, 232, 234, 239, 241, 243, 244, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [76, 23, 1, 1], "fill": 0},
+    {"erase": [6, 29, 1, 1], "fill": 0},
+    {"text": "Estádio Hidra", "box": [0, 18, 80, 14], "colour": 228, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap20": {
+  "MADNP181.PAC_": [
+    {"keep": [0, 0, 64, 32]},
+    {"erase": [0, 16, 51, 16], "ink": [229, 254], "old": [212, 229, 232, 235, 237, 240, 242, 243, 244, 245, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Porto\nLince", "box": [0, 10, 52, 22], "colour": 212, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP182.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [7, 24, 82, 16], "ink": [239, 254], "old": [238, 239, 240, 241, 242, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [26, 36, 1, 1], "fill": 0},
+    {"erase": [49, 36, 5, 1], "fill": 0},
+    {"text": "Caminho\ndo estádio", "box": [0, 0, 96, 58], "colour": 238, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP184.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [0, 26, 83, 16], "ink": [207, 254], "old": [199, 207, 213, 221, 230, 231, 236, 240, 245, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [10, 31, 1, 1], "fill": 0},
+    {"erase": [16, 31, 1, 3], "fill": 0},
+    {"erase": [19, 31, 1, 1], "fill": 0},
+    {"erase": [52, 34, 1, 1], "fill": 0},
+    {"erase": [4, 36, 1, 1], "fill": 0},
+    {"erase": [43, 36, 4, 3], "fill": 0},
+    {"text": "Estádio Lince", "box": [0, 6, 80, 58], "colour": 199, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap21": {
+  "MADNP191.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [7, 24, 51, 16], "ink": [211, 254], "old": [203, 211, 222, 229, 234, 240, 243, 244, 245, 247, 248, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [18, 36, 1, 1], "fill": 0},
+    {"erase": [29, 36, 1, 1], "fill": 0},
+    {"text": "Porto\nPavão", "box": [2, 0, 62, 58], "colour": 203, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP192.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [6, 40, 82, 16], "ink": [216, 254], "old": [210, 216, 220, 223, 229, 233, 235, 240, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [12, 47, 1, 1], "fill": 0},
+    {"erase": [14, 48, 3, 2], "fill": 0},
+    {"erase": [22, 49, 1, 1], "fill": 0},
+    {"text": "Caminho\ndo estádio", "box": [0, 26, 94, 38], "colour": 210, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP194.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [0, 26, 86, 16], "ink": [212, 254], "old": [201, 204, 212, 215, 222, 223, 224, 227, 228, 229, 232, 235, 240, 241, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [0, 30, 5, 8], "fill": 0},
+    {"erase": [70, 35, 10, 5], "fill": 0},
+    {"text": "Estádio\nPavão", "box": [0, 0, 82, 58], "colour": 201, "outline": 255, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap22": {
+  "MADNP201.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [0, 24, 47, 16], "ink": [208, 254], "old": [204, 208, 210, 214, 216, 219, 220, 223, 224, 229, 230, 231, 232, 234, 235, 239, 241, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Porto\nCondor", "box": [0, 0, 44, 58], "colour": 204, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP204.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [0, 41, 86, 16], "ink": [181, 254], "old": [170, 181, 187, 196, 203, 206, 211, 213, 214, 222, 224, 232, 235, 240, 244, 247, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [76, 47, 1, 1], "fill": 0},
+    {"erase": [10, 52, 1, 1], "fill": 0},
+    {"erase": [0, 43, 14, 10], "fill": 0},
+    {"text": "Estádio\nCondor", "box": [0, 26, 82, 38], "colour": 170, "outline": 255, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap23": {
+  "MADNP211.PAC_": [
+    {"keep": [0, 0, 64, 64]},
+    {"erase": [3, 27, 51, 16], "ink": [236, 254], "old": [233, 236, 238, 241, 242, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Porto\nTartaruga", "box": [0, 0, 58, 54], "colour": 233, "outline": 255, "line": 11}
+  ],
+  "MADNP212.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [5, 32, 82, 16], "ink": [234, 254], "old": [229, 234, 237, 241, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [12, 40, 1, 1], "fill": 0},
+    {"text": "Caminho\ndo estádio", "box": [0, 10, 92, 54], "colour": 229, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP214.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [0, 26, 85, 16], "ink": [200, 254], "old": [193, 200, 212, 219, 225, 231, 234, 240, 244, 246, 248, 250, 251, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [17, 31, 1, 1], "fill": 0},
+    {"erase": [18, 33, 1, 1], "fill": 0},
+    {"erase": [27, 33, 1, 1], "fill": 0},
+    {"erase": [6, 36, 1, 1], "fill": 0},
+    {"text": "Estádio\nTartaruga", "box": [0, 0, 80, 54], "colour": 193, "outline": 255, "line": 11, "bold": 1}
+  ]
+},
+"pic3d/gmap24": {
+  "MADNP221.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [51, 50, 52, 17], "ink": [100, 251], "old": [90, 100, 109, 122, 130, 132, 147, 166, 183, 186, 197, 211, 220, 226, 234, 236, 242, 246, 248, 249, 252, 253, 254, 255], "under": "retail"},
+    {"erase": [75, 61, 1, 1], "fill": 0},
+    {"text": "Aeroporto", "box": [26, 28, 102, 60], "colour": 90, "outline": 255, "bold": 1}
+  ],
+  "MADNP222.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [22, 41, 51, 16], "ink": [76, 245], "old": [66, 76, 95, 104, 105, 115, 117, 120, 128, 130, 134, 135, 136, 138, 145, 154, 157, 163, 169, 170, 171, 172, 180, 182, 185, 187, 189, 193, 194, 196, 197, 202, 203, 208, 209, 212, 216, 218, 222, 223, 225, 227, 232, 238, 242, 247, 252, 254, 255], "under": "retail"},
+    {"erase": [40, 47, 1, 3], "fill": 0},
+    {"erase": [30, 50, 2, 1], "fill": 0},
+    {"text": "Porto", "box": [0, 34, 96, 30], "colour": 66, "outline": 254, "bold": 1}
+  ],
+  "MADNP223.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [0, 58, 77, 16], "ink": [121, 229], "old": [113, 121, 130, 136, 137, 146, 147, 148, 155, 165, 168, 177, 180, 181, 187, 197, 198, 199, 201, 203, 206, 211, 212, 214, 216, 218, 219, 220, 221, 227, 234, 237, 238, 242, 247, 248, 249, 251, 252, 253, 254, 255], "under": "retail"},
+    {"text": "Parque\nCentral", "box": [0, 35, 78, 60], "colour": 113, "outline": 255, "line": 11, "bold": 1}
+  ],
+  "MADNP225.PAC_": [
+    {"keep": [0, 0, 128, 64]},
+    {"erase": [4, 39, 94, 16], "ink": [109, 254], "old": [88, 90, 101, 106, 109, 113, 120, 126, 134, 136, 142, 147, 151, 154, 157, 163, 168, 170, 173, 177, 178, 184, 187, 188, 190, 191, 197, 205, 206, 215, 230, 233, 237, 244, 246, 249, 251, 253, 254, 255], "under": "retail"},
+    {"erase": [24, 44, 1, 2], "fill": 0},
+    {"erase": [80, 44, 1, 1], "fill": 0},
+    {"text": "Estádio Titanic", "box": [0, 30, 102, 34], "colour": 90, "outline": 255, "bold": 1}
+  ]
+},
+"pic3d/gmap25": {
+  "MADNP034.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [0, 70, 99, 17], "ink": [6, 15], "old": [6, 8, 9, 11, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [65, 77, 2, 3], "fill": 0},
+    {"text": "Instituto Alien", "box": [0, 48, 98, 60], "colour": 6, "outline": 15, "bold": 1}
+  ],
+  "MADNP035.PAC_": [
+    {"keep": [0, 0, 256, 128]},
+    {"erase": [44, 57, 74, 17], "ink": [10, 15], "old": [10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Floresta do Fuji", "box": [0, 34, 164, 60], "colour": 10, "outline": 15, "bold": 1}
+  ],
+  "MADNP251.PAC_": [
+    {"keep": [0, 0, 128, 128]},
+    {"erase": [0, 70, 99, 17], "ink": [6, 15], "old": [6, 8, 9, 11, 12, 13, 14, 15], "under": "retail"},
+    {"erase": [65, 77, 2, 3], "fill": 0},
+    {"text": "Instituto Alien", "box": [0, 48, 98, 60], "colour": 6, "outline": 15, "bold": 1}
+  ],
+  "MADNP252.PAC_": [
+    {"keep": [0, 0, 256, 128]},
+    {"erase": [44, 57, 74, 17], "ink": [10, 15], "old": [10, 11, 12, 13, 14, 15], "under": "retail"},
+    {"text": "Floresta do Fuji", "box": [0, 34, 164, 60], "colour": 10, "outline": 15, "bold": 1}
   ]
 }
 }

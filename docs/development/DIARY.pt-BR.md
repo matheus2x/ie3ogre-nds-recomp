@@ -5289,3 +5289,136 @@ contêineres do Ubuntu 26.04 e 24.04. **Não visto:** o workflow rodando no GitH
 - **Regras técnicas:** o mesmo conteúdo, por assunto; as partes das overlays e das imagens foram divididas em itens
   curtos. Corrigido o `pic3d`, que dizia só 4 bpp (o `image.py` lê 2, 4 e 8 desde a v1.31).
 - As referências à "Fase 3" (`REMASTER`, `text_hd.cpp`) apontam para a seção nova. Nada mudou na tradução. Sem commit.
+
+## 2026-12-30 — Tradução v1.34: imagens da Formação, da loja, da mochila e do torneio (T4, T6 e T8)
+
+**Pedido:** fazer algumas das tarefas T (imagens) do checklist.
+
+- **47 imagens** que o CyberLife deixou em inglês, em `images.json`: `formation2` (16), `shop` (7), `item` (3),
+  `menu_tournament` (17) e `SMTournament` (4). Os termos são os das telas já feitas: "- História -", "- Rede 1 -",
+  "Dados", "pág", "Mudar", "Parar", "Sair".
+- **Textos novos:** "Reservas" (ベンチ), "Táticas especiais", "Você tem" e "Garra" (もってるかず, ねっけつ; o CyberLife dizia
+  "Prestige"), "Não vende", "Para quem?", "Jogar" (しあいをする), "Novo torneio"/"Torneio atual" (o inglês "Replay" estava
+  errado), "Campeão!!", "Itens ganhos", "Títulos" (優勝回数) e "Começar o Passing?".
+- **Selos das táticas** (`MSDN_I06`): A/D, ATA, DEF e CHU. O "FW/DF" do CyberLife parecia posição de jogador.
+- **O "コ"** ao lado da quantidade, na loja, era o contador japonês e tinha ficado: virou "un".
+- **Fica como está:** "TTP" (`MSDN_W13`), que as mensagens da partida já usam.
+- **Como as regiões foram achadas:** a diferença entre o `export` do original e o da tradução dá o retângulo e as cores
+  de cada texto.
+
+**Verificação:** `check` e `build` sem problemas; 87 testes ok. As 47 imagens foram vistas lado a lado com as do
+CyberLife. No jogo sem janela: Formação (História, Batalha e Rede 1), as listas de formações e de táticas (vazias nesse
+save) e a Mochila. Ali o "pág" encostava no número, e foi 3 px para a direita. **Não vistos no jogo:** loja, torneio, os
+selos das táticas e "Para quem?" (J3, J4, J6 e J8). Sem commit.
+
+## 2026-12-31 — Tradução v1.34 (continuação): jogos-treino, opções, ajuda, nome, emblema e sair (T5, T10 e T11)
+
+**Pedido:** fazer mais alguns itens de imagem. Continua na 1.34, que ainda não foi publicada.
+
+- **54 imagens** em `images.json`: jogos-treino (`practice`, `practice_rule`, `SMPractice`), telas da partida com a CPU e
+  do campo, pênaltis, Opções, lista da ajuda, janela de sair, nome e emblema do time, senhas, ligação com o celular e com
+  o filme, Coleção.
+- **Lista da ajuda:** os nomes seguem os títulos das telas do tutorial ("Básico 1", "Em Chamas", "Contratação"). Os que
+  não cabem vão em duas linhas na `FONT8`.
+- **Traduzidas do japonês, porque o inglês dizia outra coisa:** os objetivos dos jogos-treino (S: 5 gols ou mais sem
+  sofrer nenhum, "Vencer por 5 a 0 ou mais") e as duas telas de explicação (`explain`), em que o CyberLife tinha trocado
+  o texto por endereços de outros sites.
+- **Ficam como estão:** as que o CyberLife já fez em português (`nedn_bg00`, `title/nedn_bg04` e as outras do `MMSlot`),
+  "Rank S" (`JSD_B19`) e o "QUIT?" da janela de sair, que já é inglês no jogo japonês.
+- **Largura de botões em pedaços** (`"width"`): 7 células no `SYDN_B10`, 8 no `PADN_B01` e 10 no `SYDN_B06`.
+
+**Verificação:** `build` sem problemas (fontes, falas e imagens); 87 testes ok depois dele. As 54 imagens foram vistas
+ampliadas. No jogo sem janela, com o pacote final: as duas abas da Ajuda, Opções, a janela de sair e a Formação. **Não
+vistos no jogo:** jogos-treino, partida com a CPU, pênaltis, nome e emblema do time, senhas e as telas de explicação
+(J13, J15 e J17). Sem commit.
+
+## 2026-12-31 — Tradução v1.34 (continuação): nomes nos mapas de viagem (T1)
+
+**Pedido:** fazer o T1. Continua na 1.34.
+
+- **79 das 96 imagens** de `pic3d/gmap01`–`gmap25` ganharam o nome em português. Das outras 17, 16 já serviam ("Nara",
+  "Raimon", "Hospital") e a `MADNG012` não tem texto.
+- **Nomes a partir do japonês**, iguais aos do diálogo e das tabelas: o CyberLife tinha "UK North" para 空き地前 (Terreno
+  baldio) e "West" para 店舗通り (Rua das lojas). A lista está no glossário do `TRANSLATION-STATUS`.
+- **`image.py`, `"under": "retail"`** (com `"old"`): o texto fica sobre o desenho do mapa. Apagar o japonês com o
+  `"under": "base"` deixava riscos onde os dois textos se cruzam. O fundo do CyberLife já está limpo, então a edição
+  parte da imagem dele (`keep` inteiro) e apaga só as letras em inglês, com a imagem original por baixo. Um teste novo.
+- **Dois tons de laranja:** em parte das imagens o nome em inglês usa duas cores da paleta; as duas vão no `"ink"`.
+- **Letra em negrito**, como a do CyberLife. Onde não cabe, letra fina ("Argentina", "Ilha Tartaruga", "Porto Tartaruga",
+  "Monte Magnitude") ou `FONT8` ("Inglaterra"). "R. do Endo" e "Rest. Tora" foram abreviados: finos, sumiam no mapa.
+- **Achado (T15):** os nomes de lugares dos scripts (placa da tela de cima) ainda estão em inglês, ~85 nomes.
+
+**Verificação:** `build` sem problemas; 88 testes ok; as 79 imagens vistas ao lado das do CyberLife. No jogo sem janela,
+com o pacote final: mapas de Tóquio Norte, Tóquio Sul e do Japão. Para chegar ao mapa a partir do save de teste: sair
+pelo portão da Raimon e responder "Sim"; `B` no mapa abre o do Japão. **Não vistos:** os outros 22 (J20). Sem commit.
+
+**Pasta de teste do Windows** (`C:\Games\ie3-teste\ie3ogre-recomp`): estava na 0.1.42; atualizada com uma release 0.1.43
+deste código, com a tradução 1.34. `boej.ini`, saves, savestates e mods mantidos (mesmos MD5); o que foi trocado, mais uma
+cópia dos saves, está em `C:\Games\ie3-teste\backup-0.1.42`. `--prepare`: 194 arquivos em 48,1 s, 56,0 s no total. O
+`boej.exe` sem janela, com `NTR_LANGUAGE=pt-BR`, mostra o mapa de Tóquio Norte em português.
+
+## 2026-12-31 — Tradução v1.35: correções da partida vistas no teste do Windows
+
+**Pedido:** cinco problemas vistos ao jogar a 1.34: letras coladas no menu do campo, "Dupla" estranho na disputa, custo de
+algumas táticas embaralhado, sujeira atrás de "BLOQUEIO!!" e um botão em japonês na defesa. A sessão gravada do Windows
+(`2026-12-31_00-34-48`) serviu para repetir as cenas.
+
+- **Custo das táticas:** o jogo troca o botão da tática no mesmo lugar da memória de vídeo. No original as entradas de
+  `cmd/tcd_c.pkb` têm todas o mesmo nº de tiles; as nossas variavam e as maiores apagavam o que vem depois. Com
+  `tcd_c.pkb` original tudo aparecia certo. Agora `Picture.encode(same_size=True)` completa com tiles vazios antes do
+  último (o jogo acha o próximo lugar livre pelo maior número do mapa), nos pacotes de `PACK_CELLS` e nos `.pac_`.
+- **"BLOQUEIO!!":** as imagens da partida vão uma depois da outra, até 0x20000. O `GMDN_U00` tinha 340 tiles, e o do jogo
+  240; a faixa do bloqueio não cabia mais. Redesenhado com 230. O `check` recusa um arquivo com mais tiles que o original
+  ou que o do CyberLife (`too_many`). Dois testes novos.
+- **"Dupla"/"Tripla"** (`SPSEnc:MBU_Z05`) na `FONT12` em negrito.
+- **Botão やめる** (`sb_g01.pac_`): seta de voltar, como o da tela das táticas; "Parar" não cabia dentro da borda.
+- **Letras coladas** (`Font_DrawText`, 0x020425FC, e `font_draw_text` no `hle.cpp`): esse desenho não põe espaço entre as
+  letras. No japonês o espaço já está na célula; as letras da tradução avançam só o que é tinta. Um texto com a maioria
+  das letras mais estreita que a célula ganha 1 px, se todas as linhas ainda couberem. Vale para o menu do campo
+  (`FONT12`) e para os balões da partida (`FONT8`); a `RUBI8` fica de fora.
+- **Balões da partida** (achado ao procurar as letras coladas): o texto vem de `logic/livetalk.dat`, 32 registros de 16
+  bytes, que ainda estava em inglês ("Pass!", "To me!"). 24 gritos traduzidos a partir do japonês, até 28 px. Era parte
+  do T13.
+- **Outros ajustes de imagem** feitos pelo limite de tiles ou ao rever: `MPSActSPow`, `SPSPrd`, `MMSlot`, `mbd_c23`,
+  `mbd_c04`/`mbd_c10` e "Comentário" no singular (`SMBlog2`).
+- **Achado (T16):** o botão パワーON!/あと da disputa de pênaltis (`MPSActPk`) está em japonês.
+
+**Verificação:** `build` sem problemas (53.786 falas, imagens, 583 patches); 90 testes ok. A sessão repetida sem janela, com
+os arquivos novos, mostra as cinco táticas com o custo certo (40, 60, 50, 55, 65), a faixa "BLOQUEIO!!" limpa ao lado da
+antiga no mesmo quadro, a seta, "Dupla" e "Passe!". Em japonês, 97 quadros da sessão iguais aos do programa anterior. Com a
+tradução inteira a sessão toma outro rumo (os arquivos mudam de tamanho): a faixa foi vista só com o `MPSAct` novo sobre a
+tradução anterior. "Tripla" e os outros balões não foram vistos no jogo. Sem commit.
+
+**Pasta de teste do Windows:** atualizada com este código (ainda 0.1.43) e a tradução 1.35; saves, savestates, mods, logs e
+`boej.ini` com os mesmos MD5, e o que foi trocado em `C:\Games\ie3-teste\backup-0.1.43`. O `--prepare` não recompilou na
+primeira vez: o `cache/build.stamp` só guarda a versão, que não mudou. Tirado o carimbo, recompilou em 75,9 s. Entre
+versões publicadas isso não acontece. O `boej.exe` sem janela mostra o menu e os balões corrigidos.
+
+## 2026-12-31 — Monstro do Bakunetsu Storm (profundidade no 3D) e tradução v1.36: painel da disputa (T13)
+
+**Pedido:** os cinco itens da 1.35 foram validados no Windows. Dois novos: textos em japonês na disputa pela bola e os
+olhos do monstro de fogo do Bakunetsu Storm.
+
+- **Monstro** (`gpu3d.cpp`): o corpo e o rosto usam textura A3I5, então o polígono conta como translúcido. O renderizador
+  só gravava a profundidade desses polígonos com o bit 11 do POLYGON_ATTR ligado. No DS o bit vale só para os **pixels**
+  translúcidos; os opacos gravam sempre. Sem isso, o pescoço, o peito e as chamas passavam por cima do rosto, e o contorno
+  saía pontilhado. Era um bug do port, sem relação com a tradução. Também acerta a cabeça do dragão do Dragon Slayer e
+  detalhes do Flash Upper e do Pegasus Shot.
+- **Painel da disputa** (T13): トータル テクニック e o nome do time são uma imagem só, em `pic3d/mbd_s.pkb` (226; o CyberLife
+  não mexeu em nenhuma). Achada despejando as texturas de um quadro e procurando os bytes nos pacotes. O checklist dizia
+  que não estava em nada que o `image.py` lê, e estava errado: as entradas só apareciam pelo hash. Nomes:
+  `mbd_s<nº do time>l` (o jogador) e `r` (o rival), agora em `HASHED_NAMES`; quatro (Time A/B) seguem pelo hash.
+- **Texto:** "Técnica", como na escolha do comando, e os nomes das faixas da partida (`gmdn_s`). Cabem 78 px: `FONT12` em
+  negrito (140), fina (11) ou `FONT8` (74), sempre com 1 px entre as letras; 45 nomes foram abreviados ("Sel. Feminina").
+- **Gravação de entradas:** para no primeiro rebobinar, de propósito; por isso a sessão nova não serviu para repetir a cena,
+  e usei a de 00:34 com savestates.
+
+**Verificação:** `build` sem problemas (585 patches); 90 testes ok. Bakunetsu Storm antes e depois em 4×, nos mesmos quadros.
+Na sessão de 00:34, 23 de 806 quadros mudaram: as técnicas acima e poucos pixels no campo. Disputa vista no jogo com "Super
+Onze" e "Unicorn"; os outros times, só na prévia das imagens. Não há emulador aqui para comparar com o DS. Sem commit.
+
+**Pasta de teste do Windows:** atualizada (ainda 0.1.43, tradução 1.36), com saves, savestates, mods, logs e `boej.ini`
+iguais; o que foi trocado está em `C:\Games\ie3-teste\backup-0.1.43-traducao-1.35`.
+
+**Validação e versão:** o usuário testou no Windows o painel e o Bakunetsu Storm, e está tudo certo. As traduções 1.34 a
+1.36 e as correções do runtime saem na 0.1.44.

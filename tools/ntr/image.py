@@ -97,8 +97,10 @@ HASHED_NAMES = (
     "ccdn_b00 ccdn_b01 ccdn_b02 ccdn_b03 ccdn_b04 ccdn_bg00 ccdn_c00 ccdn_c10 ccdn_f00 ccdn_f01 ccdn_f02 "
     "ccdn_f03 ccdn_f10 ccdn_f11 ccdn_f12 ccdn_i00 ccdn_i01 ccdn_i02 ccdn_i03 ccdn_t00 ccdn_w00 ccdn_w10 "
     "ccdn_w11 ccdn_w12 ccdn_w13 ccdn_w20 ccdn_w21 "  # replaceunit
-).split() + [f"{p}{i:03d}" for p in ("mbv_c", "tcv_c") for i in range(1000)]
+).split() + [f"{p}{i:03d}" for p in ("mbv_c", "tcv_c") for i in range(1000)] + [
+    f"mbd_s{i:03d}{side}" for side in "lr" for i in range(1000)]
 # script/mbv_c: the technique's number in command.dat (409 of 411 entries); script/tcv_c: 1-22
+# mbd_s: the team's number, as in pic2d/team, and the side it is on (l, the player's; r, the rival's)
 _BY_HASH = {zlib.crc32(f"{n}.pac_".encode()): f"{n}.pac_" for n in HASHED_NAMES}
 
 
@@ -215,7 +217,12 @@ class Picture:
             return 0
         return (self.map[y // 8 * self.cols + x // 8] >> 12) * 16
 
-    def encode(self) -> bytes:
+    def encode(self, same_size: bool = False) -> bytes:
+        """The PAC of the picture. same_size (2D): never fewer tiles than it came with. The game
+        loads some pictures over one another (the names of the tactics, the command buttons), in
+        the room the first one took: of another size, they overwrite their neighbours. It also
+        counts the next free tile by the highest number in the map, so the blank tiles go in
+        before the last one."""
         if self.kind == "3d":
             per, mask = 8 // self.bpp, (1 << self.bpp) - 1
             px = bytearray(sections(self.pac)[0])  # data past the rows (a few textures have more) stays
@@ -245,6 +252,11 @@ class Picture:
             new_map.append(found | e & 0xF000)
         if len(tiles) > 0x400:
             raise ImageError("more than 1024 tiles")
+        size, last = 8 * self.bpp, len(tiles) - 1
+        blank = len(self.tiles) // size - len(tiles)
+        if same_size and blank > 0:
+            out[last * size:last * size] = bytes(blank * size)
+            new_map = [e + blank if e & 0x3FF == last else e for e in new_map]
         return join_sections(self.pac, [self.pal, struct.pack(f"<{len(new_map)}H", *new_map), bytes(out)])
 
     def _pack(self, cell: list[list[int]]) -> bytes:
